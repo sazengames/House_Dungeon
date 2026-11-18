@@ -1,0 +1,855 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f1853a6744ad014aa379209ecf81c06, type: 3}
+  m_Name: Weapon_Item_Equip-Unequip
+  m_EditorClassIdentifier: Fullscreen.LogicBlock.Runtime::Fullscreen.LogicBlock.Runtime.Block
+  m_ActionLists:
+  - m_ListName: Equip
+    m_Instructions:
+      m_Instructions:
+      - rid: 5290055095405773630
+      - rid: 5290055095405773636
+      - rid: 5290055095405773641
+      - rid: 5290055095405773643
+      - rid: 5290055095405773648
+      - rid: 5290055095405773653
+      - rid: 5290055119845982629
+    m_References:
+    - m_ID: f855a982b7fd4b5fbb9725d93805ad6a
+      m_Type: 0
+      m_GameObjectRef:
+        m_Name: weapon-prefab
+        m_GameObject: {fileID: 0}
+      m_StringRef:
+        m_Name: 
+        m_Value: 
+      m_NumberRef:
+        m_Name: 
+        m_Value: 0
+      m_BooleanRef:
+        m_Name: 
+      m_ColorRef:
+        m_Name: 
+      m_Vector3Ref:
+        m_Name: 
+      m_AnimClipRef:
+        m_Name: 
+      m_AudioClipRef:
+        m_Name: 
+      m_MaterialRef:
+        m_Name: 
+      m_SpriteRef:
+        m_Name: 
+      m_TextureRef:
+        m_Name: 
+      m_HandleRef:
+        m_Name: 
+      m_SceneRef:
+        m_Name: 
+      m_ScaleRef:
+        m_Name: 
+      m_RotationRef:
+        m_Name: 
+      m_DirectionRef:
+        m_Name: 
+      m_ItemRef:
+        m_Name: 
+      m_RuntimeItemRef:
+        m_Name: 
+      m_LootTableRef:
+        m_Name: 
+      m_QuestRef:
+        m_Name: 
+      m_ShooterWeaponRef:
+        m_Name: 
+      m_MeleeWeaponRef:
+        m_Name: 
+      m_ShieldRef:
+        m_Name: 
+      m_SkillRef:
+        m_Name: 
+      m_AttributeRef:
+        m_Name: 
+      m_FormulaRef:
+        m_Name: 
+      m_StatRef:
+        m_Name: 
+      m_StatusEffectRef:
+        m_Name: 
+    - m_ID: bdef1f6713584847a5c52e00fa72d6e4
+      m_Type: 11
+      m_GameObjectRef:
+        m_Name: weapon-prefab
+        m_GameObject: {fileID: 0}
+      m_StringRef:
+        m_Name: 
+        m_Value: 
+      m_NumberRef:
+        m_Name: 
+        m_Value: 0
+      m_BooleanRef:
+        m_Name: 
+      m_ColorRef:
+        m_Name: 
+      m_Vector3Ref:
+        m_Name: 
+      m_AnimClipRef:
+        m_Name: 
+      m_AudioClipRef:
+        m_Name: 
+      m_MaterialRef:
+        m_Name: 
+      m_SpriteRef:
+        m_Name: 
+      m_TextureRef:
+        m_Name: 
+      m_HandleRef:
+        m_Name: weapon-handle
+      m_SceneRef:
+        m_Name: 
+      m_ScaleRef:
+        m_Name: 
+      m_RotationRef:
+        m_Name: 
+      m_DirectionRef:
+        m_Name: 
+      m_ItemRef:
+        m_Name: 
+      m_RuntimeItemRef:
+        m_Name: 
+      m_LootTableRef:
+        m_Name: 
+      m_QuestRef:
+        m_Name: 
+      m_ShooterWeaponRef:
+        m_Name: 
+      m_MeleeWeaponRef:
+        m_Name: 
+      m_ShieldRef:
+        m_Name: 
+      m_SkillRef:
+        m_Name: 
+      m_AttributeRef:
+        m_Name: 
+      m_FormulaRef:
+        m_Name: 
+      m_StatRef:
+        m_Name: 
+      m_StatusEffectRef:
+        m_Name: 
+    - m_ID: 3b2127dc39284e24b6c00db36d290136
+      m_Type: 20
+      m_GameObjectRef:
+        m_Name: weapon-prefab
+        m_GameObject: {fileID: 0}
+      m_StringRef:
+        m_Name: 
+        m_Value: 
+      m_NumberRef:
+        m_Name: 
+        m_Value: 0
+      m_BooleanRef:
+        m_Name: 
+      m_ColorRef:
+        m_Name: 
+      m_Vector3Ref:
+        m_Name: 
+      m_AnimClipRef:
+        m_Name: 
+      m_AudioClipRef:
+        m_Name: 
+      m_MaterialRef:
+        m_Name: 
+      m_SpriteRef:
+        m_Name: 
+      m_TextureRef:
+        m_Name: 
+      m_HandleRef:
+        m_Name: weapon-handle
+      m_SceneRef:
+        m_Name: 
+      m_ScaleRef:
+        m_Name: 
+      m_RotationRef:
+        m_Name: 
+      m_DirectionRef:
+        m_Name: 
+      m_ItemRef:
+        m_Name: 
+      m_RuntimeItemRef:
+        m_Name: 
+      m_LootTableRef:
+        m_Name: 
+      m_QuestRef:
+        m_Name: 
+      m_ShooterWeaponRef:
+        m_Name: shooter-weapon
+      m_MeleeWeaponRef:
+        m_Name: 
+      m_ShieldRef:
+        m_Name: 
+      m_SkillRef:
+        m_Name: 
+      m_AttributeRef:
+        m_Name: 
+      m_FormulaRef:
+        m_Name: 
+      m_StatRef:
+        m_Name: 
+      m_StatusEffectRef:
+        m_Name: 
+    - m_ID: c804a711a7904ba99ef09203a39d0ea8
+      m_Type: 0
+      m_GameObjectRef:
+        m_Name: weapon-mag-prefab
+        m_GameObject: {fileID: 0}
+      m_StringRef:
+        m_Name: 
+        m_Value: 
+      m_NumberRef:
+        m_Name: 
+        m_Value: 0
+      m_BooleanRef:
+        m_Name: 
+      m_ColorRef:
+        m_Name: 
+      m_Vector3Ref:
+        m_Name: 
+      m_AnimClipRef:
+        m_Name: 
+      m_AudioClipRef:
+        m_Name: 
+      m_MaterialRef:
+        m_Name: 
+      m_SpriteRef:
+        m_Name: 
+      m_TextureRef:
+        m_Name: 
+      m_HandleRef:
+        m_Name: weapon-handle
+      m_SceneRef:
+        m_Name: 
+      m_ScaleRef:
+        m_Name: 
+      m_RotationRef:
+        m_Name: 
+      m_DirectionRef:
+        m_Name: 
+      m_ItemRef:
+        m_Name: 
+      m_RuntimeItemRef:
+        m_Name: 
+      m_LootTableRef:
+        m_Name: 
+      m_QuestRef:
+        m_Name: 
+      m_ShooterWeaponRef:
+        m_Name: shooter-weapon
+      m_MeleeWeaponRef:
+        m_Name: 
+      m_ShieldRef:
+        m_Name: 
+      m_SkillRef:
+        m_Name: 
+      m_AttributeRef:
+        m_Name: 
+      m_FormulaRef:
+        m_Name: 
+      m_StatRef:
+        m_Name: 
+      m_StatusEffectRef:
+        m_Name: 
+    m_UniqueId: 355c234c-5520-4414-9a77-44ab601b91a9
+    m_IconTypeName: IconInstructions
+    m_IconColor: 10
+  - m_ListName: Unequip
+    m_Instructions:
+      m_Instructions:
+      - rid: 5290055110292931183
+      - rid: 5290055110292931186
+      - rid: 5290055110292931188
+      - rid: 5290055110292931191
+      - rid: 5290055110292931194
+    m_References:
+    - m_ID: 9969974a08ca43df82418db009b00b22
+      m_Type: 0
+      m_GameObjectRef:
+        m_Name: weapon-prefab
+        m_GameObject: {fileID: 0}
+      m_StringRef:
+        m_Name: 
+        m_Value: 
+      m_NumberRef:
+        m_Name: 
+        m_Value: 0
+      m_BooleanRef:
+        m_Name: 
+      m_ColorRef:
+        m_Name: 
+      m_Vector3Ref:
+        m_Name: 
+      m_AnimClipRef:
+        m_Name: 
+      m_AudioClipRef:
+        m_Name: 
+      m_MaterialRef:
+        m_Name: 
+      m_SpriteRef:
+        m_Name: 
+      m_TextureRef:
+        m_Name: 
+      m_HandleRef:
+        m_Name: 
+      m_SceneRef:
+        m_Name: 
+      m_ScaleRef:
+        m_Name: 
+      m_RotationRef:
+        m_Name: 
+      m_DirectionRef:
+        m_Name: 
+      m_ItemRef:
+        m_Name: 
+      m_RuntimeItemRef:
+        m_Name: 
+      m_LootTableRef:
+        m_Name: 
+      m_QuestRef:
+        m_Name: 
+      m_ShooterWeaponRef:
+        m_Name: 
+      m_MeleeWeaponRef:
+        m_Name: 
+      m_ShieldRef:
+        m_Name: 
+      m_SkillRef:
+        m_Name: 
+      m_AttributeRef:
+        m_Name: 
+      m_FormulaRef:
+        m_Name: 
+      m_StatRef:
+        m_Name: 
+      m_StatusEffectRef:
+        m_Name: 
+    - m_ID: 605f75db84564f9ca6e587e5da25bc19
+      m_Type: 20
+      m_GameObjectRef:
+        m_Name: weapon-prefab
+        m_GameObject: {fileID: 0}
+      m_StringRef:
+        m_Name: 
+        m_Value: 
+      m_NumberRef:
+        m_Name: 
+        m_Value: 0
+      m_BooleanRef:
+        m_Name: 
+      m_ColorRef:
+        m_Name: 
+      m_Vector3Ref:
+        m_Name: 
+      m_AnimClipRef:
+        m_Name: 
+      m_AudioClipRef:
+        m_Name: 
+      m_MaterialRef:
+        m_Name: 
+      m_SpriteRef:
+        m_Name: 
+      m_TextureRef:
+        m_Name: 
+      m_HandleRef:
+        m_Name: weapon-handle
+      m_SceneRef:
+        m_Name: 
+      m_ScaleRef:
+        m_Name: 
+      m_RotationRef:
+        m_Name: 
+      m_DirectionRef:
+        m_Name: 
+      m_ItemRef:
+        m_Name: 
+      m_RuntimeItemRef:
+        m_Name: 
+      m_LootTableRef:
+        m_Name: 
+      m_QuestRef:
+        m_Name: 
+      m_ShooterWeaponRef:
+        m_Name: shooter-weapon
+      m_MeleeWeaponRef:
+        m_Name: 
+      m_ShieldRef:
+        m_Name: 
+      m_SkillRef:
+        m_Name: 
+      m_AttributeRef:
+        m_Name: 
+      m_FormulaRef:
+        m_Name: 
+      m_StatRef:
+        m_Name: 
+      m_StatusEffectRef:
+        m_Name: 
+    m_UniqueId: 7eed912b-ecda-4b94-b81d-d78f43f845ed
+    m_IconTypeName: IconInstructions
+    m_IconColor: 10
+  m_BranchLists: []
+  m_UniqueId:
+    m_SerializedID:
+      m_String: b485758c-919b-4e79-89e5-9b0b5ab2da7e
+  references:
+    version: 2
+    RefIds:
+    - rid: 5290055095405773630
+      type: {class: InstructionCharacterAttachPropLogicBlock, ns: Fullscreen.LogicBlock.Runtime, asm: Fullscreen.LogicBlock.Runtime}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Character:
+          m_Property:
+            rid: 5290055095405773631
+        m_Type: 0
+        m_Prop:
+          m_Property:
+            rid: 5290055095405773634
+        m_Handle:
+          m_Property:
+            rid: 5290055095405773635
+    - rid: 5290055095405773631
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773634
+      type: {class: BlockGetGameObjectReference, ns: Fullscreen.LogicBlock.Runtime, asm: Fullscreen.LogicBlock.Runtime}
+      data:
+        m_ListReference:
+          m_Block: {fileID: 11400000}
+          m_InstructionListId: 355c234c-5520-4414-9a77-44ab601b91a9
+          m_ReferenceId: f855a982b7fd4b5fbb9725d93805ad6a
+          m_ReferenceName: weapon-prefab
+    - rid: 5290055095405773635
+      type: {class: BlockGetHandleReference, ns: Fullscreen.LogicBlock.Runtime, asm: Fullscreen.LogicBlock.Runtime}
+      data:
+        m_ListReference:
+          m_Block: {fileID: 11400000}
+          m_InstructionListId: 355c234c-5520-4414-9a77-44ab601b91a9
+          m_ReferenceId: bdef1f6713584847a5c52e00fa72d6e4
+          m_ReferenceName: weapon-handle
+    - rid: 5290055095405773636
+      type: {class: InstructionShooterEquipWeapon, ns: GameCreator.Runtime.Shooter, asm: GameCreator.Runtime.Shooter}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Character:
+          m_Property:
+            rid: 5290055095405773637
+        m_Weapon:
+          m_Property:
+            rid: 5290055095405773640
+        m_Model:
+          m_Property:
+            rid: 5290055095405773639
+    - rid: 5290055095405773637
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773639
+      type: {class: GetGameObjectCharactersLastPropAttached, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773640
+      type: {class: BlockGetShooterWeaponReference, ns: Fullscreen.LogicBlock.Runtime, asm: Fullscreen.LogicBlock.Runtime}
+      data:
+        m_ListReference:
+          m_Block: {fileID: 11400000}
+          m_InstructionListId: 355c234c-5520-4414-9a77-44ab601b91a9
+          m_ReferenceId: 3b2127dc39284e24b6c00db36d290136
+          m_ReferenceName: shooter-weapon
+    - rid: 5290055095405773641
+      type: {class: InstructionGunRestoreMagazine, ns: , asm: Assembly-CSharp}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Weapon:
+          m_Property:
+            rid: 5290055095405773642
+    - rid: 5290055095405773642
+      type: {class: GetWeaponShooterInstance, ns: GameCreator.Runtime.Shooter, asm: GameCreator.Runtime.Shooter}
+      data:
+        m_Weapon: {fileID: 0}
+    - rid: 5290055095405773643
+      type: {class: InstructionShooterAttachMagazine, ns: , asm: Assembly-CSharp}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Character:
+          m_Property:
+            rid: 5290055095405773644
+        m_MagazinePrefab:
+          m_Property:
+            rid: 5290055095405773647
+        m_AttachTo:
+          m_Property:
+            rid: 5290055095405773646
+        m_LocalPosition: {x: 0, y: 0, z: 0.16}
+        m_LocalRotation: {x: 0, y: 0, z: 0}
+        m_OnlyIfLoaded: 0
+    - rid: 5290055095405773644
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773646
+      type: {class: GetGameObjectCharactersLastPropAttached, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773647
+      type: {class: BlockGetGameObjectReference, ns: Fullscreen.LogicBlock.Runtime, asm: Fullscreen.LogicBlock.Runtime}
+      data:
+        m_ListReference:
+          m_Block: {fileID: 11400000}
+          m_InstructionListId: 355c234c-5520-4414-9a77-44ab601b91a9
+          m_ReferenceId: c804a711a7904ba99ef09203a39d0ea8
+          m_ReferenceName: weapon-mag-prefab
+    - rid: 5290055095405773648
+      type: {class: InstructionInventorySetRuntimeItem, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Set:
+          m_Property:
+            rid: 5290055095405773649
+        m_RuntimeItem:
+          m_Property:
+            rid: 5290055095405773650
+    - rid: 5290055095405773649
+      type: {class: SetRuntimeItemLocalName, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Variable:
+          m_TypeID:
+            m_String: runtime-item
+          m_Variable:
+            rid: 5290055095405773651
+          m_Name:
+            m_String: current-weapon-equipped
+            m_ID: -1524906774
+    - rid: 5290055095405773650
+      type: {class: GetRuntimeItemLastEquipped, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data: 
+    - rid: 5290055095405773651
+      type: {class: PropertyGetGameObject, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Property:
+          rid: 5290055095405773652
+    - rid: 5290055095405773652
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773653
+      type: {class: InstructionStatsAddModifiersFromItem, ns: GameCreator.Runtime.Stats, asm: Assembly-CSharp}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Target:
+          m_Property:
+            rid: 5290055095405773654
+        m_RuntimeItem:
+          m_Property:
+            rid: 5290055095405773655
+        m_PropertyToStat:
+        - m_PropertyID: damage
+          m_Stat: {fileID: 11400000, guid: 3f5961545a6ada94fa598097a03500e0, type: 2}
+          m_Type: 0
+        - m_PropertyID: magazine-size
+          m_Stat: {fileID: 11400000, guid: c8e1224fa4787264ea45bad2d1dc6c00, type: 2}
+          m_Type: 0
+        - m_PropertyID: projectiles-per-shot
+          m_Stat: {fileID: 11400000, guid: 520d0dc7fc27db0428e6042edacd7a4c, type: 2}
+          m_Type: 0
+        - m_PropertyID: cartridges-per-shot
+          m_Stat: {fileID: 11400000, guid: 24fd903cf2a1df04c92dd9ded421f40f, type: 2}
+          m_Type: 0
+        - m_PropertyID: fire-rate
+          m_Stat: {fileID: 11400000, guid: e6782d0d2fca38f4790981f6f7665ab4, type: 2}
+          m_Type: 0
+        - m_PropertyID: burst
+          m_Stat: {fileID: 11400000, guid: caa6bd0e451346343a780abc50557a19, type: 2}
+          m_Type: 0
+        - m_PropertyID: power
+          m_Stat: {fileID: 11400000, guid: 071f6fbd0cb0750498e20d824fce73ce, type: 2}
+          m_Type: 0
+        - m_PropertyID: max-distance
+          m_Stat: {fileID: 11400000, guid: 253ab1b8f47b85a42bdf2c66b82a8601, type: 2}
+          m_Type: 0
+        - m_PropertyID: pierces
+          m_Stat: {fileID: 11400000, guid: b8dab843b8bec95459c2b9bc22f16f08, type: 2}
+          m_Type: 0
+        - m_PropertyID: accuracy-recover
+          m_Stat: {fileID: 11400000, guid: daf207370387e7c4abddb5c4fd157418, type: 2}
+          m_Type: 0
+        - m_PropertyID: motion-accuracy
+          m_Stat: {fileID: 11400000, guid: 2ff59fb431851e64d9781a2401566744, type: 2}
+          m_Type: 0
+        - m_PropertyID: accuracy-kick
+          m_Stat: {fileID: 11400000, guid: 99a7f10a52e2a104e892c4bc272a3b86, type: 2}
+          m_Type: 0
+        - m_PropertyID: min-accuracy
+          m_Stat: {fileID: 11400000, guid: 417343745bcf23a4898ad7918eb6bbc1, type: 2}
+          m_Type: 0
+        - m_PropertyID: effective-range
+          m_Stat: {fileID: 11400000, guid: 1c055a8d62ded9344b5211f7acd5fdfb, type: 2}
+          m_Type: 0
+        - m_PropertyID: max-range
+          m_Stat: {fileID: 11400000, guid: ad5afb040ca44524ab2b90e7c3070ce4, type: 2}
+          m_Type: 0
+        - m_PropertyID: penetration
+          m_Stat: {fileID: 11400000, guid: 7fd748dec6030a94189f43ac6f46792e, type: 2}
+          m_Type: 0
+        - m_PropertyID: jam-chance
+          m_Stat: {fileID: 11400000, guid: e2495bf2cf1817444b000741f116a73f, type: 2}
+          m_Type: 0
+        - m_PropertyID: recoil-x-min
+          m_Stat: {fileID: 11400000, guid: b0ce0c5bb1462d641ade828b8c09ac74, type: 2}
+          m_Type: 0
+        - m_PropertyID: recoil-x-max
+          m_Stat: {fileID: 11400000, guid: 0f3f3ee895a3838468cc341bcd182f82, type: 2}
+          m_Type: 0
+        - m_PropertyID: recoil-y-min
+          m_Stat: {fileID: 11400000, guid: 438265699859e5e4dad5043706593e15, type: 2}
+          m_Type: 0
+        - m_PropertyID: recoil-y-max
+          m_Stat: {fileID: 11400000, guid: 4163d24e914b9ac458f51ad7956d95fd, type: 2}
+          m_Type: 0
+        - m_PropertyID: recoil-duration
+          m_Stat: {fileID: 11400000, guid: f4afd9d85bedf3042824c20af0ecbef3, type: 2}
+          m_Type: 0
+        - m_PropertyID: spread-bias
+          m_Stat: {fileID: 11400000, guid: 99b775cb7f007bc4db3a992b914ff101, type: 2}
+          m_Type: 0
+        - m_PropertyID: max-spread-x
+          m_Stat: {fileID: 11400000, guid: 6a17625fe4a0a084a828fb2beee44ada, type: 2}
+          m_Type: 0
+        - m_PropertyID: max-spread-y
+          m_Stat: {fileID: 11400000, guid: 50216b1cbd196d145806706cddd72278, type: 2}
+          m_Type: 0
+        m_Multiplier: 1
+    - rid: 5290055095405773654
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773655
+      type: {class: GetRuntimeItemLastEquipped, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data: 
+    - rid: 5290055110292931183
+      type: {class: InstructionCharacterRemoveProp, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Character:
+          m_Property:
+            rid: 5290055110292931184
+        m_Type: 0
+        m_Prop:
+          m_Property:
+            rid: 5290055110292931185
+    - rid: 5290055110292931184
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055110292931185
+      type: {class: BlockGetGameObjectReference, ns: Fullscreen.LogicBlock.Runtime, asm: Fullscreen.LogicBlock.Runtime}
+      data:
+        m_ListReference:
+          m_Block: {fileID: 11400000}
+          m_InstructionListId: 7eed912b-ecda-4b94-b81d-d78f43f845ed
+          m_ReferenceId: 9969974a08ca43df82418db009b00b22
+          m_ReferenceName: weapon-prefab
+    - rid: 5290055110292931186
+      type: {class: InstructionGunSaveMagazine, ns: , asm: Assembly-CSharp}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Weapon:
+          m_Property:
+            rid: 5290055110292931187
+    - rid: 5290055110292931187
+      type: {class: GetWeaponShooterInstance, ns: GameCreator.Runtime.Shooter, asm: GameCreator.Runtime.Shooter}
+      data:
+        m_Weapon: {fileID: 0}
+    - rid: 5290055110292931188
+      type: {class: InstructionShooterUnequipWeapon, ns: GameCreator.Runtime.Shooter, asm: GameCreator.Runtime.Shooter}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Character:
+          m_Property:
+            rid: 5290055110292931189
+        m_Weapon:
+          m_Property:
+            rid: 5290055110292931190
+    - rid: 5290055110292931189
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055110292931190
+      type: {class: BlockGetShooterWeaponReference, ns: Fullscreen.LogicBlock.Runtime, asm: Fullscreen.LogicBlock.Runtime}
+      data:
+        m_ListReference:
+          m_Block: {fileID: 11400000}
+          m_InstructionListId: 7eed912b-ecda-4b94-b81d-d78f43f845ed
+          m_ReferenceId: 605f75db84564f9ca6e587e5da25bc19
+          m_ReferenceName: shooter-weapon
+    - rid: 5290055110292931191
+      type: {class: InstructionStatsRemoveModifiersFromItem, ns: GameCreator.Runtime.Stats, asm: Assembly-CSharp}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Target:
+          m_Property:
+            rid: 5290055110292931192
+        m_RuntimeItem:
+          m_Property:
+            rid: 5290055110292931193
+        m_PropertyToStat:
+        - m_PropertyID: damage
+          m_Stat: {fileID: 11400000, guid: 3f5961545a6ada94fa598097a03500e0, type: 2}
+          m_Type: 0
+        - m_PropertyID: magazine-size
+          m_Stat: {fileID: 11400000, guid: c8e1224fa4787264ea45bad2d1dc6c00, type: 2}
+          m_Type: 0
+        - m_PropertyID: projectiles-per-shot
+          m_Stat: {fileID: 11400000, guid: 520d0dc7fc27db0428e6042edacd7a4c, type: 2}
+          m_Type: 0
+        - m_PropertyID: cartridges-per-shot
+          m_Stat: {fileID: 11400000, guid: 24fd903cf2a1df04c92dd9ded421f40f, type: 2}
+          m_Type: 0
+        - m_PropertyID: fire-rate
+          m_Stat: {fileID: 11400000, guid: e6782d0d2fca38f4790981f6f7665ab4, type: 2}
+          m_Type: 0
+        - m_PropertyID: burst
+          m_Stat: {fileID: 11400000, guid: caa6bd0e451346343a780abc50557a19, type: 2}
+          m_Type: 0
+        - m_PropertyID: power
+          m_Stat: {fileID: 11400000, guid: 071f6fbd0cb0750498e20d824fce73ce, type: 2}
+          m_Type: 0
+        - m_PropertyID: max-distance
+          m_Stat: {fileID: 11400000, guid: 253ab1b8f47b85a42bdf2c66b82a8601, type: 2}
+          m_Type: 0
+        - m_PropertyID: pierces
+          m_Stat: {fileID: 11400000, guid: b8dab843b8bec95459c2b9bc22f16f08, type: 2}
+          m_Type: 0
+        - m_PropertyID: accuracy-recover
+          m_Stat: {fileID: 11400000, guid: daf207370387e7c4abddb5c4fd157418, type: 2}
+          m_Type: 0
+        - m_PropertyID: motion-accuracy
+          m_Stat: {fileID: 11400000, guid: 2ff59fb431851e64d9781a2401566744, type: 2}
+          m_Type: 0
+        - m_PropertyID: accuracy-kick
+          m_Stat: {fileID: 11400000, guid: 99a7f10a52e2a104e892c4bc272a3b86, type: 2}
+          m_Type: 0
+        - m_PropertyID: min-accuracy
+          m_Stat: {fileID: 11400000, guid: 417343745bcf23a4898ad7918eb6bbc1, type: 2}
+          m_Type: 0
+        - m_PropertyID: effective-range
+          m_Stat: {fileID: 11400000, guid: 1c055a8d62ded9344b5211f7acd5fdfb, type: 2}
+          m_Type: 0
+        - m_PropertyID: max-range
+          m_Stat: {fileID: 11400000, guid: ad5afb040ca44524ab2b90e7c3070ce4, type: 2}
+          m_Type: 0
+        - m_PropertyID: penetration
+          m_Stat: {fileID: 11400000, guid: 7fd748dec6030a94189f43ac6f46792e, type: 2}
+          m_Type: 0
+        - m_PropertyID: jam-chance
+          m_Stat: {fileID: 11400000, guid: e2495bf2cf1817444b000741f116a73f, type: 2}
+          m_Type: 0
+        - m_PropertyID: recoil-x-min
+          m_Stat: {fileID: 11400000, guid: b0ce0c5bb1462d641ade828b8c09ac74, type: 2}
+          m_Type: 0
+        - m_PropertyID: recoil-x-max
+          m_Stat: {fileID: 11400000, guid: 0f3f3ee895a3838468cc341bcd182f82, type: 2}
+          m_Type: 0
+        - m_PropertyID: recoil-y-min
+          m_Stat: {fileID: 11400000, guid: 438265699859e5e4dad5043706593e15, type: 2}
+          m_Type: 0
+        - m_PropertyID: recoil-y-max
+          m_Stat: {fileID: 11400000, guid: 4163d24e914b9ac458f51ad7956d95fd, type: 2}
+          m_Type: 0
+        - m_PropertyID: recoil-duration
+          m_Stat: {fileID: 11400000, guid: f4afd9d85bedf3042824c20af0ecbef3, type: 2}
+          m_Type: 0
+        - m_PropertyID: spread-bias
+          m_Stat: {fileID: 11400000, guid: 99b775cb7f007bc4db3a992b914ff101, type: 2}
+          m_Type: 0
+        - m_PropertyID: max-spread-x
+          m_Stat: {fileID: 11400000, guid: 6a17625fe4a0a084a828fb2beee44ada, type: 2}
+          m_Type: 0
+        - m_PropertyID: max-spread-y
+          m_Stat: {fileID: 11400000, guid: 50216b1cbd196d145806706cddd72278, type: 2}
+          m_Type: 0
+        m_Multiplier: 1
+    - rid: 5290055110292931192
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055110292931193
+      type: {class: GetRuntimeItemLastUnequipped, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data: 
+    - rid: 5290055110292931194
+      type: {class: InstructionInventorySetRuntimeItem, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Set:
+          m_Property:
+            rid: 5290055110292931195
+        m_RuntimeItem:
+          m_Property:
+            rid: 5290055110292931196
+    - rid: 5290055110292931195
+      type: {class: SetRuntimeItemNone, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data: 
+    - rid: 5290055110292931196
+      type: {class: GetRuntimeItemLocalName, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Variable:
+          m_TypeID:
+            m_String: runtime-item
+          m_Variable:
+            rid: 5290055110292931197
+          m_Name:
+            m_String: current-weapon-equipped
+            m_ID: -1524906774
+    - rid: 5290055110292931197
+      type: {class: PropertyGetGameObject, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Property:
+          rid: 5290055110292931198
+    - rid: 5290055110292931198
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055119845982629
+      type: {class: InstructionShooterSetSightId, ns: GameCreator.Runtime.Shooter, asm: GameCreator.Runtime.Shooter}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Character:
+          m_Property:
+            rid: 5290055119845982630
+        m_Weapon:
+          m_Property:
+            rid: 5290055119845982631
+        m_SightId:
+          m_Property:
+            rid: 5290055119845982632
+    - rid: 5290055119845982630
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055119845982631
+      type: {class: GetWeaponNone, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055119845982632
+      type: {class: GetStringId, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Id:
+          m_String: aim-top-down

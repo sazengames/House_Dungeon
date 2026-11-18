@@ -39,6 +39,15 @@ namespace GameCreator.Runtime.Inventory.UnityUI
         [SerializeField] private GameObject m_PrefabSocket;
         [SerializeField] private RectTransform m_SocketsContent;
 
+        // DEMON INCURSION: rotation ------------------------------------------------------------
+
+        /// <summary>Turns the icon a quarter turn clockwise for items lying on their side.</summary>
+        public void SetIconRotated(bool rotated)
+        {
+            if (this.m_Icon == null) return;
+            this.m_Icon.rectTransform.localEulerAngles = new Vector3(0f, 0f, rotated ? -90f : 0f);
+        }
+
         // PROTECTED METHODS: ---------------------------------------------------------------------
         
         protected void RefreshItemUI(Bag bag, Item item, bool forceSingleChunk)
@@ -88,8 +97,8 @@ namespace GameCreator.Runtime.Inventory.UnityUI
         {
             Shape itemShape = runtimeItem?.Item != null ? runtimeItem.Item.Shape : null;
                         
-            this.m_Width.Text = itemShape?.Width.ToString() ?? string.Empty;
-            this.m_Height.Text = itemShape?.Height.ToString() ?? string.Empty;
+            this.m_Width.Text = itemShape != null ? runtimeItem.GridWidth.ToString() : string.Empty; // DEMON INCURSION: as it lies now
+            this.m_Height.Text = itemShape != null ? runtimeItem.GridHeight.ToString() : string.Empty;
             //this.m_Weight.Text = itemShape?.Weight.ToString() ?? string.Empty;
             this.m_Weight.Text = itemShape != null ? WeightFormat.ToKg(itemShape.Weight) : string.Empty;
 
@@ -193,4 +202,4 @@ namespace GameCreator.Runtime.Inventory.UnityUI
             return string.Compare(x.ID.String, y.ID.String, StringComparison.InvariantCulture);
         }
     }
-}
+}

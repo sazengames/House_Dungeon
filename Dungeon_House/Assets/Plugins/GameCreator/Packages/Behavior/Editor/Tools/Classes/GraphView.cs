@@ -99,7 +99,13 @@ namespace GameCreator.Editor.Behavior
             this.m_Content.Add(node);
         }
         
-        public void RemoveNode<T>(T node) where T : TNodeTool
+        // DEMON INCURSION: notes and groups sit behind the nodes
+        public void InsertBehindNodes(VisualElement element, int index)
+        {
+            this.m_Content.Insert(Mathf.Clamp(index, 0, this.m_Content.childCount), element);
+        }
+
+                public void RemoveNode<T>(T node) where T : TNodeTool
         {
             this.m_Content.Remove(node);
         }

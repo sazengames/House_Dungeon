@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 351c4a14c3947e24d8bb20be04016cd2, type: 3}
+  m_Name: CleanFlat
+  m_EditorClassIdentifier: Assembly-CSharp::DemonIncursion.UI.Themes.UITheme
+  _displayName: Clean Flat
+  _styleSheet: {fileID: 7433441132597879392, guid: 033743dbd303d75498f30c50e0607281, type: 3}
+  _hideLinesBehindImages: 1
+  _sliceScale: 1
+  _colors:
+  - Key: text
+    Override: 1
+    Color: {r: 0.9098039, g: 0.93333334, b: 0.96862745, a: 1}
+  - Key: text_dim
+    Override: 1
+    Color: {r: 0.6392157, g: 0.6784314, b: 0.7411765, a: 1}
+  - Key: accent
+    Override: 1
+    Color: {r: 0.39607844, g: 0.8509804, b: 0.83137256, a: 1}
+  - Key: health
+    Override: 1
+    Color: {r: 0.8980392, g: 0.28235295, b: 0.3019608, a: 1}
+  - Key: stamina
+    Override: 1
+    Color: {r: 0.9490196, g: 0.75686276, b: 0.30588236, a: 1}
+  - Key: ok
+    Override: 0
+    Color: {r: 0.376, g: 0.784, b: 0.431, a: 0.45}
+  - Key: bad
+    Override: 0
+    Color: {r: 0.9, g: 0.275, b: 0.275, a: 0.45}
+  - Key: panel
+    Override: 1
+    Color: {r: 0.28627452, g: 0.3019608, b: 0.33333334, a: 0.9607843}
+  - Key: section
+    Override: 1
+    Color: {r: 0.30980393, g: 0.33333334, b: 0.36862746, a: 1}
+  - Key: cell
+    Override: 1
+    Color: {r: 0.27058825, g: 0.28235295, b: 0.30588236, a: 1}
+  - Key: item
+    Override: 1
+    Color: {r: 0.33333334, g: 0.35686275, b: 0.40784314, a: 1}
+  - Key: lines
+    Override: 1
+    Color: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+  - Key: button
+    Override: 1
+    Color: {r: 0.34509805, g: 0.37254903, b: 0.42352942, a: 1}
+  - Key: button_hover
+    Override: 1
+    Color: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+  - Key: scroll_track
+    Override: 1
+    Color: {r: 0.27058825, g: 0.28235295, b: 0.30588236, a: 1}
+  - Key: scroll_handle
+    Override: 1
+    Color: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+  _images:
+  - Key: window
+    Sprite: {fileID: 21300000, guid: 0337e4691d7fdbf41a61eeaf47b20e76, type: 3}
+    Asset: {fileID: 2800000, guid: 0337e4691d7fdbf41a61eeaf47b20e76, type: 3}
+  - Key: toolbar
+    Sprite: {fileID: 21300000, guid: 77934f2a9978cdc458951daf090c7f09, type: 3}
+    Asset: {fileID: 2800000, guid: 77934f2a9978cdc458951daf090c7f09, type: 3}
+  - Key: section
+    Sprite: {fileID: 21300000, guid: 29ac729beab4d934cae25b5f8286239c, type: 3}
+    Asset: {fileID: 2800000, guid: 29ac729beab4d934cae25b5f8286239c, type: 3}
+  - Key: popup
+    Sprite: {fileID: 21300000, guid: 5e751b534f7c7744a8b5bb54a3ad05ba, type: 3}
+    Asset: {fileID: 2800000, guid: 5e751b534f7c7744a8b5bb54a3ad05ba, type: 3}
+  - Key: tooltip
+    Sprite: {fileID: 21300000, guid: fa556b078d3a3f5469a8081f942a6fea, type: 3}
+    Asset: {fileID: 2800000, guid: fa556b078d3a3f5469a8081f942a6fea, type: 3}
+  - Key: menu
+    Sprite: {fileID: 21300000, guid: 960a29f332fb2ed489c544be2f402738, type: 3}
+    Asset: {fileID: 2800000, guid: 960a29f332fb2ed489c544be2f402738, type: 3}
+  - Key: container_icon
+    Sprite: {fileID: 21300000, guid: 6593ee57750c01b46bbd2cb0278c94af, type: 3}
+    Asset: {fileID: 2800000, guid: 6593ee57750c01b46bbd2cb0278c94af, type: 3}
+  - Key: button
+    Sprite: {fileID: 21300000, guid: 9d25c786ffa4d3a4e83fcce4a2e1e8ce, type: 3}
+    Asset: {fileID: 2800000, guid: 9d25c786ffa4d3a4e83fcce4a2e1e8ce, type: 3}
+  - Key: button_hover
+    Sprite: {fileID: 21300000, guid: c9636407fbb580f41880868d5afc2fe5, type: 3}
+    Asset: {fileID: 2800000, guid: c9636407fbb580f41880868d5afc2fe5, type: 3}
+  - Key: button_pressed
+    Sprite: {fileID: 21300000, guid: 7ba4a5defa4335b4da74440dfd71c743, type: 3}
+    Asset: {fileID: 2800000, guid: 7ba4a5defa4335b4da74440dfd71c743, type: 3}
+  - Key: close_button
+    Sprite: {fileID: 21300000, guid: cfe2245f09a498b4387f4d2595d24f79, type: 3}
+    Asset: {fileID: 2800000, guid: cfe2245f09a498b4387f4d2595d24f79, type: 3}
+  - Key: menu_item
+    Sprite: {fileID: 21300000, guid: 0adc7bfe9a984dd4ebcbdc57298e1d86, type: 3}
+    Asset: {fileID: 2800000, guid: 0adc7bfe9a984dd4ebcbdc57298e1d86, type: 3}
+  - Key: menu_item_hover
+    Sprite: {fileID: 21300000, guid: bf2a793327c19a247891e0ca31881c9c, type: 3}
+    Asset: {fileID: 2800000, guid: bf2a793327c19a247891e0ca31881c9c, type: 3}
+  - Key: cell
+    Sprite: {fileID: 21300000, guid: 18cbb103c1d39a44cae92fae6ea971ed, type: 3}
+    Asset: {fileID: 2800000, guid: 18cbb103c1d39a44cae92fae6ea971ed, type: 3}
+  - Key: item
+    Sprite: {fileID: 21300000, guid: 6d951d2631965a64f88ec71052f0eaaa, type: 3}
+    Asset: {fileID: 2800000, guid: 6d951d2631965a64f88ec71052f0eaaa, type: 3}
+  - Key: item_hover
+    Sprite: {fileID: 21300000, guid: 5e4c6d29d132dff4080e6584d7b04da9, type: 3}
+    Asset: {fileID: 2800000, guid: 5e4c6d29d132dff4080e6584d7b04da9, type: 3}
+  - Key: item_selected
+    Sprite: {fileID: 21300000, guid: 6d36ecd90f69c924e882d5b6c8e16bdb, type: 3}
+    Asset: {fileID: 2800000, guid: 6d36ecd90f69c924e882d5b6c8e16bdb, type: 3}
+  - Key: item_hidden
+    Sprite: {fileID: 21300000, guid: b691db51ec39e2742b768ed29bd57c98, type: 3}
+    Asset: {fileID: 2800000, guid: b691db51ec39e2742b768ed29bd57c98, type: 3}
+  - Key: equip_slot
+    Sprite: {fileID: 21300000, guid: a9472b681dee38447b85df72bf78dba1, type: 3}
+    Asset: {fileID: 2800000, guid: a9472b681dee38447b85df72bf78dba1, type: 3}
+  - Key: equip_slot_hover
+    Sprite: {fileID: 21300000, guid: 978f50a5d5242fd488ec88ac3c98a347, type: 3}
+    Asset: {fileID: 2800000, guid: 978f50a5d5242fd488ec88ac3c98a347, type: 3}
+  - Key: pouch
+    Sprite: {fileID: 21300000, guid: 37e7617945e571446832c37dc4c1da88, type: 3}
+    Asset: {fileID: 2800000, guid: 37e7617945e571446832c37dc4c1da88, type: 3}
+  - Key: equip_key
+    Sprite: {fileID: 21300000, guid: 3608ba871543cf8459b2148696814f58, type: 3}
+    Asset: {fileID: 2800000, guid: 3608ba871543cf8459b2148696814f58, type: 3}
+  - Key: bar_track
+    Sprite: {fileID: 21300000, guid: 38e8443db7165f44198215b6f30be8af, type: 3}
+    Asset: {fileID: 2800000, guid: 38e8443db7165f44198215b6f30be8af, type: 3}
+  - Key: bar_health
+    Sprite: {fileID: 21300000, guid: 559a2b02fec1293429d8a95d06ac9b7b, type: 3}
+    Asset: {fileID: 2800000, guid: 559a2b02fec1293429d8a95d06ac9b7b, type: 3}
+  - Key: bar_stamina
+    Sprite: {fileID: 21300000, guid: baf21d1165dd65a46800affb5260d8cb, type: 3}
+    Asset: {fileID: 2800000, guid: baf21d1165dd65a46800affb5260d8cb, type: 3}
+  - Key: scroll_track
+    Sprite: {fileID: 21300000, guid: 3001fdfd2f5f0394aa7b92d3e83c091d, type: 3}
+    Asset: {fileID: 2800000, guid: 3001fdfd2f5f0394aa7b92d3e83c091d, type: 3}
+  - Key: scroll_handle
+    Sprite: {fileID: 21300000, guid: 4ad0fca1cdbaebd48a27d3688cee952a, type: 3}
+    Asset: {fileID: 2800000, guid: 4ad0fca1cdbaebd48a27d3688cee952a, type: 3}
+  - Key: hud_panel
+    Sprite: {fileID: 21300000, guid: 72c1e2b338293a442bffd63e3bb2be12, type: 3}
+    Asset: {fileID: 2800000, guid: 72c1e2b338293a442bffd63e3bb2be12, type: 3}
+  - Key: hud_bar_track
+    Sprite: {fileID: 21300000, guid: 5b982bf1eb35dbe49ba42ed84767b2a5, type: 3}
+    Asset: {fileID: 2800000, guid: 5b982bf1eb35dbe49ba42ed84767b2a5, type: 3}
+  - Key: hud_bar_fill
+    Sprite: {fileID: 21300000, guid: 55fd01c6541d0ae48927dbc195b2b37c, type: 3}
+    Asset: {fileID: 2800000, guid: 55fd01c6541d0ae48927dbc195b2b37c, type: 3}
+  - Key: ammo_panel
+    Sprite: {fileID: 21300000, guid: dc44e0db3a4a6ae498462e27a03e64de, type: 3}
+    Asset: {fileID: 2800000, guid: dc44e0db3a4a6ae498462e27a03e64de, type: 3}
+  - Key: ammo_bullet
+    Sprite: {fileID: 21300000, guid: 3fd3648bb3bdee24ab55b4272d0276b5, type: 3}
+    Asset: {fileID: 2800000, guid: 3fd3648bb3bdee24ab55b4272d0276b5, type: 3}
+  - Key: ammo_bullet_spent
+    Sprite: {fileID: 21300000, guid: 890e96417766a0d41a951c04e8ad0f79, type: 3}
+    Asset: {fileID: 2800000, guid: 890e96417766a0d41a951c04e8ad0f79, type: 3}

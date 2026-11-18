@@ -6,6 +6,18 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_DungeonHouse/_Scenes/Demo/Demo_MainMenu.unity
+    guid: 2c907bb9926210343a8babe3bcce59ae
+  - enabled: 1
+    path: Assets/_DungeonHouse/_Scenes/Demo/Demo_Hub.unity
+    guid: e4cf84f19f9cf5a42bb2eb6f34c4b110
+  - enabled: 1
+    path: Assets/_DungeonHouse/_Scenes/Demo/Demo_Raid_Outskirts.unity
+    guid: a63088a13c6356d46ae45e8bc3702ecd
+  - enabled: 1
+    path: Assets/_DungeonHouse/_Scenes/Demo/Demo_Raid_Bunker.unity
+    guid: 0a26e4336501c0042bb98d683b7c737f
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:

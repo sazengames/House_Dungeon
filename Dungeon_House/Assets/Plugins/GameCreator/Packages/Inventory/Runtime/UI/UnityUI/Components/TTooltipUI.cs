@@ -36,7 +36,29 @@ namespace GameCreator.Runtime.Inventory.UnityUI
             
             this.m_InputMouse.OnStartup();
             this.SetTooltip(false);
+
+            // DEMON INCURSION: a tooltip never takes the mouse. Pushed inside its window near
+            // the bottom edge it could sit under the pointer, steal the hover from the cell,
+            // hide, give the hover back and show again: a flicker.
+            if (this.m_Tooltip != null)
+            {
+                CanvasGroup group = this.m_Tooltip.GetComponent<CanvasGroup>();
+                if (group == null) group = this.m_Tooltip.gameObject.AddComponent<CanvasGroup>();
+                group.blocksRaycasts = false;
+                group.interactable = false;
+
+                // DEMON INCURSION: each bag UI is its own canvas, so a tooltip or dragged item
+                // from the loot window was drawn under the inventory window. Tooltips now draw
+                // above every window.
+                Canvas canvas = this.m_Tooltip.GetComponent<Canvas>();
+                if (canvas == null) canvas = this.m_Tooltip.gameObject.AddComponent<Canvas>();
+                canvas.overrideSorting = true;
+                canvas.sortingOrder = TOOLTIP_SORTING_ORDER;
+            }
         }
+
+        // DEMON INCURSION: sorting order of every inventory tooltip and drag picture.
+        public const int TOOLTIP_SORTING_ORDER = 30000;
 
         protected virtual void OnEnable()
         {
@@ -124,6 +146,36 @@ namespace GameCreator.Runtime.Inventory.UnityUI
         protected bool CheckBagConditions(Bag bag)
         {
             return bag != null && this.m_FromBag.Match(bag, bag.Args);
+        }
+
+        // DEMON INCURSION: helpers for tooltips that share the screen with another bag UI.
+
+        protected bool IsTooltipVisible => this.m_Tooltip != null && this.m_Tooltip.gameObject.activeSelf;
+
+        /// <summary>True when the pointer is over the area this tooltip is kept inside.</summary>
+        protected bool PointerInside()
+        {
+            if (this.m_RectTransform == null) return false;
+            Camera camera = this.m_Canvas != null && this.m_Canvas.renderMode != RenderMode.ScreenSpaceOverlay
+                ? this.m_Canvas.worldCamera
+                : null;
+
+            return RectTransformUtility.RectangleContainsScreenPoint(
+                this.m_RectTransform,
+                this.m_InputMouse.Read(),
+                camera
+            );
+        }
+
+        /// <summary>True when the cell belongs to the same bag UI as this tooltip (or this tooltip is in none).</summary>
+        protected bool IsSameUI(BagCellUI cellUI)
+        {
+            if (cellUI == null) return true;
+
+            TBagUI ownBagUI = this.GetComponentInParent<TBagUI>(true);
+            if (ownBagUI == null) return true;
+
+            return cellUI.transform.IsChildOf(ownBagUI.transform);
         }
     }
 }

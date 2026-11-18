@@ -13,20 +13,21 @@ namespace GameCreator.Editor.Behavior
         
         // PROPERTIES: ----------------------------------------------------------------------------
         
-        private static float Spacing => 15f;
-        private static int Thickness => 10;
+        private static float Spacing => 20f;
+        private static int Thickness => 8;
         
+        // DEMON INCURSION: cooler, calmer grid
         private static Color LineColor => EditorGUIUtility.isProSkin 
-            ? new Color(200/255f, 200/255f, 200/255f, 0.05f) 
-            : new Color(65/255f, 65/255f, 65/255f, 0.07f);
+            ? new Color(150/255f, 170/255f, 200/255f, 0.045f) 
+            : new Color(40/255f, 60/255f, 90/255f, 0.06f);
 
         private static Color ThickLineColor => EditorGUIUtility.isProSkin
-            ? new Color(200/255f, 200/255f, 200/255f, 0.1f) 
-            : new Color(65/255f, 65/255f, 65/255f, 0.1f);
+            ? new Color(150/255f, 175/255f, 210/255f, 0.11f) 
+            : new Color(40/255f, 60/255f, 90/255f, 0.12f);
 
         private static Color BackgroundColor => EditorGUIUtility.isProSkin
-            ? new Color(32 / 255f, 32 / 255f, 32 / 255f)
-            : new Color(180 / 255f, 180 / 255f, 180 / 255f);
+            ? new Color(27 / 255f, 30 / 255f, 35 / 255f)
+            : new Color(196 / 255f, 200 / 255f, 207 / 255f);
         
         // CONSTRUCTOR: ---------------------------------------------------------------------------
 

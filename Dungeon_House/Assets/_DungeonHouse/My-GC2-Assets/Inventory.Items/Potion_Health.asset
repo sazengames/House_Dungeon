@@ -16,8 +16,7 @@ MonoBehaviour:
     m_SerializedID:
       m_String: rpg-potion_health
   m_Parent: {fileID: 11400000, guid: e123828661adfc14898d7addfdd1c569, type: 2}
-  m_Prefab: {fileID: 1630279693820469533, guid: fbac1b677550d4e79ac2c572fdcdc4a2,
-    type: 3}
+  m_Prefab: {fileID: 1630279693820469533, guid: fbac1b677550d4e79ac2c572fdcdc4a2, type: 3}
   m_CanDrop:
     m_IsEnabled: 1
     m_Value:
@@ -66,8 +65,14 @@ MonoBehaviour:
         m_Property:
           rid: 2531411309620625444
     m_Overrides:
-      m_Keys: []
-      m_Values: []
+      m_Keys:
+      - m_String: search-time
+      - m_String: rarity
+      m_Values:
+      - m_Override: 0
+        m_Number: 0
+      - m_Override: 0
+        m_Number: 0
   m_Sockets:
     m_InheritFromParent: 1
     m_List: []
@@ -103,6 +108,7 @@ MonoBehaviour:
         - rid: 909410723659776000
         - rid: 2531411309620625445
         - rid: 909410723659776032
+        - rid: 5290055234010481596
     m_ExecuteFromParent: 1
   m_Crafting:
     m_Ingredients:
@@ -115,6 +121,7 @@ MonoBehaviour:
       m_Item: {fileID: 11400000, guid: 2e3450dde22bb6f4fb66e3fcfbf317de, type: 2}
       m_Amount: 2
     m_CanCraft: 1
+    m_CanCombine: 0
     m_ConditionsCraft:
       m_Conditions:
         m_Conditions:
@@ -133,8 +140,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 909410723659776000
-      type: {class: InstructionCharacterGesture, ns: GameCreator.Runtime.VisualScripting,
-        asm: GameCreator.Runtime.Core}
+      type: {class: InstructionCharacterGesture, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
       data:
         m_Breakpoint: 0
         m_IsEnabled: 1
@@ -164,8 +170,7 @@ MonoBehaviour:
       type: {class: GetGameObjectTarget, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data: 
     - rid: 909410723659776028
-      type: {class: InstructionCharacterAttachProp, ns: GameCreator.Runtime.VisualScripting,
-        asm: GameCreator.Runtime.Core}
+      type: {class: InstructionCharacterAttachProp, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
       data:
         m_Breakpoint: 0
         m_IsEnabled: 1
@@ -188,14 +193,12 @@ MonoBehaviour:
     - rid: 909410723659776030
       type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data:
-        m_GameObject: {fileID: 8362389284515175048, guid: 8aef3cfbcb52e43f2b55c1dc4b235dd8,
-          type: 3}
+        m_GameObject: {fileID: 8362389284515175048, guid: 8aef3cfbcb52e43f2b55c1dc4b235dd8, type: 3}
     - rid: 909410723659776031
       type: {class: GetGameObjectTarget, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data: 
     - rid: 909410723659776032
-      type: {class: InstructionCharacterRemoveProp, ns: GameCreator.Runtime.VisualScripting,
-        asm: GameCreator.Runtime.Core}
+      type: {class: InstructionCharacterRemoveProp, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
       data:
         m_Breakpoint: 0
         m_IsEnabled: 1
@@ -209,14 +212,12 @@ MonoBehaviour:
     - rid: 909410723659776034
       type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data:
-        m_GameObject: {fileID: 8362389284515175048, guid: 8aef3cfbcb52e43f2b55c1dc4b235dd8,
-          type: 3}
+        m_GameObject: {fileID: 8362389284515175048, guid: 8aef3cfbcb52e43f2b55c1dc4b235dd8, type: 3}
     - rid: 909410723659776051
       type: {class: GetGameObjectTarget, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data: 
     - rid: 1850708148588380251
-      type: {class: ConditionMathCompareBooleans, ns: GameCreator.Runtime.VisualScripting,
-        asm: GameCreator.Runtime.Core}
+      type: {class: ConditionMathCompareBooleans, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
       data:
         m_Breakpoint: 0
         m_IsEnabled: 1
@@ -271,8 +272,7 @@ MonoBehaviour:
       data:
         m_Value: Health
     - rid: 2531411309620625445
-      type: {class: InstructionCommonDebugNumber, ns: GameCreator.Runtime.VisualScripting,
-        asm: GameCreator.Runtime.Core}
+      type: {class: InstructionCommonDebugNumber, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
       data:
         m_Breakpoint: 0
         m_IsEnabled: 1
@@ -281,14 +281,12 @@ MonoBehaviour:
           m_Property:
             rid: 2531411309620625447
     - rid: 2531411309620625447
-      type: {class: GetDecimalInventoryLastItemUsedProperty, ns: GameCreator.Runtime.Inventory,
-        asm: GameCreator.Runtime.Inventory}
+      type: {class: GetDecimalInventoryLastItemUsedProperty, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
       data:
         m_ItemProperty:
           m_String: health
     - rid: 2531411309620625448
-      type: {class: InstructionCommonAudioUIPlay, ns: GameCreator.Runtime.VisualScripting,
-        asm: GameCreator.Runtime.Core}
+      type: {class: InstructionCommonAudioUIPlay, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
       data:
         m_Breakpoint: 0
         m_IsEnabled: 1
@@ -309,8 +307,7 @@ MonoBehaviour:
       data:
         m_GameObject: {fileID: 0}
     - rid: 2531411309620625450
-      type: {class: InstructionGameObjectInstantiate, ns: GameCreator.Runtime.VisualScripting,
-        asm: GameCreator.Runtime.Core}
+      type: {class: InstructionGameObjectInstantiate, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
       data:
         m_Breakpoint: 0
         m_IsEnabled: 1
@@ -336,8 +333,7 @@ MonoBehaviour:
     - rid: 2531411309620625451
       type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data:
-        m_GameObject: {fileID: 5068778316981095999, guid: c2c82367436954824bb06a5ad313fdbf,
-          type: 3}
+        m_GameObject: {fileID: 5068778316981095999, guid: c2c82367436954824bb06a5ad313fdbf, type: 3}
     - rid: 2531411309620625454
       type: {class: SetGameObjectNone, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data: 
@@ -377,3 +373,15 @@ MonoBehaviour:
       type: {class: GetAnimationInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data:
         m_Value: {fileID: 7400000, guid: d9090db13bf7745bf8ec3e9f419edb91, type: 2}
+    - rid: 5290055234010481596
+      type: {class: InstructionCommonDebugText, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Message:
+          m_Property:
+            rid: 5290055234010481597
+    - rid: 5290055234010481597
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: health potion used

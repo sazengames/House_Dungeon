@@ -41,6 +41,11 @@ namespace GameCreator.Runtime.Cameras
         /// </summary>
         [field: NonSerialized] public float Radius { get; private set; }
 
+        /// <summary>
+        /// The distance between the camera and the target with no zoom (the Distance offset's length)
+        /// </summary>
+        [field: NonSerialized] public float BaseRadius { get; private set; }
+
         // IMPLEMENTS: ----------------------------------------------------------------------------
 
         public override void OnAwake(TShotType shotType)
@@ -69,6 +74,7 @@ namespace GameCreator.Runtime.Cameras
         {
             float baseRadius = distance.magnitude;
             this.Radius = baseRadius;
+            this.BaseRadius = baseRadius;
 
             // Without a zoom system (or a degenerate offset) behave like a plain follow shot
             if (this.m_Zoom == null || baseRadius <= float.Epsilon) return distance;

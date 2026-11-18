@@ -14,6 +14,8 @@ namespace GameCreator.Runtime.Inventory.UnityUI
         // EXPOSED MEMBERS: -----------------------------------------------------------------------
 
         [SerializeField] private GridLayoutGroup m_Content;
+
+
         
         // PROPERTIES: ----------------------------------------------------------------------------
 

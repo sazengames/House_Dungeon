@@ -1,0 +1,432 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4844990413899774799
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2799036745389698662}
+  m_Layer: 0
+  m_Name: AR_Respawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2799036745389698662
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4844990413899774799}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.359, y: 0, z: -4.5992665}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 215597371404818691}
+  - {fileID: 3134460734831536533}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6463212371115881157
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3134460734831536533}
+  - component: {fileID: 3487948358879404510}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &3134460734831536533
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6463212371115881157}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2799036745389698662}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3487948358879404510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6463212371115881157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12e974e0945a20a43a9d7885f1419056, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnifiedEvents.UnifiedEvent
+  m_Instructions:
+    m_Instructions: []
+  m_TriggerEvent:
+    rid: 5290055409682875162
+  m_EventName: New Event
+  m_IfMode: 0
+  m_If:
+    m_Conditions: []
+  m_Then:
+    m_Instructions:
+    - rid: 5290055409682875075
+    - rid: 5290055409682875072
+    - rid: 5290055409682875079
+  m_ElseIf: []
+  m_Else:
+    m_Instructions: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5290055409682875072
+      type: {class: InstructionGameObjectSetActive, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_GameObject:
+          m_Property:
+            rid: 5290055409682875073
+        m_Active:
+          m_Property:
+            rid: 5290055409682875074
+    - rid: 5290055409682875073
+      type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_GameObject: {fileID: 215597371404818748}
+    - rid: 5290055409682875074
+      type: {class: GetBoolValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 1
+    - rid: 5290055409682875075
+      type: {class: InstructionCommonTimeWait, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Seconds:
+          m_Property:
+            rid: 5290055409682875076
+        m_Mode:
+          m_UpdateTime: 0
+    - rid: 5290055409682875076
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 5
+    - rid: 5290055409682875079
+      type: {class: InstructionGameObjectSetActive, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_GameObject:
+          m_Property:
+            rid: 5290055409682875080
+        m_Active:
+          m_Property:
+            rid: 5290055409682875081
+    - rid: 5290055409682875080
+      type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_GameObject: {fileID: 6463212371115881157}
+    - rid: 5290055409682875081
+      type: {class: GetBoolValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 0
+    - rid: 5290055409682875162
+      type: {class: EventOnEnable, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
+      data: 
+--- !u!1001 &4105189022928756385
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2799036745389698662}
+    m_Modifications:
+    - target: {fileID: 1931532094672271044, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_TriggerEvent
+      value: 5290055410307564106
+      objectReference: {fileID: 0}
+    - target: {fileID: 1931532094672271044, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564106]'
+      value: GameCreator.Runtime.Core GameCreator.Runtime.VisualScripting.EventOnEnable
+      objectReference: {fileID: 0}
+    - target: {fileID: 1931532094672271044, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564107]'
+      value: Assembly-CSharp-firstpass GameCreator.Runtime.Inventory.InstructionInventoryAddNItems
+      objectReference: {fileID: 0}
+    - target: {fileID: 1931532094672271044, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564108]'
+      value: GameCreator.Runtime.Inventory GameCreator.Runtime.Inventory.GetItemInstance
+      objectReference: {fileID: 0}
+    - target: {fileID: 1931532094672271044, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564109]'
+      value: GameCreator.Runtime.Core GameCreator.Runtime.Common.GetDecimalInteger
+      objectReference: {fileID: 0}
+    - target: {fileID: 1931532094672271044, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564110]'
+      value: GameCreator.Runtime.Core GameCreator.Runtime.Common.GetGameObjectSelf
+      objectReference: {fileID: 0}
+    - target: {fileID: 1931532094672271044, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_Instructions.m_Instructions.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1931532094672271044, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'm_Instructions.m_Instructions.Array.data[2]'
+      value: 5290055410307564107
+      objectReference: {fileID: 0}
+    - target: {fileID: 1931532094672271044, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564108].m_Item
+      value: 
+      objectReference: {fileID: 11400000, guid: c069a40ab58b3474a8d8abcb192f76fd, type: 2}
+    - target: {fileID: 1931532094672271044, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564109].m_Value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1931532094672271044, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564107].m_IsEnabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1931532094672271044, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564107].m_Breakpoint
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1931532094672271044, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564107].m_Bag.m_Property
+      value: 5290055410307564110
+      objectReference: {fileID: 0}
+    - target: {fileID: 1931532094672271044, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564107].m_Item.m_Property
+      value: 5290055410307564108
+      objectReference: {fileID: 0}
+    - target: {fileID: 1931532094672271044, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564107].m_Amount.m_Property
+      value: 5290055410307564109
+      objectReference: {fileID: 0}
+    - target: {fileID: 1953212853924171752, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_SaveUniqueID.m_UniqueID.m_SerializedID.m_String
+      value: 8d064249-aa03-4bf3-9d70-b6048b2aed1d
+      objectReference: {fileID: 0}
+    - target: {fileID: 4180883070197942173, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_Name
+      value: Pickup_Gun
+      objectReference: {fileID: 0}
+    - target: {fileID: 4180883070197942178, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4180883070197942178, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4180883070197942178, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4180883070197942178, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4180883070197942178, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4180883070197942178, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4180883070197942178, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4180883070197942178, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4180883070197942178, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4180883070197942178, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564111]'
+      value: GameCreator.Runtime.Core GameCreator.Runtime.VisualScripting.InstructionGameObjectSetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564112]'
+      value: GameCreator.Runtime.Core GameCreator.Runtime.Common.GetGameObjectInstance
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564113]'
+      value: GameCreator.Runtime.Core GameCreator.Runtime.Common.GetBoolValue
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564114]'
+      value: GameCreator.Runtime.Core GameCreator.Runtime.VisualScripting.InstructionGameObjectSetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564115]'
+      value: GameCreator.Runtime.Core GameCreator.Runtime.Common.GetGameObjectInstance
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564116]'
+      value: GameCreator.Runtime.Core GameCreator.Runtime.Common.GetBoolValue
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_Instructions.m_Instructions.Array.size
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'm_Instructions.m_Instructions.Array.data[7]'
+      value: 5290055410307564111
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'm_Instructions.m_Instructions.Array.data[8]'
+      value: 5290055410307564114
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564113].m_Value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564116].m_Value
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564111].m_IsEnabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564114].m_IsEnabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564111].m_Breakpoint
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564112].m_GameObject
+      value: 
+      objectReference: {fileID: 6463212371115881157}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564114].m_Breakpoint
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564115].m_GameObject
+      value: 
+      objectReference: {fileID: 215597371404818748}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564111].m_Active.m_Property
+      value: 5290055410307564113
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564114].m_Active.m_Property
+      value: 5290055410307564116
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564111].m_GameObject.m_Property
+      value: 5290055410307564112
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218038109331273486, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564114].m_GameObject.m_Property
+      value: 5290055410307564115
+      objectReference: {fileID: 0}
+    - target: {fileID: 8460902793908964481, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8473560981518607055, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8473560981518607055, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8637873807322640653, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564101]'
+      value: GameCreator.Runtime.Core GameCreator.Runtime.Common.GetDirectionValueDecimals
+      objectReference: {fileID: 0}
+    - target: {fileID: 8637873807322640653, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564102]'
+      value: GameCreator.Runtime.Core GameCreator.Runtime.Common.GetDecimalConstantZero
+      objectReference: {fileID: 0}
+    - target: {fileID: 8637873807322640653, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564103]'
+      value: GameCreator.Runtime.Core GameCreator.Runtime.Common.GetDecimalConstantZero
+      objectReference: {fileID: 0}
+    - target: {fileID: 8637873807322640653, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564104]'
+      value: GameCreator.Runtime.Core GameCreator.Runtime.Common.GetDecimalConstantZero
+      objectReference: {fileID: 0}
+    - target: {fileID: 8637873807322640653, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564105]'
+      value: GameCreator.Runtime.Core GameCreator.Runtime.Common.GetDecimalDecimal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8637873807322640653, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: 'managedReferences[5290055410307564122]'
+      value: GameCreator.Runtime.Inventory GameCreator.Runtime.Inventory.GetItemInstance
+      objectReference: {fileID: 0}
+    - target: {fileID: 8637873807322640653, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564122].m_Item
+      value: 
+      objectReference: {fileID: 11400000, guid: c069a40ab58b3474a8d8abcb192f76fd, type: 2}
+    - target: {fileID: 8637873807322640653, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564105].m_Value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8637873807322640653, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564101].m_X.m_Property
+      value: 5290055410307564102
+      objectReference: {fileID: 0}
+    - target: {fileID: 8637873807322640653, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564101].m_Y.m_Property
+      value: 5290055410307564105
+      objectReference: {fileID: 0}
+    - target: {fileID: 8637873807322640653, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055410307564101].m_Z.m_Property
+      value: 5290055410307564104
+      objectReference: {fileID: 0}
+    - target: {fileID: 8637873807322640653, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[5290055177212264823].m_Item.m_Property
+      value: 5290055410307564122
+      objectReference: {fileID: 0}
+    - target: {fileID: 8637873807322640653, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+      propertyPath: managedReferences[2342229642736042188].m_Offset.m_Property
+      value: 5290055410307564101
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+--- !u!4 &215597371404818691 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4180883070197942178, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+  m_PrefabInstance: {fileID: 4105189022928756385}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &215597371404818748 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4180883070197942173, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+  m_PrefabInstance: {fileID: 4105189022928756385}
+  m_PrefabAsset: {fileID: 0}

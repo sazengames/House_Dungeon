@@ -23,6 +23,11 @@ namespace GameCreator.Runtime.Inventory
         [SerializeField] private Cells m_Cells = new Cells();
         [SerializeField] private Stack m_Stack = new Stack();
         [SerializeField] private Matrix m_Matrix = new Matrix();
+
+        // DEMON INCURSION: hidden rows and rotation -----------------------------------------------
+        [NonSerialized] private BagGridRules m_Rules;
+        [NonSerialized] private bool m_AllowHidden;
+        [NonSerialized] private bool m_Syncing;
         
         // PROPERTIES: ----------------------------------------------------------------------------
 
@@ -71,11 +76,17 @@ namespace GameCreator.Runtime.Inventory
         public override void OnAwake(Bag bag)
         {
             base.OnAwake(bag);
+
+            // DEMON INCURSION: the matrix also holds the hidden rows under the visible grid.
+            this.m_Rules = bag.GetComponent<BagGridRules>();
             
             this.m_Matrix = new Matrix(
                 this.Bag.Shape.MaxWidth, 
-                this.Bag.Shape.MaxHeight
+                this.Bag.Shape.MaxHeight + this.HiddenRows
             );
+
+            this.Bag.Equipment.EventChange -= this.OnEquipmentChange;
+            this.Bag.Equipment.EventChange += this.OnEquipmentChange;
         }
 
         // CHECKERS: ------------------------------------------------------------------------------
@@ -134,7 +145,7 @@ namespace GameCreator.Runtime.Inventory
             Cell cellA = this.GetContent(positionA);
             if (cellA == null || cellA.Available) return false;
             
-            bool isAvailable = this.IsAvailableFor(cellA.Item, rootPositionTarget, cellA.RootRuntimeItemID);
+            bool isAvailable = this.IsAvailableFor(cellA.RootRuntimeItem, rootPositionTarget, cellA.RootRuntimeItemID);
             if (isAvailable) return true;
             
             Cell cellB = this.GetContent(positionB);
@@ -222,7 +233,7 @@ namespace GameCreator.Runtime.Inventory
             int freeSpaces = 0;
             for (int i = 0; i < this.m_Matrix.MatrixWidth; ++i)
             {
-                for (int j = 0; j < this.m_Matrix.MatrixHeight; ++j)
+                for (int j = 0; j < this.VisibleHeight; ++j) // DEMON INCURSION: hidden rows don't count
                 {
                     if (this.m_Matrix[i, j] == IdString.EMPTY)
                     {
@@ -258,8 +269,8 @@ namespace GameCreator.Runtime.Inventory
                 return true;
             }
 
-            int width = cellA.Item.Shape.Width;
-            int height = cellA.Item.Shape.Height;
+            int width = cellA.RootRuntimeItem.GridWidth;   // DEMON INCURSION: rotation
+            int height = cellA.RootRuntimeItem.GridHeight;
             
             IdString rootRuntimeID = this.m_Matrix[rootPositionSource];
 
@@ -295,6 +306,10 @@ namespace GameCreator.Runtime.Inventory
             IdString rootRuntimeItemID = this.m_Matrix[position];
             if (this.m_Cells.TryGetValue(rootRuntimeItemID, out Cell cell))
             {
+                // DEMON INCURSION: a stack always shares the rotation of its first item.
+                bool wasRotated = runtimeItem.IsRotated;
+                runtimeItem.IsRotated = cell.RootRuntimeItem != null && cell.RootRuntimeItem.IsRotated;
+
                 if (cell.Add(runtimeItem, allowStack))
                 {
                     this.m_Stack[runtimeItem.RuntimeID] = rootRuntimeItemID;
@@ -307,15 +322,17 @@ namespace GameCreator.Runtime.Inventory
                     
                     return true;
                 }
+
+                runtimeItem.IsRotated = wasRotated;
             }
             
             IdString runtimeItemID = runtimeItem.RuntimeID;
-            if (!this.IsAvailableFor(runtimeItem.Item, position, runtimeItemID)) return false;
+            if (!this.IsAvailableFor(runtimeItem, position, runtimeItemID)) return false;
             
             this.m_Cells.Add(runtimeItemID, new Cell(runtimeItem));
             
-            int width = runtimeItem.Item.Shape.Width;
-            int height = runtimeItem.Item.Shape.Height;
+            int width = runtimeItem.GridWidth;   // DEMON INCURSION: rotation
+            int height = runtimeItem.GridHeight;
 
             for (int i = 0; i < width; ++i)
             {
@@ -339,7 +356,7 @@ namespace GameCreator.Runtime.Inventory
         {
             for (int i = 0; i < this.m_Matrix.MatrixWidth; ++i)
             {
-                for (int j = 0; j < this.m_Matrix.MatrixHeight; ++j)
+                for (int j = 0; j < this.VisibleHeight; ++j) // DEMON INCURSION: never stack into hidden rows
                 {
                     Vector2Int stackPosition = new Vector2Int(i, j);
                     IdString parentRuntimeItemID = this.m_Matrix[stackPosition];
@@ -355,8 +372,11 @@ namespace GameCreator.Runtime.Inventory
                 }
             }
             
-            Vector2Int availablePosition = this.FindAvailableSpace(runtimeItem);
+            Vector2Int availablePosition = this.FindAvailableSpace(runtimeItem, out bool needsRotation);
             if (availablePosition == INVALID) return INVALID;
+
+            // DEMON INCURSION: turn the item if that's the only way it fits.
+            if (needsRotation) runtimeItem.IsRotated = !runtimeItem.IsRotated;
             
             return this.Add(runtimeItem, availablePosition, allowStack)
                 ? availablePosition
@@ -439,13 +459,18 @@ namespace GameCreator.Runtime.Inventory
         {
             base.OnChangeShape();
 
+            // DEMON INCURSION: the hidden rows stay under the visible grid when it grows.
+            int hiddenRows = this.HiddenRows;
+            int oldVisible = this.m_Matrix.MatrixHeight - hiddenRows;
+            int newVisible = this.Bag.Shape.MaxHeight;
+
             Matrix matrix = new Matrix(
                 this.Bag.Shape.MaxWidth, 
-                this.Bag.Shape.MaxHeight
+                newVisible + hiddenRows
             );
 
             int width = Mathf.Min(this.m_Matrix.MatrixWidth, matrix.MatrixWidth);
-            int height = Mathf.Min(this.m_Matrix.MatrixHeight, matrix.MatrixHeight);
+            int height = Mathf.Min(Mathf.Max(0, oldVisible), newVisible);
 
             for (int i = 0; i < width; ++i)
             {
@@ -453,9 +478,446 @@ namespace GameCreator.Runtime.Inventory
                 {
                     matrix[i, j] = this.m_Matrix[i, j];
                 }
+
+                for (int k = 0; k < hiddenRows; ++k)
+                {
+                    int from = oldVisible + k;
+                    if (from < 0 || from >= this.m_Matrix.MatrixHeight) continue;
+                    matrix[i, newVisible + k] = this.m_Matrix[i, from];
+                }
             }
 
             this.m_Matrix = matrix;
+        }
+
+        // DEMON INCURSION: PUBLIC API ------------------------------------------------------------
+
+        /// <summary>Rows under the visible grid that hold equipped items (see Bag Grid Rules).</summary>
+        public int HiddenRows => this.m_Rules != null ? this.m_Rules.HiddenRows : 0;
+
+        /// <summary>Rows the player can see and use.</summary>
+        public int VisibleHeight => Math.Max(0, this.m_Matrix.MatrixHeight - this.HiddenRows);
+
+        public bool RotationAllowed => this.m_Rules == null || this.m_Rules.AllowRotation;
+
+        public bool IsHiddenPosition(Vector2Int position) => position.y >= this.VisibleHeight;
+
+        /// <summary>Can the item at this position turn 90 degrees where it is?</summary>
+        public bool CanRotate(Vector2Int position)
+        {
+            if (!this.RotationAllowed) return false;
+
+            Vector2Int root = this.FindRoot(position);
+            if (root == INVALID) return false;
+
+            Cell cell = this.GetContent(root);
+            if (cell == null || cell.Available || !cell.RootRuntimeItem.CanRotate) return false;
+
+            RuntimeItem item = cell.RootRuntimeItem;
+            return this.IsAvailableFor(
+                item.GridHeight, item.GridWidth, root,
+                this.IsHiddenPosition(root), cell.RootRuntimeItemID
+            );
+        }
+
+        /// <summary>Turns the item at this position 90 degrees, keeping its top-left corner.</summary>
+        public bool Rotate(Vector2Int position)
+        {
+            if (!this.CanRotate(position)) return false;
+
+            Vector2Int root = this.FindRoot(position);
+            Cell cell = this.GetContent(root);
+
+            this.Place(cell, root, root, !cell.RootRuntimeItem.IsRotated);
+            this.ExecuteEventChange();
+            return true;
+        }
+
+        /// <summary>Like CanMove, but the item lands turned the other way.</summary>
+        public bool CanMoveRotated(Vector2Int positionA, Vector2Int positionB)
+        {
+            if (!this.RotationAllowed) return false;
+
+            Vector2Int rootA = this.FindRoot(positionA);
+            if (rootA == INVALID) return false;
+
+            Cell cell = this.GetContent(rootA);
+            if (cell == null || cell.Available || !cell.RootRuntimeItem.CanRotate) return false;
+
+            RuntimeItem item = cell.RootRuntimeItem;
+            Vector2Int target = RotatedRoot(item, positionA - rootA, positionB);
+
+            return this.IsAvailableFor(
+                item.GridHeight, item.GridWidth, target,
+                false, cell.RootRuntimeItemID
+            );
+        }
+
+        /// <summary>Moves the item so the grabbed square lands on positionB, turned 90 degrees.</summary>
+        public bool MoveRotated(Vector2Int positionA, Vector2Int positionB)
+        {
+            if (!this.CanMoveRotated(positionA, positionB)) return false;
+
+            Vector2Int rootA = this.FindRoot(positionA);
+            Cell cell = this.GetContent(rootA);
+            Vector2Int target = RotatedRoot(cell.RootRuntimeItem, positionA - rootA, positionB);
+
+            this.Place(cell, rootA, target, !cell.RootRuntimeItem.IsRotated);
+            this.ExecuteEventChange();
+            return true;
+        }
+
+        /// <summary>Can the item be added with its top-left corner here, turned or not?</summary>
+        public bool CanAddAt(RuntimeItem runtimeItem, Vector2Int position, bool rotated)
+        {
+            if (runtimeItem == null || runtimeItem.Item == null) return false;
+
+            Cell cell = this.GetContent(position);
+            if (cell != null && !cell.Available) return cell.CanStack(runtimeItem);
+
+            bool turn = rotated && this.RotationAllowed && runtimeItem.CanRotate;
+            Shape shape = runtimeItem.Item.Shape;
+
+            return this.IsAvailableFor(
+                turn ? shape.Height : shape.Width,
+                turn ? shape.Width : shape.Height,
+                position, false, runtimeItem.RuntimeID
+            );
+        }
+
+        /// <summary>Adds the item with its top-left corner here, turned or not.</summary>
+        public bool Add(RuntimeItem runtimeItem, Vector2Int position, bool allowStack, bool rotated)
+        {
+            if (runtimeItem == null) return false;
+
+            bool previous = runtimeItem.IsRotated;
+            runtimeItem.IsRotated = rotated && this.RotationAllowed && runtimeItem.CanRotate;
+
+            if (this.Add(runtimeItem, position, allowStack)) return true;
+
+            runtimeItem.IsRotated = previous;
+            return false;
+        }
+
+        /// <summary>
+        /// Sort button / hotkey: tops up partial stacks of the same item, then repacks the
+        /// visible grid biggest items first, turning an item when that is the only way it fits.
+        /// Equipped items in the hidden rows stay where they are. If the new layout can't hold
+        /// everything, nothing moves. Returns true if anything changed.
+        /// </summary>
+        public bool SortAndStack()
+        {
+            if (this.Bag == null) return false;
+            bool changed = this.MergeStacks();
+
+            List<Cell> cells = new List<Cell>();
+            Dictionary<IdString, Vector2Int> roots = new Dictionary<IdString, Vector2Int>();
+            Dictionary<IdString, bool> turned = new Dictionary<IdString, bool>();
+
+            foreach (Cell cell in this.m_Cells.Values)
+            {
+                if (cell == null || cell.Available) continue;
+
+                Vector2Int root = this.FindPosition(cell.RootRuntimeItemID);
+                if (root == INVALID || this.IsHiddenPosition(root)) continue;
+
+                cells.Add(cell);
+                roots[cell.RootRuntimeItemID] = root;
+                turned[cell.RootRuntimeItemID] = cell.RootRuntimeItem.IsRotated;
+            }
+
+            if (cells.Count == 0)
+            {
+                if (changed) this.ExecuteEventChange();
+                return changed;
+            }
+
+            cells.Sort((a, b) =>
+            {
+                RuntimeItem x = a.RootRuntimeItem;
+                RuntimeItem y = b.RootRuntimeItem;
+
+                int area = (y.GridWidth * y.GridHeight).CompareTo(x.GridWidth * x.GridHeight);
+                if (area != 0) return area;
+
+                int tall = Mathf.Max(y.GridWidth, y.GridHeight).CompareTo(Mathf.Max(x.GridWidth, x.GridHeight));
+                if (tall != 0) return tall;
+
+                int name = string.CompareOrdinal(x.Item.name, y.Item.name);
+                return name != 0 ? name : b.Count.CompareTo(a.Count);
+            });
+
+            // Lift everything off the visible grid, then put it back in order.
+            foreach (Cell cell in cells) this.Write(cell, roots[cell.RootRuntimeItemID], IdString.EMPTY);
+
+            List<Cell> placed = new List<Cell>();
+            Dictionary<IdString, Vector2Int> newRoots = new Dictionary<IdString, Vector2Int>();
+            bool fits = true;
+
+            foreach (Cell cell in cells)
+            {
+                RuntimeItem item = cell.RootRuntimeItem;
+                int width = item.IsRotated ? item.GridHeight : item.GridWidth;
+                int height = item.IsRotated ? item.GridWidth : item.GridHeight;
+
+                // Lying flat first (wider than tall), standing up only if that's all that fits.
+                bool rotated = width < height && this.RotationAllowed && item.CanRotate;
+                Vector2Int target = this.FindSpace(
+                    rotated ? height : width, rotated ? width : height, 0, this.VisibleHeight
+                );
+
+                if (target == INVALID && this.RotationAllowed && item.CanRotate)
+                {
+                    rotated = !rotated;
+                    target = this.FindSpace(
+                        rotated ? height : width, rotated ? width : height, 0, this.VisibleHeight
+                    );
+                }
+
+                if (target == INVALID)
+                {
+                    fits = false;
+                    break;
+                }
+
+                SetRotated(cell, rotated);
+                this.Write(cell, target, cell.RootRuntimeItemID);
+                placed.Add(cell);
+                newRoots[cell.RootRuntimeItemID] = target;
+            }
+
+            if (!fits)
+            {
+                // Undo: back to exactly where everything was.
+                foreach (Cell cell in placed) this.Write(cell, newRoots[cell.RootRuntimeItemID], IdString.EMPTY);
+                foreach (Cell cell in cells)
+                {
+                    SetRotated(cell, turned[cell.RootRuntimeItemID]);
+                    this.Write(cell, roots[cell.RootRuntimeItemID], cell.RootRuntimeItemID);
+                }
+
+                if (changed) this.ExecuteEventChange();
+                return changed;
+            }
+
+            this.ExecuteEventChange();
+            return true;
+        }
+
+        /// <summary>
+        /// Tops up partial stacks: moves items from smaller piles of the same item onto bigger
+        /// ones until they are full. Equipped and hidden items are left alone.
+        /// </summary>
+        public bool MergeStacks()
+        {
+            if (this.Bag == null) return false;
+
+            Dictionary<int, List<Cell>> groups = new Dictionary<int, List<Cell>>();
+            foreach (Cell cell in this.m_Cells.Values)
+            {
+                if (cell == null || cell.Available || cell.Item == null) continue;
+                if (this.Bag.Equipment.IsEquipped(cell.RootRuntimeItem)) continue;
+
+                Vector2Int root = this.FindPosition(cell.RootRuntimeItemID);
+                if (root == INVALID || this.IsHiddenPosition(root)) continue;
+
+                int key = cell.Item.ID.Hash;
+                if (!groups.TryGetValue(key, out List<Cell> list))
+                {
+                    list = new List<Cell>();
+                    groups[key] = list;
+                }
+
+                list.Add(cell);
+            }
+
+            bool changed = false;
+            foreach (List<Cell> list in groups.Values)
+            {
+                if (list.Count < 2) continue;
+                list.Sort((a, b) => b.Count.CompareTo(a.Count));
+
+                for (int i = 0; i < list.Count; ++i)
+                {
+                    Cell target = list[i];
+                    if (target.Available) continue;
+
+                    for (int j = list.Count - 1; j > i; --j)
+                    {
+                        Cell source = list[j];
+                        while (!source.Available && !target.Available && target.CanStack(source.Peek()))
+                        {
+                            Vector2Int targetRoot = this.FindPosition(target.RootRuntimeItemID);
+                            Vector2Int sourceRoot = this.FindPosition(source.RootRuntimeItemID);
+                            if (targetRoot == INVALID || sourceRoot == INVALID) break;
+
+                            RuntimeItem moving = source.Peek();
+                            RuntimeItem removed = this.Remove(moving);
+                            if (removed == null) break;
+
+                            if (!this.Add(removed, targetRoot, true))
+                            {
+                                if (!this.Add(removed, sourceRoot, true)) this.Add(removed, true);
+                                break;
+                            }
+
+                            changed = true;
+                        }
+                    }
+                }
+            }
+
+            return changed;
+        }
+
+        // Writes 'id' into every square the cell covers when its corner is at 'root'.
+        private void Write(Cell cell, Vector2Int root, IdString id)
+        {
+            RuntimeItem item = cell.RootRuntimeItem;
+            for (int i = 0; i < item.GridWidth; ++i)
+            {
+                for (int j = 0; j < item.GridHeight; ++j)
+                {
+                    this.m_Matrix[root + new Vector2Int(i, j)] = id;
+                }
+            }
+        }
+
+        private static void SetRotated(Cell cell, bool rotated)
+        {
+            foreach (IdString id in cell.List)
+            {
+                RuntimeItem stacked = cell.Get(id);
+                if (stacked != null) stacked.IsRotated = rotated;
+            }
+        }
+
+        /// <summary>
+        /// Moves equipped items into the hidden rows and unequipped ones back into the grid.
+        /// Runs by itself whenever equipment changes or an item leaves the bag.
+        /// </summary>
+        public void SyncHiddenRows()
+        {
+            if (this.HiddenRows <= 0 || this.m_Syncing || this.m_AllowHidden) return;
+            if (this.Bag == null || this.Bag.Equipment == null) return;
+
+            this.m_Syncing = true;
+            bool changed = false;
+
+            try
+            {
+                foreach (Cell cell in new List<Cell>(this.m_Cells.Values))
+                {
+                    if (cell == null || cell.Available) continue;
+
+                    RuntimeItem item = cell.RootRuntimeItem;
+                    Vector2Int root = this.FindPosition(cell.RootRuntimeItemID);
+                    if (root == INVALID) continue;
+
+                    bool isHidden = this.IsHiddenPosition(root);
+                    bool shouldHide = this.Bag.Equipment.IsEquipped(item) &&
+                                      (this.m_Rules == null || this.m_Rules.ShouldHide(item));
+
+                    if (shouldHide == isHidden) continue;
+
+                    int fromRow = shouldHide ? this.VisibleHeight : 0;
+                    int toRow = shouldHide ? this.m_Matrix.MatrixHeight : this.VisibleHeight;
+
+                    bool rotated = item.IsRotated;
+                    Vector2Int target = this.FindSpace(
+                        item.GridWidth, item.GridHeight, fromRow, toRow, cell.RootRuntimeItemID
+                    );
+
+                    if (target == INVALID && this.RotationAllowed && item.CanRotate)
+                    {
+                        target = this.FindSpace(
+                            item.GridHeight, item.GridWidth, fromRow, toRow, cell.RootRuntimeItemID
+                        );
+                        rotated = !rotated;
+                    }
+
+                    if (target == INVALID)
+                    {
+                        Debug.LogWarning(shouldHide
+                            ? $"[Bag Grid Rules] Not enough hidden rows for equipped '{item.Item.name}'. Add more Hidden Rows."
+                            : $"[Bag Grid Rules] No free space to show unequipped '{item.Item.name}'. It stays hidden until space frees up.");
+                        continue;
+                    }
+
+                    this.Place(cell, root, target, rotated);
+                    changed = true;
+                }
+            }
+            finally
+            {
+                this.m_Syncing = false;
+            }
+
+            if (changed) this.ExecuteEventChange();
+        }
+
+        public override void OnLoad(TokenBagItems tokenBagItems)
+        {
+            // Saved items may sit in the hidden rows; let them back in while loading.
+            this.m_AllowHidden = true;
+            try
+            {
+                base.OnLoad(tokenBagItems);
+            }
+            finally
+            {
+                this.m_AllowHidden = false;
+            }
+        }
+
+        private void OnEquipmentChange(RuntimeItem runtimeItem, int index)
+        {
+            this.SyncHiddenRows();
+        }
+
+        // Clears the item's squares at 'from' and fills them at 'to' with the new rotation.
+        // Every item in a stack shares the rotation.
+        private void Place(Cell cell, Vector2Int from, Vector2Int to, bool rotated)
+        {
+            RuntimeItem root = cell.RootRuntimeItem;
+            IdString rootID = cell.RootRuntimeItemID;
+
+            for (int i = 0; i < root.GridWidth; ++i)
+            {
+                for (int j = 0; j < root.GridHeight; ++j)
+                {
+                    this.m_Matrix[from + new Vector2Int(i, j)] = IdString.EMPTY;
+                }
+            }
+
+            foreach (IdString id in cell.List)
+            {
+                RuntimeItem stacked = cell.Get(id);
+                if (stacked != null) stacked.IsRotated = rotated;
+            }
+
+            for (int i = 0; i < root.GridWidth; ++i)
+            {
+                for (int j = 0; j < root.GridHeight; ++j)
+                {
+                    this.m_Matrix[to + new Vector2Int(i, j)] = rootID;
+                }
+            }
+        }
+
+        // Where the top-left corner goes so the grabbed square stays under the pointer after a
+        // quarter turn (clockwise when turning on, counter-clockwise when turning off).
+        private static Vector2Int RotatedRoot(RuntimeItem item, Vector2Int grabOffset, Vector2Int pointer)
+        {
+            return pointer - TurnOffset(item, grabOffset);
+        }
+
+        /// <summary>Where a grabbed square ends up inside the item after a quarter turn.</summary>
+        public static Vector2Int TurnOffset(RuntimeItem item, Vector2Int grabOffset)
+        {
+            return item.IsRotated
+                ? new Vector2Int(grabOffset.y, item.GridWidth - 1 - grabOffset.x)
+                : new Vector2Int(item.GridHeight - 1 - grabOffset.y, grabOffset.x);
         }
 
         // PRIVATE METHODS: -----------------------------------------------------------------------
@@ -467,10 +929,19 @@ namespace GameCreator.Runtime.Inventory
                 : runtimeItemID;
         }
 
-        private bool IsAvailableFor(Item item, Vector2Int rootPosition, params IdString[] ignoreRuntimeItemIDs)
+        // DEMON INCURSION: sized by the runtime item so rotation counts.
+        private bool IsAvailableFor(RuntimeItem runtimeItem, Vector2Int rootPosition, params IdString[] ignoreRuntimeItemIDs)
         {
-            int runtimeItemWidth = item.Shape.Width;
-            int runtimeItemHeight = item.Shape.Height;
+            return this.IsAvailableFor(
+                runtimeItem.GridWidth, runtimeItem.GridHeight,
+                rootPosition, this.m_AllowHidden, ignoreRuntimeItemIDs
+            );
+        }
+
+        private bool IsAvailableFor(int runtimeItemWidth, int runtimeItemHeight, Vector2Int rootPosition,
+            bool allowHidden, params IdString[] ignoreRuntimeItemIDs)
+        {
+            int maxRow = allowHidden ? this.m_Matrix.MatrixHeight : this.VisibleHeight;
             
             for (int i = 0; i < runtimeItemWidth; ++i)
             {
@@ -484,6 +955,7 @@ namespace GameCreator.Runtime.Inventory
                     
                     if (positionX >= this.m_Matrix.MatrixWidth) return false;
                     if (positionY >= this.m_Matrix.MatrixHeight) return false;
+                    if (positionY >= maxRow) return false; // DEMON INCURSION: hidden rows
         
                     IdString cellRuntimeItemID = this.m_Matrix[positionX, positionY];
                     if (!string.IsNullOrEmpty(cellRuntimeItemID.String))
@@ -508,15 +980,40 @@ namespace GameCreator.Runtime.Inventory
 
         private Vector2Int FindAvailableSpace(RuntimeItem runtimeItem)
         {
-            for (int j = 0; j < this.m_Matrix.MatrixHeight; ++j)
+            return this.FindAvailableSpace(runtimeItem, out _);
+        }
+
+        // DEMON INCURSION: searches the visible rows only, first as the item is turned now and
+        // then turned the other way. needsRotation says which one fit.
+        private Vector2Int FindAvailableSpace(RuntimeItem runtimeItem, out bool needsRotation)
+        {
+            needsRotation = false;
+
+            Vector2Int position = this.FindSpace(
+                runtimeItem.GridWidth, runtimeItem.GridHeight,
+                0, this.VisibleHeight, runtimeItem.RuntimeID
+            );
+
+            if (position != INVALID || !this.RotationAllowed || !runtimeItem.CanRotate) return position;
+
+            position = this.FindSpace(
+                runtimeItem.GridHeight, runtimeItem.GridWidth,
+                0, this.VisibleHeight, runtimeItem.RuntimeID
+            );
+
+            needsRotation = position != INVALID;
+            return position;
+        }
+
+        private Vector2Int FindSpace(int width, int height, int fromRow, int toRow, params IdString[] ignore)
+        {
+            for (int j = fromRow; j < toRow; ++j)
             {
                 for (int i = 0; i < this.m_Matrix.MatrixWidth; ++i)
                 {
                     Vector2Int position = new Vector2Int(i, j);
-                    if (this.IsAvailableFor(runtimeItem.Item, position, runtimeItem.RuntimeID))
-                    {
-                        return position;
-                    }
+                    if (j + height > toRow) continue;
+                    if (this.IsAvailableFor(width, height, position, true, ignore)) return position;
                 }
             }
 
@@ -572,8 +1069,8 @@ namespace GameCreator.Runtime.Inventory
             {
                 this.m_Cells.Remove(runtimeItem.RuntimeID);
                 
-                int width = runtimeItem.Item.Shape.Width;
-                int height = runtimeItem.Item.Shape.Height;
+                int width = runtimeItem.GridWidth;   // DEMON INCURSION: rotation
+                int height = runtimeItem.GridHeight;
 
                 for (int i = 0; i < width; ++i)
                 {
@@ -592,6 +1089,8 @@ namespace GameCreator.Runtime.Inventory
 
             this.ExecuteEventRemove(runtimeItem);
             this.ExecuteEventChange();
+
+            this.SyncHiddenRows(); // DEMON INCURSION: freed space may let a hidden item come back
 
             return runtimeItem;
         }

@@ -56,6 +56,7 @@ namespace GameCreator.Editor.Behavior
             
             this.m_StartMousePosition = eventMouseDown.localMousePosition;
             this.m_IsDragging = true;
+            ((TNodeTool) this.target).GraphTool.RecordUndo("Move Nodes"); // DEMON INCURSION
 
             this.target.CaptureMouse();
             eventMouseDown.StopPropagation();

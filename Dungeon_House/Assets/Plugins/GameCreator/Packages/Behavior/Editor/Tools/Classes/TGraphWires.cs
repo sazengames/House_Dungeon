@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using GameCreator.Editor.Common;
 using GameCreator.Runtime.Behavior;
+using GameCreator.Runtime.Common;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -28,6 +29,12 @@ namespace GameCreator.Editor.Behavior
         {
             this.m_GraphTool = graphTool;
             this.generateVisualContent += this.OnGenerateVisualContent;
+
+            // DEMON INCURSION: keep the flow dots moving while the game runs
+            this.schedule.Execute(() =>
+            {
+                if (Application.isPlaying && GraphModern.ShowFlow) this.MarkDirtyRepaint();
+            }).Every(33);
         }
 
         // DRAW METHODS: --------------------------------------------------------------------------
@@ -63,16 +70,36 @@ namespace GameCreator.Editor.Behavior
                         Vector2 pointA = outputPortTool.GetPortPositionFor(this);
                         Vector2 pointB = inputPortTool.GetPortPositionFor(this);
 
+                        // DEMON INCURSION: wires of selected nodes stand out, running ones flow
+                        float scale = this.m_GraphTool.View.Scale;
+                        Color wireColor = this.GetWireColor(inputPortTool.NodeTool);
+                        bool highlight = this.IsHighlighted(outputPortTool.NodeTool, inputPortTool.NodeTool);
+
+                        if (highlight)
+                        {
+                            DrawWire(
+                                painter,
+                                new Color(wireColor.r, wireColor.g, wireColor.b, 0.18f),
+                                WireUtils.WIRE_THICKNESS * 4f * scale,
+                                pointA, pointB,
+                                outputPortTool.Direction, inputPortTool.Direction,
+                                outputPortTool.Shape
+                            );
+                        }
+
                         DrawWire(
                             painter,
-                            this.GetWireColor(inputPortTool.NodeTool), 
-                            WireUtils.WIRE_THICKNESS * this.m_GraphTool.View.Scale, 
+                            highlight ? Color.Lerp(wireColor, Color.white, 0.35f) : wireColor, 
+                            WireUtils.WIRE_THICKNESS * (highlight ? 1.5f : 1f) * scale, 
                             pointA, 
                             pointB,
                             outputPortTool.Direction,
                             inputPortTool.Direction,
                             outputPortTool.Shape
                         );
+
+                        this.DrawFlow(painter, inputPortTool.NodeTool, wireColor, pointA, pointB,
+                            outputPortTool.Direction, inputPortTool.Direction, outputPortTool.Shape);
 
                         this.AfterDrawConnection(
                             context,
@@ -186,6 +213,39 @@ namespace GameCreator.Editor.Behavior
                     break;
                 
                 default: throw new ArgumentOutOfRangeException(nameof(wireShape), wireShape, null);
+            }
+        }
+
+        // DEMON INCURSION: ------------------------------------------------------------------------
+
+        private bool IsHighlighted(TNodeTool from, TNodeTool to)
+        {
+            Selection selection = this.m_GraphTool.Window.Selection;
+            return selection.IsSelected(from) || selection.IsSelected(to);
+        }
+
+        private void DrawFlow(Painter2D painter, TNodeTool target, Color color,
+            Vector2 a, Vector2 b, Vector2 directionA, Vector2 directionB, WireShape shape)
+        {
+            if (!Application.isPlaying || !GraphModern.ShowFlow || target == null) return;
+
+            Status status = TargetUtils.Get?.GetStatus(new IdString(target.NodeId)) ?? Status.Ready;
+            if (status != Status.Running) return;
+
+            const int DOTS = 3;
+            float radius = 3.2f * this.m_GraphTool.View.Scale;
+            float time = (float) EditorApplication.timeSinceStartup * 0.6f;
+
+            painter.fillColor = Color.Lerp(color, Color.white, 0.5f);
+            for (int i = 0; i < DOTS; ++i)
+            {
+                float t = Mathf.Repeat(time + i / (float) DOTS, 1f);
+                Vector2 point = WireUtils.PointOnWire(this.m_GraphTool, a, b, directionA, directionB, shape, t);
+
+                painter.BeginPath();
+                painter.Arc(point, radius, 0, Angle.Turns(1));
+                painter.ClosePath();
+                painter.Fill();
             }
         }
 

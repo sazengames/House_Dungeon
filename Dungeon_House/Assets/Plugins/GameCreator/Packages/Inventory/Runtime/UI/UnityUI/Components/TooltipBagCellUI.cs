@@ -45,12 +45,42 @@ namespace GameCreator.Runtime.Inventory.UnityUI
             );
         }
 
+        // DEMON INCURSION: an item bigger than 1x1 covers several cells. Moving across it fires
+        // exit + enter for every cell boundary, which rebuilt the tooltip each time (flicker).
+        // Now an exit only hides at the end of the frame, and an enter on another cell of the
+        // same item keeps the tooltip as it is.
+        [NonSerialized] private bool m_PendingHide;
+
+        protected override void LateUpdate()
+        {
+            base.LateUpdate();
+
+            if (!this.m_PendingHide) return;
+            this.m_PendingHide = false;
+            this.m_RuntimeItem = null;
+            this.SetTooltip(false);
+        }
+
         // CALLBACKS: -----------------------------------------------------------------------------
 
         private void OnHoverEnter(BagCellUI cellUI)
         {
-            this.m_RuntimeItem = RuntimeItem.UI_LastItemHovered;
-            if (this.m_RuntimeItem == null) return;
+            // DEMON INCURSION: with two bag UIs open (inventory + loot box) only the tooltip
+            // that lives in the same UI as the hovered cell reacts.
+            if (!this.IsSameUI(cellUI)) return;
+
+            RuntimeItem hovered = RuntimeItem.UI_LastItemHovered;
+            if (hovered == null) return;
+
+            // DEMON INCURSION: still on the same item: nothing to rebuild.
+            if (this.IsTooltipVisible && hovered == this.m_RuntimeItem)
+            {
+                this.m_PendingHide = false;
+                return;
+            }
+
+            this.m_PendingHide = false;
+            this.m_RuntimeItem = hovered;
 
             if (!this.CheckBagConditions(this.m_RuntimeItem?.Bag)) return;
             
@@ -62,7 +92,8 @@ namespace GameCreator.Runtime.Inventory.UnityUI
 
         private void OnHoverExit(BagCellUI cellUI)
         {
-            this.SetTooltip(false);
+            if (!this.IsSameUI(cellUI)) return; // DEMON INCURSION
+            this.m_PendingHide = true;          // DEMON INCURSION: hidden in LateUpdate unless re-entered
         }
     }
 }

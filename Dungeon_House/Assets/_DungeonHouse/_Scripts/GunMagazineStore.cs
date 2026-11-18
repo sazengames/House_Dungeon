@@ -29,6 +29,12 @@ public static class GunMagazineStore
     public static int Get(RuntimeItem item) =>
         Saved.TryGetValue(item.RuntimeID.String, out int rounds) ? rounds : 0;
 
+    /// <summary>Drops the saved rounds of an item that no longer exists (lost on death).</summary>
+    public static void Forget(RuntimeItem item)
+    {
+        if (item != null) Saved.Remove(item.RuntimeID.String);
+    }
+
     public static int Take(RuntimeItem item)
     {
         int rounds = Get(item);
@@ -47,6 +53,26 @@ public static class GunMagazineStore
         && item != null
         && Equipped.TryGetValue(character, out string id)
         && id == item.RuntimeID.String;
+
+    /// <summary>
+    /// Copies the rounds in every equipped gun's magazine onto its item, so they survive a
+    /// scene change (extracting, deploying). Restore Gun Magazine puts them back on equip.
+    /// </summary>
+    public static void SaveEquipped()
+    {
+        foreach (KeyValuePair<Character, string> entry in Equipped)
+        {
+            if (entry.Key == null || string.IsNullOrEmpty(entry.Value)) continue;
+
+            ShooterWeapon weapon = entry.Key.Combat.GetActiveWeapon<ShooterWeapon>();
+            if (weapon == null) continue;
+
+            if (entry.Key.Combat.RequestMunition(weapon) is ShooterMunition munition)
+            {
+                Saved[entry.Value] = munition.InMagazine;
+            }
+        }
+    }
 
     public static GunMagazineSaveData Export()
     {

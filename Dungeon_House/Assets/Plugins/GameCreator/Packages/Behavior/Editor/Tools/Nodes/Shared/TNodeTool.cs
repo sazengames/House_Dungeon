@@ -34,13 +34,10 @@ namespace GameCreator.Editor.Behavior
         private const float SNAP_VALUE = 10f;
         private const int SPACE_VALUE = 8;
         
-        private static readonly Color COLOR_SELECTION = EditorGUIUtility.isProSkin
-            ? new Color(230f/256f, 230f/256f, 230f/256f)
-            : new Color(60f/256f, 60/256f, 60/256f);
+        // DEMON INCURSION: accent-blue selection and a cool grey hover
+        private static readonly Color COLOR_SELECTION = GraphModern.Accent;
         
-        private static readonly Color COLOR_HOVER = EditorGUIUtility.isProSkin
-            ? new Color(145f/256f, 145f/256f, 145f/256f)
-            : new Color(120f/256f, 120f/256f, 120f/256f);
+        private static readonly Color COLOR_HOVER = GraphModern.Hover;
         
         private const int BORDER_EDITOR_WIDTH = 1;
         private const int BORDER_RUNTIME_WIDTH = 2;
@@ -152,6 +149,10 @@ namespace GameCreator.Editor.Behavior
         {
             this.name = NAME_ROOT;
 
+            // DEMON INCURSION: classes for the modern theme (colour per node kind)
+            this.AddToClassList("gc-node");
+            this.AddToClassList(GraphModern.KindClass(this.GetType()));
+
             this.GraphTool = graphTool;
             this.Property = property;
 
@@ -166,6 +167,8 @@ namespace GameCreator.Editor.Behavior
             this.m_Head.Add(this.m_HeadIcon);
             this.m_Head.Add(this.m_HeadLabel);
 
+            // DEMON INCURSION: soft shadow under the node
+            this.Add(new VisualElement { name = "GC-Graph-Node-Shadow", pickingMode = PickingMode.Ignore });
             this.Add(this.m_Wrap);
             
             this.m_Wrap.Add(this.m_Head);
@@ -397,6 +400,17 @@ namespace GameCreator.Editor.Behavior
                 Status status = TargetUtils.Get?.GetStatus(nodeId) ?? Status.Ready;
                 
                 borderColor = GraphUtils.GetColor(status, GraphUtils.Dark);
+
+                // DEMON INCURSION
+                this.EnableInClassList("gc-node--running", status == Status.Running);
+                this.EnableInClassList("gc-node--success", status == Status.Success);
+                this.EnableInClassList("gc-node--failure", status == Status.Failure);
+            }
+            else
+            {
+                this.RemoveFromClassList("gc-node--running");
+                this.RemoveFromClassList("gc-node--success");
+                this.RemoveFromClassList("gc-node--failure");
             }
 
             this.m_Wrap.style.borderTopColor = borderColor;

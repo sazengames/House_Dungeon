@@ -157,6 +157,34 @@ namespace EmeraldGC2
             base.Start();
             this.ResolveHealth();
             if (this.m_Character != null) this.m_Character.EventRevive += this.SyncHealth;
+            this.StartCoroutine(this.FreshStart());
+        }
+
+        /// <summary>
+        /// A new scene (respawn in the hub, a new raid) starts with a living player for Emerald:
+        /// a dead player's 0 hp must not come along, and Emerald's ignore list (static, so it
+        /// outlives scenes) must not hold the player.
+        /// </summary>
+        private IEnumerator FreshStart()
+        {
+            yield return null;
+
+            EmeraldDetection.IgnoredTargetsList.RemoveAll(target => target == null || target == this.transform);
+
+            Collider[] colliders = this.GetComponents<Collider>();
+            foreach (Collider collider in colliders) collider.enabled = true;
+
+            bool alive = this.m_Character == null || !this.m_Character.IsDead;
+            if (alive && this.ResolveHealth() && this.m_Hp.Value <= 0)
+            {
+                Debug.Log($"[Emerald GC2] {this.name} started this scene alive with {this.m_Hp.Value} {this.m_HealthAttribute}: restored to full so Emerald AI sees it alive", this);
+                this.m_Writing = true;
+                this.m_Hp.Value = this.m_Hp.MaxValue;
+                this.m_Writing = false;
+            }
+
+            this.SyncHealth();
+            if (alive && this.Health <= 0) this.Health = Mathf.Max(1, this.StartHealth);
         }
 
         private void OnEnable()

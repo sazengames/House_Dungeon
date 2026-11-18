@@ -35,6 +35,12 @@ namespace GameCreator.Editor.Behavior
         [field: NonSerialized] public GraphView View     { get; }
         [field: NonSerialized] public GraphSelect Select { get; }
 
+        // DEMON INCURSION: modern editor additions
+        [field: NonSerialized] public GraphMinimap Minimap { get; }
+        [field: NonSerialized] public GraphSearchPopup Search { get; }
+        [field: NonSerialized] public GraphNotes Notes { get; }
+        [NonSerialized] private readonly GraphShortcuts m_Shortcuts;
+
         private SerializedProperty PropertyNodes => this.SerializedObject.FindProperty("m_Nodes");
         
         [field: NonSerialized] public Dictionary<string, TNodeTool> NodeTools { get; }
@@ -73,6 +79,15 @@ namespace GameCreator.Editor.Behavior
             this.Add(this.View);
             this.Add(this.Select);
 
+            // DEMON INCURSION
+            this.AddToClassList("gc-graph-modern");
+            this.Minimap = new GraphMinimap(this);
+            this.Search = new GraphSearchPopup(this);
+            this.m_Shortcuts = new GraphShortcuts(this);
+            this.Notes = new GraphNotes(this);
+            this.Add(this.Minimap);
+            this.Add(this.Search);
+
             this.m_ManipulatorGraphPan = new ManipulatorGraphPan();
             this.m_ManipulatorGraphZoom = new ManipulatorGraphZoom();
             this.m_ManipulatorGraphMenu = new ManipulatorGraphMenu(this);
@@ -107,6 +122,12 @@ namespace GameCreator.Editor.Behavior
             UnityEditor.Selection.selectionChanged += this.Refresh;
             this.Window.Overlays.Inspector.EventChange += this.Refresh;
             TargetUtils.EventRefresh += Refresh;
+
+            // DEMON INCURSION
+            this.m_Shortcuts.Enable();
+            Undo.undoRedoPerformed += this.OnUndoRedo;
+            GraphModern.EventChange += this.OnChangeModern;
+            this.Window.Selection.EventChangeSelection += this.OnChangeSelectionModern;
         }
 
         public virtual void OnDisable()
@@ -124,6 +145,13 @@ namespace GameCreator.Editor.Behavior
             UnityEditor.Selection.selectionChanged -= this.Refresh;
             this.Window.Overlays.Inspector.EventChange -= this.Refresh;
             TargetUtils.EventRefresh -= Refresh;
+
+            // DEMON INCURSION
+            this.m_Shortcuts.Disable();
+            Undo.undoRedoPerformed -= this.OnUndoRedo;
+            GraphModern.EventChange -= this.OnChangeModern;
+            this.Window.Selection.EventChangeSelection -= this.OnChangeSelectionModern;
+            if (this.Search.IsOpen) this.Search.Close();
         }
         
         // PUBLIC METHODS: ------------------------------------------------------------------------
@@ -180,6 +208,45 @@ namespace GameCreator.Editor.Behavior
             this.Grid.MarkDirtyRepaint();
             this.Wires.MarkDirtyRepaint();
             this.Select.MarkDirtyRepaint();
+            this.Minimap?.MarkDirtyRepaint(); // DEMON INCURSION
+            this.Notes?.Refresh();            // DEMON INCURSION
+        }
+
+        // DEMON INCURSION: ---------------------------------------------------------------------
+
+        /// <summary>Opens the "add node" search at a point in this element's coordinates.</summary>
+        public void OpenSearch(Vector2 localPosition)
+        {
+            this.Search?.Open(localPosition);
+        }
+
+        /// <summary>Snapshot the graph so the next change can be undone with Ctrl+Z.</summary>
+        public void RecordUndo(string label)
+        {
+            if (this.Graph == null || EditorApplication.isPlayingOrWillChangePlaymode) return;
+            Undo.RegisterCompleteObjectUndo(this.Graph, label);
+        }
+
+        private void OnUndoRedo()
+        {
+            if (this.Graph == null) return;
+
+            this.Window.Selection.Clear();
+            this.SerializedObject.Update();
+            this.Recreate();
+            this.EventChange?.Invoke();
+        }
+
+        private void OnChangeModern()
+        {
+            this.Minimap?.RefreshVisibility();
+            this.Refresh();
+        }
+
+        private void OnChangeSelectionModern()
+        {
+            this.Wires.MarkDirtyRepaint();
+            this.Minimap?.MarkDirtyRepaint();
         }
 
         public void ScheduleRefresh()
@@ -209,7 +276,8 @@ namespace GameCreator.Editor.Behavior
                 this.NodeTools.Add(nodeTool.NodeId, nodeTool);
                 this.View.AddNode(nodeTool);
             }
-            
+
+            this.Notes?.Rebuild(); // DEMON INCURSION
             this.Refresh();
         }
 
@@ -219,6 +287,8 @@ namespace GameCreator.Editor.Behavior
             
             if (!this.NodeTools.TryGetValue(deleteNodeId, out TNodeTool nodeTool)) return;
             if (nodeTool is not { CanDelete: true }) return;
+
+            this.RecordUndo("Delete Node"); // DEMON INCURSION
 
             this.SerializedObject.Update();
 
@@ -273,6 +343,7 @@ namespace GameCreator.Editor.Behavior
             if (b == null) return;
             
             if (a.NodeTool == b.NodeTool) return;
+            this.RecordUndo("Connect Nodes"); // DEMON INCURSION
             
             TPort portA = a.Port;
             TPort portB = b.Port;
@@ -433,6 +504,17 @@ namespace GameCreator.Editor.Behavior
 
         public void OpenCreationMenu(MouseUpEvent eventMouseUp, string fromPortId, Vector2 direction)
         {
+            // DEMON INCURSION: dropping a wire on empty space opens the searchable list
+            if (this.Search != null && !EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Vector2 local = this.WorldToLocal(eventMouseUp.mousePosition);
+                if (this.Search.Open(local, fromPortId, direction))
+                {
+                    eventMouseUp.StopPropagation();
+                    return;
+                }
+            }
+
             this.m_ManipulatorGraphMenu.CreationMenu(eventMouseUp, fromPortId, direction);
         }
 
@@ -507,6 +589,7 @@ namespace GameCreator.Editor.Behavior
             SerializedProperty nodes = PropertyNodes;
 
             if (Activator.CreateInstance(type) is not TNode instance) return;
+            this.RecordUndo("Create Node"); // DEMON INCURSION
             
             int newIndex = nodes.arraySize;
             nodes.InsertArrayElementAtIndex(newIndex);
@@ -632,6 +715,36 @@ namespace GameCreator.Editor.Behavior
             eventMenu.menu.AppendAction("Cut", Cut, this.MenuCanCopyNode, argData);
             eventMenu.menu.AppendAction("Duplicate", Duplicate, this.MenuCanCopyNode, argData);
             eventMenu.menu.AppendAction("Paste", Paste, this.MenuCanPasteNode, argData);
+
+            // DEMON INCURSION: notes and groups
+            eventMenu.menu.AppendSeparator();
+            VisualElement picked = this.panel?.Pick(eventMenu.mousePosition);
+            GraphNoteView noteUnderMouse = picked as GraphNoteView
+                                           ?? picked?.GetFirstAncestorOfType<GraphNoteView>()
+                                           ?? this.Notes.ViewAt(argData.Cursor);
+            noteUnderMouse?.AppendMenu(eventMenu.menu);
+
+            Vector2 notePoint = argData.Cursor;
+            eventMenu.menu.AppendAction("Add Sticky Note",
+                _ => this.Notes.CreateAround(Array.Empty<TNodeTool>(), notePoint, false), this.MenuCanCreateNode);
+            eventMenu.menu.AppendAction(this.Window.Selection.HasSelection ? "Group Selected Nodes" : "Add Group",
+                _ => this.Notes.CreateAround(this.Window.Selection.Group, notePoint, true), this.MenuCanCreateNode);
+
+            // DEMON INCURSION: layout tools
+            eventMenu.menu.AppendSeparator();
+            Vector2 menuPoint = this.Window.rootVisualElement.ChangeCoordinatesTo(this, eventMenu.mousePosition);
+            eventMenu.menu.AppendAction("Add Node...  [Space]", _ => this.OpenSearch(menuPoint), this.MenuCanCreateNode);
+            eventMenu.menu.AppendAction("Frame All  [A]", _ => GraphModern.FrameAll(this), this.MenuNormalStatus);
+            AppendAlign(eventMenu, "Align/Left  [Alt+Left]", GraphModern.Align.Left);
+            AppendAlign(eventMenu, "Align/Center", GraphModern.Align.Center);
+            AppendAlign(eventMenu, "Align/Right  [Alt+Right]", GraphModern.Align.Right);
+            AppendAlign(eventMenu, "Align/Top  [Alt+Up]", GraphModern.Align.Top);
+            AppendAlign(eventMenu, "Align/Middle", GraphModern.Align.Middle);
+            AppendAlign(eventMenu, "Align/Bottom  [Alt+Down]", GraphModern.Align.Bottom);
+            eventMenu.menu.AppendAction("Distribute/Horizontally  [Alt+H]",
+                _ => GraphModern.DistributeSelection(this, true), this.MenuCanArrange3);
+            eventMenu.menu.AppendAction("Distribute/Vertically  [Alt+V]",
+                _ => GraphModern.DistributeSelection(this, false), this.MenuCanArrange3);
             
             if (this.Window.Selection.HasSelection)
             {
@@ -654,6 +767,23 @@ namespace GameCreator.Editor.Behavior
             string prefix, 
             ArgData argData
         );
+
+        // DEMON INCURSION
+        private void AppendAlign(ContextualMenuPopulateEvent eventMenu, string label, GraphModern.Align align)
+        {
+            eventMenu.menu.AppendAction(label, _ => GraphModern.AlignSelection(this, align), this.MenuCanArrange2);
+        }
+
+        private DropdownMenuAction.Status MenuCanArrange2(DropdownMenuAction menuAction) => this.CanArrange(2);
+        private DropdownMenuAction.Status MenuCanArrange3(DropdownMenuAction menuAction) => this.CanArrange(3);
+
+        private DropdownMenuAction.Status CanArrange(int count)
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) return DropdownMenuAction.Status.Disabled;
+            return this.Window.Selection.Group.Length >= count
+                ? DropdownMenuAction.Status.Normal
+                : DropdownMenuAction.Status.Disabled;
+        }
 
         protected void Inspect(DropdownMenuAction menuAction)
         {

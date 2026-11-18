@@ -1,0 +1,477 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c59fd408f31f14846b5d7ca294722670, type: 3}
+  m_Name: CleanFlat Recipe
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::DemonIncursion.UI.Themes.EditorTools.UIThemeRecipe
+  ThemeName: CleanFlat
+  DisplayName: Clean Flat
+  SliceScale: 1
+  Font: {fileID: 0}
+  Entries:
+  - Part: window
+    Source: {fileID: 2800000, guid: 445dc1102cbd3c842b54bebff2658879, type: 3}
+    Tint: {r: 0.28627452, g: 0.3019608, b: 0.33333334, a: 1}
+    Overlay: {fileID: 2800000, guid: f19b8a3ad9e320840a65fec7fc6454b3, type: 3}
+    OverlayTint: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 28
+  - Part: toolbar
+    Source: {fileID: 2800000, guid: fa489050fd9b47f449068362a7b1b7fb, type: 3}
+    Tint: {r: 0.30980393, g: 0.33333334, b: 0.36862746, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 14
+  - Part: section
+    Source: {fileID: 2800000, guid: fa489050fd9b47f449068362a7b1b7fb, type: 3}
+    Tint: {r: 0.30980393, g: 0.33333334, b: 0.36862746, a: 1}
+    Overlay: {fileID: 2800000, guid: e175db7f6b15fcc4894444e50ec3708e, type: 3}
+    OverlayTint: {r: 0.33333334, g: 0.35686275, b: 0.40784314, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 14
+  - Part: popup
+    Source: {fileID: 2800000, guid: 445dc1102cbd3c842b54bebff2658879, type: 3}
+    Tint: {r: 0.28627452, g: 0.3019608, b: 0.33333334, a: 1}
+    Overlay: {fileID: 2800000, guid: f19b8a3ad9e320840a65fec7fc6454b3, type: 3}
+    OverlayTint: {r: 0.39607844, g: 0.8509804, b: 0.83137256, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 28
+  - Part: tooltip
+    Source: {fileID: 2800000, guid: fa489050fd9b47f449068362a7b1b7fb, type: 3}
+    Tint: {r: 0.27058825, g: 0.28235295, b: 0.30588236, a: 1}
+    Overlay: {fileID: 2800000, guid: e175db7f6b15fcc4894444e50ec3708e, type: 3}
+    OverlayTint: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 14
+  - Part: menu
+    Source: {fileID: 2800000, guid: fa489050fd9b47f449068362a7b1b7fb, type: 3}
+    Tint: {r: 0.27058825, g: 0.28235295, b: 0.30588236, a: 1}
+    Overlay: {fileID: 2800000, guid: e175db7f6b15fcc4894444e50ec3708e, type: 3}
+    OverlayTint: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 14
+  - Part: container_icon
+    Source: {fileID: 2800000, guid: fa489050fd9b47f449068362a7b1b7fb, type: 3}
+    Tint: {r: 0.33333334, g: 0.35686275, b: 0.40784314, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 14
+  - Part: button
+    Source: {fileID: 2800000, guid: fa489050fd9b47f449068362a7b1b7fb, type: 3}
+    Tint: {r: 0.34509805, g: 0.37254903, b: 0.42352942, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 14
+  - Part: button_hover
+    Source: {fileID: 2800000, guid: fa489050fd9b47f449068362a7b1b7fb, type: 3}
+    Tint: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+    Overlay: {fileID: 2800000, guid: e175db7f6b15fcc4894444e50ec3708e, type: 3}
+    OverlayTint: {r: 0.39607844, g: 0.8509804, b: 0.83137256, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 14
+  - Part: button_pressed
+    Source: {fileID: 2800000, guid: fa489050fd9b47f449068362a7b1b7fb, type: 3}
+    Tint: {r: 0.32156864, g: 0.6901961, b: 0.6745098, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 14
+  - Part: close_button
+    Source: {fileID: 2800000, guid: 23b229050d410e445baed11fb7ae6e0c, type: 3}
+    Tint: {r: 0.9098039, g: 0.93333334, b: 0.96862745, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 0
+  - Part: menu_item
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.30980393, g: 0.33333334, b: 0.36862746, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 8
+  - Part: menu_item_hover
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.34509805, g: 0.37254903, b: 0.42352942, a: 1}
+    Overlay: {fileID: 2800000, guid: 852e6f4d7720c5a48a600ff01b8dfcb9, type: 3}
+    OverlayTint: {r: 0.39607844, g: 0.8509804, b: 0.83137256, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 8
+  - Part: cell
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.27058825, g: 0.28235295, b: 0.30588236, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 8
+  - Part: item
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.33333334, g: 0.35686275, b: 0.40784314, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 8
+  - Part: item_hover
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.33333334, g: 0.35686275, b: 0.40784314, a: 1}
+    Overlay: {fileID: 2800000, guid: c33eb55665fab4747a20b3b38e2e1965, type: 3}
+    OverlayTint: {r: 0.39607844, g: 0.8509804, b: 0.83137256, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 8
+  - Part: item_selected
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.33333334, g: 0.35686275, b: 0.40784314, a: 1}
+    Overlay: {fileID: 2800000, guid: d1c1302bff2817846bf65702923491df, type: 3}
+    OverlayTint: {r: 0.39607844, g: 0.8509804, b: 0.83137256, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 8
+  - Part: item_hidden
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.28627452, g: 0.3019608, b: 0.33333334, a: 1}
+    Overlay: {fileID: 2800000, guid: 852e6f4d7720c5a48a600ff01b8dfcb9, type: 3}
+    OverlayTint: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 8
+  - Part: equip_slot
+    Source: {fileID: 2800000, guid: fa489050fd9b47f449068362a7b1b7fb, type: 3}
+    Tint: {r: 0.27058825, g: 0.28235295, b: 0.30588236, a: 1}
+    Overlay: {fileID: 2800000, guid: e175db7f6b15fcc4894444e50ec3708e, type: 3}
+    OverlayTint: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 14
+  - Part: equip_slot_hover
+    Source: {fileID: 2800000, guid: fa489050fd9b47f449068362a7b1b7fb, type: 3}
+    Tint: {r: 0.28627452, g: 0.3019608, b: 0.33333334, a: 1}
+    Overlay: {fileID: 2800000, guid: 945ca01d4160869408fbc72a6b4e8099, type: 3}
+    OverlayTint: {r: 0.39607844, g: 0.8509804, b: 0.83137256, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 14
+  - Part: pouch
+    Source: {fileID: 2800000, guid: fa489050fd9b47f449068362a7b1b7fb, type: 3}
+    Tint: {r: 0.27058825, g: 0.28235295, b: 0.30588236, a: 1}
+    Overlay: {fileID: 2800000, guid: e175db7f6b15fcc4894444e50ec3708e, type: 3}
+    OverlayTint: {r: 0.9019608, g: 0.7764706, b: 0.43137255, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 14
+  - Part: equip_key
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.39607844, g: 0.8509804, b: 0.83137256, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 8
+  - Part: bar_track
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.27058825, g: 0.28235295, b: 0.30588236, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 8
+  - Part: bar_health
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.8980392, g: 0.28235295, b: 0.3019608, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 8
+  - Part: bar_stamina
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.9490196, g: 0.75686276, b: 0.30588236, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 8
+  - Part: hud_bar_track
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.27058825, g: 0.28235295, b: 0.30588236, a: 1}
+    Overlay: {fileID: 2800000, guid: 852e6f4d7720c5a48a600ff01b8dfcb9, type: 3}
+    OverlayTint: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 8
+  - Part: hud_bar_fill
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.39607844, g: 0.8509804, b: 0.83137256, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 8
+  - Part: scroll_track
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.27058825, g: 0.28235295, b: 0.30588236, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 8
+  - Part: scroll_handle
+    Source: {fileID: 2800000, guid: 179a8d0c734cefd45b27d391388bab70, type: 3}
+    Tint: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 8
+  - Part: hud_panel
+    Source: {fileID: 2800000, guid: fa489050fd9b47f449068362a7b1b7fb, type: 3}
+    Tint: {r: 0.28627452, g: 0.3019608, b: 0.33333334, a: 0.9019608}
+    Overlay: {fileID: 2800000, guid: e175db7f6b15fcc4894444e50ec3708e, type: 3}
+    OverlayTint: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 14
+  - Part: ammo_panel
+    Source: {fileID: 2800000, guid: fa489050fd9b47f449068362a7b1b7fb, type: 3}
+    Tint: {r: 0.28627452, g: 0.3019608, b: 0.33333334, a: 0.9019608}
+    Overlay: {fileID: 2800000, guid: e175db7f6b15fcc4894444e50ec3708e, type: 3}
+    OverlayTint: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 14
+  - Part: ammo_bullet
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.9019608, g: 0.7764706, b: 0.43137255, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 0
+  - Part: ammo_bullet_spent
+    Source: {fileID: 2800000, guid: 56ffba2a031af5b4180a5a217de9b388, type: 3}
+    Tint: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+    Overlay: {fileID: 0}
+    OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    Crop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Trim: 0
+    Border: 0
+  Colors:
+  - Key: accent
+    Color: {r: 0.39607844, g: 0.8509804, b: 0.83137256, a: 1}
+  - Key: text
+    Color: {r: 0.9098039, g: 0.93333334, b: 0.96862745, a: 1}
+  - Key: text_dim
+    Color: {r: 0.6392157, g: 0.6784314, b: 0.7411765, a: 1}
+  - Key: health
+    Color: {r: 0.8980392, g: 0.28235295, b: 0.3019608, a: 1}
+  - Key: stamina
+    Color: {r: 0.9490196, g: 0.75686276, b: 0.30588236, a: 1}
+  - Key: lines
+    Color: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+  - Key: panel
+    Color: {r: 0.28627452, g: 0.3019608, b: 0.33333334, a: 0.9607843}
+  - Key: section
+    Color: {r: 0.30980393, g: 0.33333334, b: 0.36862746, a: 1}
+  - Key: cell
+    Color: {r: 0.27058825, g: 0.28235295, b: 0.30588236, a: 1}
+  - Key: item
+    Color: {r: 0.33333334, g: 0.35686275, b: 0.40784314, a: 1}
+  - Key: button
+    Color: {r: 0.34509805, g: 0.37254903, b: 0.42352942, a: 1}
+  - Key: button_hover
+    Color: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}
+  - Key: scroll_track
+    Color: {r: 0.27058825, g: 0.28235295, b: 0.30588236, a: 1}
+  - Key: scroll_handle
+    Color: {r: 0.38039216, g: 0.41568628, b: 0.4745098, a: 1}

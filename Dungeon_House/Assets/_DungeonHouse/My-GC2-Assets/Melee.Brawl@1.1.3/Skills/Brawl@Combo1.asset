@@ -141,8 +141,7 @@ MonoBehaviour:
       data:
         m_Value: {fileID: 0}
     - rid: 804060173165920777
-      type: {class: InstructionStatsChangeAttribute, ns: GameCreator.Runtime.Stats,
-        asm: GameCreator.Runtime.Stats}
+      type: {class: InstructionStatsChangeAttribute, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
       data:
         m_Breakpoint: 0
         m_IsEnabled: 0
@@ -187,8 +186,7 @@ MonoBehaviour:
       type: {class: GetGameObjectTarget, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data: 
     - rid: 804060308732379605
-      type: {class: InstructionStatsChangeAttribute, ns: GameCreator.Runtime.Stats,
-        asm: GameCreator.Runtime.Stats}
+      type: {class: InstructionStatsChangeAttribute, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
       data:
         m_Breakpoint: 0
         m_IsEnabled: 1
@@ -347,8 +345,7 @@ MonoBehaviour:
       data:
         m_Value: 1.1
     - rid: 4340017107664372204
-      type: {class: InstructionCameraShakeBurst, ns: GameCreator.Runtime.VisualScripting,
-        asm: GameCreator.Runtime.Core}
+      type: {class: InstructionCameraShakeBurst, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
       data:
         m_Breakpoint: 0
         m_IsEnabled: 0
@@ -370,8 +367,7 @@ MonoBehaviour:
     - rid: 4340017107664372361
       type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data:
-        m_GameObject: {fileID: 3135502183617210236, guid: 04124b357ce5f44f790264435901c671,
-          type: 3}
+        m_GameObject: {fileID: 3135502183617210236, guid: 04124b357ce5f44f790264435901c671, type: 3}
     - rid: 7119900869432705834
       type: {class: InstructionLogicCheckConditionsExecuteElse, ns: , asm: Assembly-CSharp-firstpass}
       data:
@@ -385,7 +381,6 @@ MonoBehaviour:
           - rid: 7119900869432705836
           - rid: 7119900869432705837
           - rid: 7119900869432705838
-          - rid: 7119900869432705839
     - rid: 7119900869432705835
       type: {class: ConditionFormula, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
       data:
@@ -407,8 +402,7 @@ MonoBehaviour:
             m_Property:
               rid: 7119900869432705843
     - rid: 7119900869432705836
-      type: {class: InstructionCommonDebugText, ns: GameCreator.Runtime.VisualScripting,
-        asm: GameCreator.Runtime.Core}
+      type: {class: InstructionCommonDebugText, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
       data:
         m_Breakpoint: 0
         m_IsEnabled: 1
@@ -416,8 +410,7 @@ MonoBehaviour:
           m_Property:
             rid: 7119900869432705844
     - rid: 7119900869432705837
-      type: {class: InstructionBooleanSetBool, ns: GameCreator.Runtime.VisualScripting,
-        asm: GameCreator.Runtime.Core}
+      type: {class: InstructionBooleanSetBool, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
       data:
         m_Breakpoint: 0
         m_IsEnabled: 1
@@ -428,8 +421,7 @@ MonoBehaviour:
           m_Property:
             rid: 7119900869432705846
     - rid: 7119900869432705838
-      type: {class: InstructionStatsChangeAttribute, ns: GameCreator.Runtime.Stats,
-        asm: GameCreator.Runtime.Stats}
+      type: {class: InstructionStatsChangeAttribute, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
       data:
         m_Breakpoint: 0
         m_IsEnabled: 1
@@ -444,26 +436,6 @@ MonoBehaviour:
           m_Value:
             m_Property:
               rid: 7119900869432705849
-    - rid: 7119900869432705839
-      type: {class: InstructionDamageEmeraldAI2024, ns: , asm: Assembly-CSharp}
-      data:
-        m_Breakpoint: 0
-        m_IsEnabled: 0
-        m_Target:
-          m_Property:
-            rid: 7119900869432705850
-        m_Attacker:
-          m_Property:
-            rid: 7119900869432705851
-        m_RagdollForce:
-          m_Property:
-            rid: 7119900869432705852
-        m_DamageAmount:
-          m_Property:
-            rid: 7119900869432705853
-        m_IsCritical:
-          m_Property:
-            rid: 7119900869432705854
     - rid: 7119900869432705840
       type: {class: GetFormulaInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
       data:
@@ -510,29 +482,6 @@ MonoBehaviour:
         m_Number:
           m_Property:
             rid: 7119900869432705856
-    - rid: 7119900869432705850
-      type: {class: GetGameObjectTarget, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
-      data: 
-    - rid: 7119900869432705851
-      type: {class: GetGameObjectSelf, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
-      data: 
-    - rid: 7119900869432705852
-      type: {class: GetDecimalInteger, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
-      data:
-        m_Value: 400
-    - rid: 7119900869432705853
-      type: {class: GetDecimalMathMultiply, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
-      data:
-        m_Number1:
-          m_Property:
-            rid: 7119900869432705857
-        m_Number2:
-          m_Property:
-            rid: 7119900869432705858
-    - rid: 7119900869432705854
-      type: {class: GetBoolValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
-      data:
-        m_Value: 1
     - rid: 7119900869432705855
       type: {class: PropertyGetGameObject, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data:
@@ -547,19 +496,6 @@ MonoBehaviour:
         m_Number2:
           m_Property:
             rid: 7119900869432705911
-    - rid: 7119900869432705857
-      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
-      data:
-        m_Value: 1.5
-    - rid: 7119900869432705858
-      type: {class: GetDecimalMathSum, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
-      data:
-        m_Number1:
-          m_Property:
-            rid: 7119900869432705862
-        m_Number2:
-          m_Property:
-            rid: 7119900869432705863
     - rid: 7119900869432705859
       type: {class: GetGameObjectTarget, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data: 
@@ -572,30 +508,6 @@ MonoBehaviour:
         m_Stat:
           m_Property:
             rid: 7119900869432705865
-    - rid: 7119900869432705862
-      type: {class: GetDecimalFormula, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
-      data:
-        m_Formula:
-          m_Property:
-            rid: 7119900869432705868
-        m_Source:
-          m_Property:
-            rid: 7119900869432705869
-        m_Target:
-          m_Property:
-            rid: 7119900869432705870
-    - rid: 7119900869432705863
-      type: {class: GetDecimalFormula, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
-      data:
-        m_Formula:
-          m_Property:
-            rid: 7119900869432705871
-        m_Source:
-          m_Property:
-            rid: 7119900869432705872
-        m_Target:
-          m_Property:
-            rid: 7119900869432705873
     - rid: 7119900869432705864
       type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
       data: 
@@ -603,29 +515,8 @@ MonoBehaviour:
       type: {class: GetStatInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
       data:
         m_Stat: {fileID: 11400000, guid: 542ab46bdb2eb014c9cb1598a00d7b62, type: 2}
-    - rid: 7119900869432705868
-      type: {class: GetFormulaInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
-      data:
-        m_Formula: {fileID: 11400000, guid: e0ca7b290c2aad44883386cda6c69f5a, type: 2}
-    - rid: 7119900869432705869
-      type: {class: GetGameObjectSelf, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
-      data: 
-    - rid: 7119900869432705870
-      type: {class: GetGameObjectTarget, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
-      data: 
-    - rid: 7119900869432705871
-      type: {class: GetFormulaInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
-      data:
-        m_Formula: {fileID: 11400000, guid: c7d0fba63c842bc40997cdf9f0e8abd2, type: 2}
-    - rid: 7119900869432705872
-      type: {class: GetGameObjectSelf, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
-      data: 
-    - rid: 7119900869432705873
-      type: {class: GetGameObjectTarget, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
-      data: 
     - rid: 7119900869432705893
-      type: {class: InstructionStatsChangeAttribute, ns: GameCreator.Runtime.Stats,
-        asm: GameCreator.Runtime.Stats}
+      type: {class: InstructionStatsChangeAttribute, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
       data:
         m_Breakpoint: 0
         m_IsEnabled: 1

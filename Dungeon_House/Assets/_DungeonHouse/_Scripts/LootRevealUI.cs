@@ -154,6 +154,9 @@ namespace GameCreator.Runtime.Inventory.UnityUI
                     continue;
                 }
 
+                // Grid bags: an item covering several cells shows its "?" and ring once.
+                revealCell.SetRoot(bag.Content.FindStartPosition(cellUI.Position) == cellUI.Position);
+
                 int hash = cell.RootRuntimeItemID.Hash;
 
                 if (this.m_Revealed.Contains(hash))

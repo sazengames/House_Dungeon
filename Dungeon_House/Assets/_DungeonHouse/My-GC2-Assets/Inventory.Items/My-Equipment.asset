@@ -64,12 +64,12 @@ MonoBehaviour:
         m_Handle: {fileID: 0}
     - m_Breakpoint: 0
       m_IsEnabled: 0
-      m_Base: {fileID: 11400000, guid: e123828661adfc14898d7addfdd1c569, type: 2}
+      m_Base: {fileID: 11400000, guid: e9280f59ac5e21e42a4d68e05251c755, type: 2}
       m_Handle:
         m_Type: 0
         m_Bone:
           m_Type: 1
-          m_Human: 0
+          m_Human: 8
           m_Path: 
         m_LocalPosition: {x: 0, y: 0, z: 0}
         m_LocalRotation: {x: 0, y: 0, z: 0}
@@ -101,18 +101,6 @@ MonoBehaviour:
     - m_Breakpoint: 0
       m_IsEnabled: 0
       m_Base: {fileID: 11400000, guid: e123828661adfc14898d7addfdd1c569, type: 2}
-      m_Handle:
-        m_Type: 0
-        m_Bone:
-          m_Type: 1
-          m_Human: 0
-          m_Path: 
-        m_LocalPosition: {x: 0, y: 0, z: 0}
-        m_LocalRotation: {x: 0, y: 0, z: 0}
-        m_Handle: {fileID: 0}
-    - m_Breakpoint: 0
-      m_IsEnabled: 0
-      m_Base: {fileID: 11400000, guid: 8cef2eb5bf7f0b440bc9eea1e9a86eb0, type: 2}
       m_Handle:
         m_Type: 0
         m_Bone:

@@ -4,6 +4,7 @@ using GameCreator.Runtime.Common;
 using UnityEditor;
 using UnityEditor.Overlays;
 using UnityEditor.Toolbars;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace GameCreator.Editor.Behavior
@@ -95,6 +96,39 @@ namespace GameCreator.Editor.Behavior
 
             this.m_Toolbar.Add(this.m_ButtonFrame);
             this.m_Toolbar.Add(this.m_ToggleSnap);
+
+            // DEMON INCURSION: modern editor tools
+            this.m_Toolbar.Add(new EditorToolbarButton("+ Node", this.AddNode) { tooltip = "Add a node by name [Space]" });
+            this.m_Toolbar.Add(new EditorToolbarButton("Frame All", this.FrameAll) { tooltip = "Show every node [A]" });
+            this.m_Toolbar.Add(ModernToggle("Minimap", "Show the overview map [M]",
+                () => GraphModern.ShowMinimap, value => GraphModern.ShowMinimap = value));
+            this.m_Toolbar.Add(ModernToggle("Curves", "Smooth curved wires [W]",
+                () => GraphModern.CurvedWires, value => GraphModern.CurvedWires = value));
+            this.m_Toolbar.Add(ModernToggle("Flow", "Animated dots on wires into running nodes (Play mode)",
+                () => GraphModern.ShowFlow, value => GraphModern.ShowFlow = value));
+        }
+
+        // DEMON INCURSION: ----------------------------------------------------------------------
+
+        private void AddNode()
+        {
+            TGraphTool page = this.GraphWindow.CurrentPage;
+            if (page == null) return;
+            page.OpenSearch(page.layout.size * 0.5f - new Vector2(140f, 150f));
+        }
+
+        private void FrameAll()
+        {
+            GraphModern.FrameAll(this.GraphWindow.CurrentPage);
+        }
+
+        private static EditorToolbarToggle ModernToggle(string text, string tooltip,
+            Func<bool> getter, Action<bool> setter)
+        {
+            EditorToolbarToggle toggle = new EditorToolbarToggle(text) { value = getter(), tooltip = tooltip };
+            toggle.RegisterValueChangedCallback(evt => setter(evt.newValue));
+            GraphModern.EventChange += () => toggle.SetValueWithoutNotify(getter());
+            return toggle;
         }
 
         // PRIVATE METHODS: -----------------------------------------------------------------------

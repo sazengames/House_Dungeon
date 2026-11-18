@@ -34,6 +34,9 @@ namespace GameCreator.Runtime.Behavior
         
         [SerializeReference] protected TNode[] m_Nodes = Array.Empty<TNode>();
         [SerializeField] private Parameters m_Data = new Parameters();
+
+        // DEMON INCURSION: editor-only sticky notes and group frames (pure data, ignored at runtime)
+        [SerializeField] private GraphNote[] m_Notes = Array.Empty<GraphNote>();
         
         // MEMBERS: -------------------------------------------------------------------------------
 
@@ -45,6 +48,8 @@ namespace GameCreator.Runtime.Behavior
         public TNode[] Nodes => this.m_Nodes;
 
         public Parameters Data => this.m_Data;
+
+        public GraphNote[] Notes => this.m_Notes;
 
         // PUBIC METHODS: -------------------------------------------------------------------------
 
@@ -85,5 +90,17 @@ namespace GameCreator.Runtime.Behavior
                 ? value
                 : null;
         }
+    }
+
+    // DEMON INCURSION: a sticky note or a group frame drawn behind the nodes in the graph editor
+    [Serializable]
+    public class GraphNote
+    {
+        public string m_Id = Guid.NewGuid().ToString("N");
+        public bool m_IsGroup;
+        public string m_Title = "Note";
+        public string m_Text = string.Empty;
+        public Rect m_Rect = new Rect(0, 0, 220, 140);
+        public Color m_Color = new Color(0.95f, 0.8f, 0.3f, 1f);
     }
 }

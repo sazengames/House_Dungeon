@@ -158,7 +158,7 @@ MonoBehaviour:
         rid: 8814677141419721044
     m_SpreadBias:
       m_Property:
-        rid: 8814677141419721045
+        rid: 5290055409682874519
     m_AccuracyRecover:
       m_Property:
         rid: 8814677141419721046
@@ -206,7 +206,7 @@ MonoBehaviour:
   m_Jam:
     m_Chance:
       m_Property:
-        rid: 8814677141419721058
+        rid: 5290055235403514767
     m_Animation:
       m_Property:
         rid: 8814677141419721059
@@ -440,6 +440,124 @@ MonoBehaviour:
       type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data:
         m_Value: 5
+    - rid: 5290055235403514767
+      type: {class: GetDecimalScaledByCondition, ns: DemonIncursion, asm: Assembly-CSharp}
+      data:
+        m_Base:
+          m_Property:
+            rid: 8814677141419721058
+        m_RuntimeItem:
+          m_Property:
+            rid: 5290055235403514769
+        m_DurabilityProperty: durability
+        m_MaxDurabilityProperty: max-durability
+        m_Multiplier:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: -1.1111112
+            outSlope: -1.1111112
+            tangentMode: 69
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 0.9
+            value: 0
+            inSlope: -1.1111112
+            outSlope: 0
+            tangentMode: 69
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: -0
+            outSlope: 0
+            tangentMode: 69
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_ApplyJamRelief: 1
+    - rid: 5290055235403514769
+      type: {class: GetRuntimeItemActiveWeapon, ns: DemonIncursion, asm: Assembly-CSharp}
+      data:
+        m_BagOwner:
+          m_Property:
+            rid: 5290055235403514770
+        m_DurabilityProperty: durability
+        m_WeaponProperty: damage
+        m_WeaponType: {fileID: 0}
+    - rid: 5290055235403514770
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055409682874519
+      type: {class: GetDecimalBlendByCondition, ns: DemonIncursion, asm: Assembly-CSharp}
+      data:
+        m_Mint:
+          m_Property:
+            rid: 5290055409682874520
+        m_Broken:
+          m_Property:
+            rid: 5290055409682874521
+        m_Curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: -1
+            outSlope: -1
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: -1
+            outSlope: -1
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_RuntimeItem:
+          m_Property:
+            rid: 5290055409682874522
+        m_DurabilityProperty: durability
+        m_MaxDurabilityProperty: max-durability
+        m_IfNoItem:
+          m_Property:
+            rid: 8814677141419721045
+    - rid: 5290055409682874520
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 0
+    - rid: 5290055409682874521
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 1
+    - rid: 5290055409682874522
+      type: {class: GetRuntimeItemActiveWeapon, ns: DemonIncursion, asm: Assembly-CSharp}
+      data:
+        m_BagOwner:
+          m_Property:
+            rid: 5290055409682874524
+        m_DurabilityProperty: durability
+        m_WeaponProperty: damage
+        m_WeaponType: {fileID: 0}
+    - rid: 5290055409682874524
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
     - rid: 7510531224956305627
       type: {class: GetDecimalConstantOne, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data: 

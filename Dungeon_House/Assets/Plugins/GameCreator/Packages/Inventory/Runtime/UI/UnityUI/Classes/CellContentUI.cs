@@ -60,6 +60,9 @@ namespace GameCreator.Runtime.Inventory.UnityUI
 
             this.RefreshUI(bag, runtimeItem, true, forceSingleChunk);
 
+            // DEMON INCURSION: a turned item's picture pieces are turned with it.
+            this.SetIconRotated(!forceSingleChunk && runtimeItem != null && runtimeItem.IsRotated);
+
             CellCorner corner = this.GetCorner();
             if (this.m_ActiveCornerTopLeft != null) this.m_ActiveCornerTopLeft.SetActive(((int) corner & (int) CellCorner.TopLeft) != 0);
             if (this.m_ActiveCornerTopRight != null) this.m_ActiveCornerTopRight.SetActive(((int) corner & (int) CellCorner.TopRight) != 0);
@@ -111,6 +114,15 @@ namespace GameCreator.Runtime.Inventory.UnityUI
             int cellsOffsetX = this.m_CurrentPosition.x - this.m_StartPosition.x;
             int cellsOffsetY = this.m_CurrentPosition.y - this.m_StartPosition.y;
 
+            // DEMON INCURSION: on a turned item, find which piece of the upright picture lands
+            // on this square. The piece itself is drawn turned by SetIconRotated.
+            if (this.m_Cell?.RootRuntimeItem != null && this.m_Cell.RootRuntimeItem.IsRotated)
+            {
+                int rotatedX = cellsOffsetX;
+                cellsOffsetX = cellsOffsetY;
+                cellsOffsetY = cellsY - 1 - rotatedX;
+            }
+
             (int, int, EntityId) key = (cellsOffsetX, cellsOffsetY, sprite.GetEntityId());
             if (!PARTIAL_SPRITES.TryGetValue(key, out Sprite partialSprite))
             {
@@ -138,8 +150,8 @@ namespace GameCreator.Runtime.Inventory.UnityUI
             if (this.m_Cell == null || this.m_Cell.Available) return 0;
             CellCorner corner = 0;
             
-            int cellsX = this.m_Cell.Item.Shape.Width;
-            int cellsY = this.m_Cell.Item.Shape.Height;
+            int cellsX = this.m_Cell.RootRuntimeItem.GridWidth;   // DEMON INCURSION: rotation
+            int cellsY = this.m_Cell.RootRuntimeItem.GridHeight;
 
             int positionX = this.m_CurrentPosition.x - this.m_StartPosition.x;
             int positionY = this.m_CurrentPosition.y - this.m_StartPosition.y;

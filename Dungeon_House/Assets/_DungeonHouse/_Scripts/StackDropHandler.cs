@@ -61,36 +61,54 @@ public class StackDropHandler : MonoBehaviour
         Cell cell = this.m_Selected.Cell;
         if (cell == null || cell.Available) return;
 
-        StackDrop stackDrop = this.FindStackDrop(cell.Item);
-        if (stackDrop == null || stackDrop.m_PickupPrefab == null)
-        {
-            // Not a stack item: use the package's normal drop.
-            this.m_Selected.Drop(this.m_RandomRadius);
-            return;
-        }
+        Bag bag = this.m_Selected.BagUI != null ? this.m_Selected.BagUI.Bag : this.m_BagUI != null ? this.m_BagUI.Bag : null;
+        if (this.TryDropStack(bag, this.m_Selected.Position, cell.Count, null)) return;
 
-        Bag bag = this.m_BagUI.Bag;
-        if (bag == null) return;
+        // Not a stack item: use the package's normal drop.
+        this.m_Selected.Drop(this.m_RandomRadius);
+    }
+
+    // Drops 'amount' of the stack at 'position' as ONE pickup that remembers the amount.
+    // Returns false (and does nothing) when the item isn't listed in Stack Drops.
+    public bool TryDropStack(Bag bag, Vector2Int position, int amount, Vector3? point)
+    {
+        if (bag == null || amount < 1) return false;
+
+        Cell cell = bag.Content.GetContent(position);
+        if (cell == null || cell.Available) return false;
+
+        StackDrop stackDrop = this.FindStackDrop(cell.Item);
+        if (stackDrop == null || stackDrop.m_PickupPrefab == null) return false;
 
         Transform origin = bag.Wearer != null ? bag.Wearer.transform : bag.transform;
-        Vector3 point = origin.position + UnityEngine.Random.insideUnitSphere * this.m_RandomRadius;
+        Vector3 at = point ?? origin.position + UnityEngine.Random.insideUnitSphere * this.m_RandomRadius;
 
-        // Remove the whole stack. Each unit is its own RuntimeItem.
-        Vector2Int position = this.m_Selected.Position;
-        int amount = cell.Count;
+        // Each unit is its own RuntimeItem.
+        amount = Mathf.Min(amount, cell.Count);
+        int removed = 0;
 
         for (int i = 0; i < amount; ++i)
         {
             Cell current = bag.Content.GetContent(position);
             if (current == null || current.Available) break;
 
-            bag.Content.Remove(current.Peek());
+            if (bag.Content.Remove(current.Peek()) != null) removed += 1;
         }
 
+        if (removed == 0) return true;
+
         // Spawn ONE pickup and store the amount on it.
-        GameObject instance = Instantiate(stackDrop.m_PickupPrefab, point, Quaternion.identity);
+        GameObject instance = Instantiate(stackDrop.m_PickupPrefab, at, Quaternion.identity);
         LocalNameVariables variables = instance.GetComponent<LocalNameVariables>();
-        if (variables != null) variables.Set(this.m_AmountVariable, amount);
+        if (variables != null) variables.Set(this.m_AmountVariable, removed);
+        return true;
+    }
+
+    // True when this item drops as one stack pickup.
+    public bool Handles(Item item)
+    {
+        StackDrop stackDrop = this.FindStackDrop(item);
+        return stackDrop != null && stackDrop.m_PickupPrefab != null;
     }
 
     private StackDrop FindStackDrop(Item item)

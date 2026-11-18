@@ -72,6 +72,10 @@ namespace GameCreator.Runtime.Inventory
         [SerializeField] private RuntimeProperties m_Properties;
         [SerializeField] private RuntimeSockets m_Sockets;
 
+        // DEMON INCURSION: rotation. True when the item lies on its side in a grid bag, so it
+        // takes Height x Width spaces instead of Width x Height. Saved with the item.
+        [SerializeField] private bool m_Rotated;
+
         // MEMBERS: -------------------------------------------------------------------------------
 
         [NonSerialized] private Item m_Item;
@@ -84,6 +88,26 @@ namespace GameCreator.Runtime.Inventory
 
         public RuntimeProperties Properties => this.m_Properties;
         public RuntimeSockets Sockets => this.m_Sockets;
+
+        // DEMON INCURSION: rotation -------------------------------------------------------------
+
+        /// <summary>True when the item is turned 90 degrees inside a grid bag.</summary>
+        public bool IsRotated
+        {
+            get => this.m_Rotated;
+            internal set => this.m_Rotated = value;
+        }
+
+        /// <summary>Only items that aren't square change shape when rotated.</summary>
+        public bool CanRotate => this.Item != null && this.Item.Shape.Width != this.Item.Shape.Height;
+
+        /// <summary>Number of grid columns the item covers, counting its rotation.</summary>
+        public int GridWidth => this.Item == null ? 1 : (this.m_Rotated ? this.Item.Shape.Height : this.Item.Shape.Width);
+
+        /// <summary>Number of grid rows the item covers, counting its rotation.</summary>
+        public int GridHeight => this.Item == null ? 1 : (this.m_Rotated ? this.Item.Shape.Width : this.Item.Shape.Height);
+
+        // ---------------------------------------------------------------------------------------
 
         public Bag Bag
         {

@@ -44,6 +44,9 @@ public class BagDropTarget : MonoBehaviour
     [NonSerialized] private bool m_SourceCanDropOutside;
     [NonSerialized] private bool m_Blocking;
 
+    [NonSerialized] private RuntimeItem m_StartItem;
+    [NonSerialized] private int m_StartCount;
+
     // INITIALIZERS: --------------------------------------------------------------------------
 
     private void Awake()
@@ -55,6 +58,7 @@ public class BagDropTarget : MonoBehaviour
 
     private void OnEnable()
     {
+        if (!All.Contains(this)) All.Add(this);
         BagCellUI.EventBeginDrag -= this.OnBeginDrag;
         BagCellUI.EventEndDrag -= this.OnEndDrag;
         BagCellUI.EventBeginDrag += this.OnBeginDrag;
@@ -63,6 +67,7 @@ public class BagDropTarget : MonoBehaviour
 
     private void OnDisable()
     {
+        All.Remove(this);
         BagCellUI.EventBeginDrag -= this.OnBeginDrag;
         BagCellUI.EventEndDrag -= this.OnEndDrag;
         this.StopWatching();
@@ -75,6 +80,8 @@ public class BagDropTarget : MonoBehaviour
         if (!this.IsFromOtherBag(cellUI)) return;
 
         this.StopWatching();
+        this.m_StartItem = cellUI.Cell?.RootRuntimeItem;
+        this.m_StartCount = cellUI.Cell?.Count ?? 0;
         this.m_SourceUI = cellUI.BagUI;
         this.m_SourceCanDropOutside = this.m_SourceUI.CanDropOutside;
         this.m_SourceUI.EventDragUpdate += this.OnDragUpdate;
@@ -96,8 +103,30 @@ public class BagDropTarget : MonoBehaviour
     {
         try
         {
-            if (!this.IsFromOtherBag(cellUI) || !this.IsOver(data)) return;
-            if (this.Transfer(cellUI) && this.m_DeselectAfterDrop) BagCellUI.Deselect();
+            if (!this.IsFromOtherBag(cellUI) || !this.IsBestTarget(cellUI, data)) return;
+
+            // Dropped right on one of this bag's cells: the patched Game Creator cell already
+            // moved it (or opened the "how many?" popup). Only step in if nothing handled it.
+            if (BagCellUI.DropHandledFrame == Time.frameCount) return;
+            if (DemonIncursion.UI.InventoryQuantityPopup.IsAsking) return;
+            if (this.MovedByCell(cellUI)) return;
+
+            Cell cell = cellUI.Cell;
+            if (cell == null || cell.Available) return;
+
+            Bag fromBag = cellUI.BagUI.Bag;
+            Vector2Int position = cellUI.Position;
+            int count = this.m_MoveWholeStack ? cell.Count : 1;
+
+            // A stack: ask how many first.
+            if (count > 1 && DemonIncursion.UI.InventoryQuantityPopup.Ask(
+                    $"Move how many {cell.Item.Info.Name(fromBag.Args)}?", "Move", count,
+                    amount => this.FinishTransfer(fromBag, position, amount)))
+            {
+                return;
+            }
+
+            this.FinishTransfer(fromBag, position, count);
         }
         finally
         {
@@ -107,13 +136,19 @@ public class BagDropTarget : MonoBehaviour
 
     // PRIVATE METHODS: -----------------------------------------------------------------------
 
-    private bool Transfer(BagCellUI cellUI)
+    private void FinishTransfer(Bag fromBag, Vector2Int position, int amount)
     {
-        Bag fromBag = cellUI.BagUI.Bag;
-        Bag toBag = this.m_BagUI.Bag;
-        Cell cell = cellUI.Cell;
+        if (this.Transfer(fromBag, position, amount) && this.m_DeselectAfterDrop) BagCellUI.Deselect();
+    }
 
-        if (cell == null || cell.Available) return false;
+    private bool Transfer(Bag fromBag, Vector2Int position, int times)
+    {
+        if (this.m_BagUI == null || fromBag == null) return false;
+
+        Bag toBag = this.m_BagUI.Bag;
+        Cell cell = fromBag.Content.GetContent(position);
+
+        if (toBag == null || cell == null || cell.Available) return false;
 
         if (!this.m_AllowEquipped && fromBag.Equipment != null &&
             fromBag.Equipment.IsEquipped(cell.RootRuntimeItem))
@@ -121,7 +156,7 @@ public class BagDropTarget : MonoBehaviour
             return false;
         }
 
-        int times = this.m_MoveWholeStack ? cell.Count : 1;
+        times = Mathf.Min(times, cell.Count);
         int moved = 0;
 
         for (int i = 0; i < times; ++i)
@@ -141,6 +176,15 @@ public class BagDropTarget : MonoBehaviour
         return moved > 0;
     }
 
+    private bool MovedByCell(BagCellUI cellUI)
+    {
+        if (this.m_StartItem == null) return false;
+
+        Cell cell = cellUI.Cell;
+        if (cell == null || cell.Available) return true;
+        return cell.RootRuntimeItem != this.m_StartItem || cell.Count != this.m_StartCount;
+    }
+
     private bool IsFromOtherBag(BagCellUI cellUI)
     {
         if (cellUI == null || cellUI.BagUI == null || this.m_BagUI == null) return false;
@@ -150,36 +194,82 @@ public class BagDropTarget : MonoBehaviour
         return source != null && target != null && source != target;
     }
 
-    private bool IsOver(PointerEventData data)
+    private bool IsOver(PointerEventData data) => !float.IsInfinity(this.MatchArea(data));
+
+    // How tightly this target fits the pointer: the area of the smallest of its rectangles under
+    // the pointer, or infinity if none. With two windows open (inventory + loot box) several
+    // targets can claim the same point; the tightest one wins, so the secure pouch beats the
+    // loot window behind it.
+    private float MatchArea(PointerEventData data)
     {
-        if (data == null || this.m_Rect == null) return false;
+        if (data == null || this.m_Rect == null) return float.PositiveInfinity;
+
+        float best = float.PositiveInfinity;
 
         // 1. Anything under the pointer that belongs to this drop target.
         if (data.hovered != null)
         {
             foreach (GameObject hovered in data.hovered)
             {
-                if (hovered != null && this.Owns(hovered.transform)) return true;
+                if (hovered == null || !this.Owns(hovered.transform)) continue;
+                if (hovered.transform is RectTransform hoveredRect) best = Mathf.Min(best, Area(hoveredRect));
             }
         }
 
         GameObject current = data.pointerCurrentRaycast.gameObject;
-        if (current != null && this.Owns(current.transform)) return true;
+        if (current != null && this.Owns(current.transform) && current.transform is RectTransform currentRect)
+        {
+            best = Mathf.Min(best, Area(currentRect));
+        }
 
-        // 2. Inside this object's rectangle or any child's rectangle (works even if the
-        //    parent has no size, e.g. an empty list whose slots are drawn by children).
+        // 2. Inside one of this target's visible rectangles (works even if the parent has no
+        //    size, e.g. an empty list whose slots are drawn by children). Canvas roots are
+        //    skipped: they cover the whole screen, which made the loot window grab drops meant
+        //    for the inventory's pouch.
         Camera cam = data.pressEventCamera != null ? data.pressEventCamera : data.enterEventCamera;
         RectTransform[] rects = this.GetComponentsInChildren<RectTransform>(false);
 
         foreach (RectTransform rect in rects)
         {
             if (rect.rect.width <= 0f || rect.rect.height <= 0f) continue;
+            if (rect.GetComponent<Canvas>() != null) continue;
+            if (rect.GetComponent<UnityEngine.UI.Graphic>() == null && rect != this.m_Rect) continue;
             if (!this.Owns(rect)) continue;
-            if (RectTransformUtility.RectangleContainsScreenPoint(rect, data.position, cam)) return true;
+            if (!RectTransformUtility.RectangleContainsScreenPoint(rect, data.position, cam)) continue;
+
+            best = Mathf.Min(best, Area(rect));
         }
 
-        return false;
+        return best;
     }
+
+    private static float Area(RectTransform rect)
+    {
+        Vector3 scale = rect.lossyScale;
+        return Mathf.Abs(rect.rect.width * scale.x * rect.rect.height * scale.y);
+    }
+
+    // Among every target that wants this drop, is this the tightest fit?
+    private bool IsBestTarget(BagCellUI cellUI, PointerEventData data)
+    {
+        float mine = this.MatchArea(data);
+        if (float.IsInfinity(mine)) return false;
+
+        foreach (BagDropTarget other in All)
+        {
+            if (other == null || other == this || !other.isActiveAndEnabled) continue;
+            if (!other.IsFromOtherBag(cellUI)) continue;
+
+            float theirs = other.MatchArea(data);
+            if (theirs < mine) return false;
+            if (Mathf.Approximately(theirs, mine) && All.IndexOf(other) < All.IndexOf(this)) return false;
+        }
+
+        return true;
+    }
+
+    private static readonly System.Collections.Generic.List<BagDropTarget> All =
+        new System.Collections.Generic.List<BagDropTarget>();
 
     // True if this transform belongs to this drop target and not to another drop target nested
     // inside it (e.g. the Secure Pouch UI placed inside the main bag UI).

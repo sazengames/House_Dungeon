@@ -46,6 +46,13 @@ namespace GameCreator.Runtime.Inventory
                 int increment = tokenBagShape.MaxHeight - this.MaxHeight;
                 this.IncreaseHeight(increment);
             }
+
+            // DEMON INCURSION: a saved bag that was made smaller (backpack taken off) loads smaller.
+            if (this.CanDecreaseHeight && tokenBagShape.MaxHeight > 0 && tokenBagShape.MaxHeight < this.MaxHeight)
+            {
+                int decrement = this.MaxHeight - tokenBagShape.MaxHeight;
+                this.DecreaseHeight(decrement);
+            }
         }
 
         public abstract bool IncreaseWidth(int numColumns);

@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2f7862bbba7b745a044ac526745f9a, type: 3}
+  m_Name: Hitscan Ability
+  m_EditorClassIdentifier: Assembly-CSharp::EmeraldGC2.HitscanAbility
+  AbilityName: New Ability
+  AbilityDescription: Ability Description
+  AbilityIcon: {fileID: 2800000, guid: 225c0664134d17744b824ae6e345d539, type: 3}
+  InfoSettingsFoldout: 1
+  DerivedSettingsFoldout: 1
+  ModularSettingsFoldout: 0
+  HideSettingsFoldout: 0
+  CooldownSettings:
+    Enabled: 0
+    CooldownLength: 1
+  ConditionSettings:
+    Foldout: 1
+    Enabled: 0
+    ConditionType: 0
+    ValueCompareType: 1
+    HighPriority: 0
+    DistanceFromTarget: 3
+    LowHealthPercentage: 60
+  ChargeSettings:
+    Enabled: 0
+    ChargeEffect: {fileID: 0}
+    ChargeLength: 2
+    ChargeSoundsList: []
+  HitscanSettings:
+    LayerMask:
+      serializedVersion: 2
+      m_Bits: 12033
+    MaxDistance: 20
+    Pierces: 0
+    HitTriggers: 0
+    UseLineRenderer: 1
+    Duration: 0.01
+    LineMaterial: {fileID: 2100000, guid: bf25f31d95088454694233d49abce6b8, type: 2}
+    Color: {r: 0.9622642, g: 0.92076516, b: 0.040850822, a: 1}
+    Width: 0.0025
+    TextureMode: 0
+    TextureAlign: 0
+    ImpactSound: {fileID: 11400000, guid: a16c657f1a5de2e4f80c0e6711d732c5, type: 2}
+    ImpactEffect: {fileID: 1370874438154576190, guid: 23fd15b4220a55b478d7f060a4f99312, type: 3}
+    ImpactEffectLifetime: 3
+    ShotsPerAttack: 1
+    TimeBetweenShots: 0.05
+    PelletsPerShot: 1
+    HitChance: 70
+    MissDistance: {x: 1, y: 1}
+    Spread: 3
+    SpreadBias: 0.25
+    SpreadPerShot: 0.5
+    MaxSpread: 4
+    MuzzleEffect: {fileID: 5964926015556990157, guid: 6a059e371f567b9488ca7872fb833f1b, type: 3}
+    MuzzleEffectLifetime: 1
+    FireSound: {fileID: 8300000, guid: a5050f823ffabbf449685cffc361c267, type: 3}
+    FireVolume: 1
+  KnockbackSettings:
+    Enabled: 0
+    OddsToKnockback: 100
+    KnockbackDistance: 2.5
+    KnockbackDuration: 0.25
+    MovementDelay: 0.25
+    AffectsPlayerTargets: 0
+  StunnedSettings:
+    Enabled: 0
+    OddsToStun: 50
+    StunLength: 3
+  SlowedSettings:
+    Enabled: 0
+    OddsToSlow: 50
+    SlowPercentage: 25
+    CanBeBlocked: 0
+    SlowDuration: 4
+  DamageSettings:
+    Foldout: 1
+    Enabled: 1
+    UseCriticalHits: 1
+    UseDamageOverTime: 0
+    BaseDamageSettings:
+      UseRandomAmounts: 1
+      BaseAmount: 5
+      MinAmount: 5
+      MaxAmount: 10
+      RagdollForce: 50
+    CriticalHitSettings:
+      CriticalHitOdds: 6.25
+      CriticalHitMultiplier: 1.5
+      CriticalHitSounds: []
+    DamageOverTimeSettings:
+      DamageOverTimeEffect: {fileID: 0}
+      OverTimeEffectTimeOutSeconds: 1.5
+      TickRate: 1
+      DamagePerTick: 1
+      DamageOverTimeLength: 3
+      OverTimeSounds: []

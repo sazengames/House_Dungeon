@@ -1,0 +1,283 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6681360743105867972
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3268974848636998085}
+  - component: {fileID: 262261594258258855}
+  - component: {fileID: 845249965920037142}
+  - component: {fileID: 235014797824115706}
+  m_Layer: 0
+  m_Name: UI_Toolkit_Inventory_Grid
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3268974848636998085
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6681360743105867972}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1931382934 &262261594258258855
+PanelRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6681360743105867972}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 20
+  m_MaskInteraction: 0
+  serializedVersion: 1
+  m_PanelSettings: {fileID: 11400000, guid: 2882177ad1e02034e9a1c1f43765786b, type: 2}
+  sourceAsset: {fileID: 9197481963319205126, guid: 93488748b3d58b243abbc0e6d7f8f62f, type: 3}
+  m_ParentUI: {fileID: 0}
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_Position: 0
+--- !u!114 &845249965920037142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6681360743105867972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f231ccaf4072adc4798ea8bc6ac6159b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DemonIncursion.UI.Toolkit.BagToolkitUI
+  m_DefaultBag:
+    m_Property:
+      rid: 5290055232772113157
+  m_PrefabCell: {fileID: 0}
+  m_CanDropOutside: 1
+  m_MaxDropDistance: 1
+  m_DefaultName: Container
+  m_DefaultIcon: {fileID: 0}
+  m_PlayerBag:
+    m_Property:
+      rid: 1000
+  m_GapToInventory: 12
+  m_Reveal: 0
+  m_RevealTime:
+    m_Property:
+      rid: 1001
+  m_ItemTimeProperty: 
+  m_UseUnscaledTime: 1
+  m_RememberRevealed: 1
+  m_OnReveal:
+    m_Instructions:
+      m_Instructions: []
+  m_OnAllRevealed:
+    m_Instructions:
+      m_Instructions: []
+  m_UseText: Use
+  m_AlternateUseItems: []
+  m_AlternateUseSlot: 3
+  m_AlternateUseText: Unload Ammo
+  m_PopupSortingBoost: 2000
+  m_Kind: 0
+  m_Title: INVENTORY
+  m_CellSize: 60
+  m_CellSpacing: 2
+  m_MoveAsideForContainers: 1
+  m_UnitsPerKg: 100
+  m_WeightFormat: 0.##
+  m_Health: {fileID: 11400000, guid: 06b379d845e653d489acbcd127edb9ff, type: 2}
+  m_Stamina: {fileID: 11400000, guid: d0ee3a8aa479ed04cb545b97fb0e9857, type: 2}
+  m_StatFormat: 0
+  m_EquipmentSize: {x: 330, y: 420}
+  m_Slots:
+  - Index: 0
+    Label: Head
+    Place:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 90
+      height: 90
+  - Index: 1
+    Label: Face
+    Place:
+      serializedVersion: 2
+      x: 110
+      y: 0
+      width: 90
+      height: 90
+  - Index: 3
+    Label: Gun
+    Place:
+      serializedVersion: 2
+      x: 0
+      y: 110
+      width: 90
+      height: 200
+  - Index: 2
+    Label: Body
+    Place:
+      serializedVersion: 2
+      x: 110
+      y: 110
+      width: 90
+      height: 90
+  - Index: 4
+    Label: Back
+    Place:
+      serializedVersion: 2
+      x: 110
+      y: 220
+      width: 90
+      height: 90
+  - Index: 5
+    Label: Quick
+    Place:
+      serializedVersion: 2
+      x: 0
+      y: 330
+      width: 90
+      height: 90
+  - Index: 6
+    Label: Quick
+    Place:
+      serializedVersion: 2
+      x: 110
+      y: 330
+      width: 90
+      height: 90
+  - Index: 7
+    Label: Quick
+    Place:
+      serializedVersion: 2
+      x: 220
+      y: 330
+      width: 90
+      height: 90
+  m_SlotClick: 0
+  m_TurnIconSlots: 03000000i
+  m_TurnIconAngle: -90
+  m_PouchChild: SecureBag
+  m_PouchPlace:
+    serializedVersion: 2
+    x: 240
+    y: 0
+    width: 90
+    height: 290
+  m_PouchSlots: 3
+  m_PouchSpacing: 10
+  m_PouchLabel: Secure
+  m_SecureSlotsVariables: {fileID: 11400000, guid: 1d2a1e672aa5e8045a78573c372ab04b, type: 2}
+  m_SecureSlotsAsset: Global-Gameplay
+  m_SecureSlotsVariable: number-of-secure-slots
+  m_Currency: {fileID: 11400000, guid: 288c33ce79af2c644a1c5be78157d592, type: 2}
+  m_CurrencyName: Bucks
+  m_HideEquipped: 1
+  m_DropRadius: 1
+  m_DurabilityProperty: durability
+  m_MaxDurabilityProperty: max-durability
+  m_HintText: 
+  m_DragThreshold: 6
+  m_DragMenuHold: 0.5
+  m_DragMenuTolerance: 6
+  m_DragMenuMaxDistance: 40
+  m_DragSortingBoost: 1000
+  m_AutoScrollSpeed: 600
+  m_LogButtons: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 1000
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 1001
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 0.5
+    - rid: 5290055232772113157
+      type: {class: GetGameObjectNone, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+--- !u!114 &235014797824115706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6681360743105867972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e098f1160a0fb8d44a93b1e0f7f2a804, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DemonIncursion.UI.InventoryInputActions
+  m_Actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_InventoryMap: Inventory
+  m_ToggleInventory: Player/Inventory
+  m_BlockWhileOpen:
+  - Player/Attack
+  - Player/Aim
+  - Player/Reload
+  m_PlayerBag:
+    m_Property:
+      rid: 5290055162726187361
+  references:
+    version: 2
+    RefIds:
+    - rid: 5290055162726187361
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 

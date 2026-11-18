@@ -15,6 +15,7 @@ namespace GameCreator.Runtime.Inventory.UnityUI
         private static void OnEnterPlayMode()
         {
             IsOpen = false;
+            OpenCount = 0; // DEMON INCURSION
             
             LastBagOpened = null;
             LastBagUIOpened = null;
@@ -65,6 +66,10 @@ namespace GameCreator.Runtime.Inventory.UnityUI
         // PROPERTIES: ----------------------------------------------------------------------------
         
         [field: NonSerialized] public static bool IsOpen { get; private set; }
+
+        // DEMON INCURSION: more than one bag UI can be open (inventory next to a loot box), so
+        // IsOpen stays true until the last one closes.
+        private static int OpenCount;
 
         [field: NonSerialized] public Bag Bag { get; private set; }
         [field: NonSerialized] public MerchantUI MerchantUI { get; private set; }
@@ -118,6 +123,7 @@ namespace GameCreator.Runtime.Inventory.UnityUI
 
         protected virtual void OnEnable()
         {
+            OpenCount += 1; // DEMON INCURSION
             IsOpen = true;
 
             if (this.Bag != null)
@@ -139,7 +145,8 @@ namespace GameCreator.Runtime.Inventory.UnityUI
             if (this.Bag != null) this.Bag.EventChange -= this.RefreshUI;
             BagCellUI.EventSelect -= this.OnSelectCell;
             
-            IsOpen = false;
+            OpenCount = Math.Max(0, OpenCount - 1); // DEMON INCURSION
+            IsOpen = OpenCount > 0;
             EventClose?.Invoke();
         }
 
@@ -192,70 +199,56 @@ namespace GameCreator.Runtime.Inventory.UnityUI
             this.EventDragUpdate?.Invoke(dragCellUI, data);
         }
 
+        // DEMON INCURSION: rewritten so the highlight follows rotation and works when the item
+        // comes from another bag. Only cells of this Bag UI are highlighted here.
         private void UpdateCandidateDrop(BagCellUI dragCellUI, PointerEventData data)
         {
             this.CandidateDropPositions.Clear();
             this.CandidateDropValid = true;
             
             if (dragCellUI == null || dragCellUI.Cell == null) return;
-            
             if (dragCellUI.Cell.Available) return;
             if (data.pointerEnter == null) return;
-            
-            Bag dragBag = dragCellUI.Cell.RootRuntimeItem.Bag;
-            if (dragBag == null) return;
+
+            RuntimeItem dragItem = dragCellUI.Cell.RootRuntimeItem;
+            Bag dragBag = dragItem.Bag;
+            if (dragBag == null || this.Bag == null) return;
+
+            BagCellUI belowCellUI = data.pointerEnter.Get<BagCellUI>();
+            if (belowCellUI == null || belowCellUI.BagUI != this) return;
 
             Vector2Int dragPointPosition = dragCellUI.Position;
             Vector2Int dragRootPosition = dragBag.Content.FindStartPosition(dragPointPosition);
             Vector2Int dragOffset = dragPointPosition - dragRootPosition;
-            
-            BagCellUI belowCellUI = data.pointerEnter.Get<BagCellUI>();
-            if (belowCellUI == null) return;
 
-            for (int i = 0; i < dragCellUI.Cell.Item.Shape.Width; ++i)
+            bool turn = BagCellUI.DragRotated && dragItem.CanRotate;
+            int width = turn ? dragItem.GridHeight : dragItem.GridWidth;
+            int height = turn ? dragItem.GridWidth : dragItem.GridHeight;
+            if (turn) dragOffset = BagContentGrid.TurnOffset(dragItem, dragOffset);
+
+            Vector2Int root = belowCellUI.Position - dragOffset;
+
+            for (int i = 0; i < width; ++i)
             {
-                for (int j = 0; j < dragCellUI.Cell.Item.Shape.Height; ++j)
+                for (int j = 0; j < height; ++j)
                 {
-                    Vector2Int position = new Vector2Int(
-                        belowCellUI.Position.x - dragOffset.x + i,
-                        belowCellUI.Position.y - dragOffset.y + j
-                    );
-                    
-                    this.CandidateDropPositions.Add(position);
+                    this.CandidateDropPositions.Add(root + new Vector2Int(i, j));
                 }
             }
-            
-            if (dragBag.Content.CanMove(dragCellUI.Position, belowCellUI.Position, true))
+
+            if (dragBag == this.Bag)
             {
-                this.CandidateDropValid = true;
+                BagContentGrid grid = dragBag.Content as BagContentGrid;
+                this.CandidateDropValid = turn && grid != null
+                    ? grid.CanMoveRotated(dragCellUI.Position, belowCellUI.Position)
+                    : dragBag.Content.CanMove(dragCellUI.Position, belowCellUI.Position, true);
                 return;
             }
-            
-            RectInt bagBounds = new RectInt(
-                Vector2Int.zero,
-                new Vector2Int(Bag.Shape.MaxWidth, Bag.Shape.MaxHeight)
-            );
-            
-            for (int i = 0; i < dragCellUI.Cell.Item.Shape.Width; ++i)
-            {
-                for (int j = 0; j < dragCellUI.Cell.Item.Shape.Height; ++j)
-                {
-                    Vector2Int position = new Vector2Int(
-                        belowCellUI.Position.x - dragOffset.x + i,
-                        belowCellUI.Position.y - dragOffset.y + j
-                    );
-                    
-                    if (bagBounds.Contains(position))
-                    {
-                        Cell cell = dragBag.Content.GetContent(position);
-                    
-                        if (cell == null) continue;
-                        this.CandidateDropValid &= cell.Available || cell == dragCellUI.Cell;
-                    }
 
-                    this.CandidateDropValid = false;
-                }
-            }
+            this.CandidateDropValid = BagCellUI.CanTransfer(
+                dragBag, dragCellUI.Position, this.Bag, belowCellUI.Position, root,
+                dragItem.IsRotated != turn
+            );
         }
 
         internal void ReceiveEventDragEnd(BagCellUI dragCellUI, PointerEventData data)

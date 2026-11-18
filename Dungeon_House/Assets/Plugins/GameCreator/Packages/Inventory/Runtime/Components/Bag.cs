@@ -78,11 +78,15 @@ namespace GameCreator.Runtime.Inventory
 
         // PUBLIC METHODS: ------------------------------------------------------------------------
 
-        public void OpenUI()
+        public void OpenUI() => this.OpenUI(false);
+
+        // DEMON INCURSION: alongsideOtherBags lets this bag's UI open while another bag UI is
+        // already open, e.g. the player inventory next to a loot box.
+        public void OpenUI(bool alongsideOtherBags)
         {
             if (MerchantUI.IsOpen) return;
             if (TinkerUI.IsOpen) return;
-            if (TBagUI.IsOpen) return;
+            if (TBagUI.IsOpen && !alongsideOtherBags) return;
 
             this.RequireSkinUI();
             if (this.SkinUI.gameObject.activeSelf) return;
@@ -90,6 +94,16 @@ namespace GameCreator.Runtime.Inventory
             this.SkinUI.Get<TBagUI>().OpenUI(this);
             this.SkinUI.SetActive(true);
             this.EventOpenUI?.Invoke();
+        }
+
+        // DEMON INCURSION
+        /// <summary>True while this bag's own UI is on screen.</summary>
+        public bool IsUIOpen => this.SkinUI != null && this.SkinUI.activeSelf;
+
+        /// <summary>Closes this bag's own UI if it is open.</summary>
+        public void CloseUI()
+        {
+            if (this.SkinUI != null && this.SkinUI.activeSelf) this.SkinUI.SetActive(false);
         }
 
         // PRIVATE METHODS: -----------------------------------------------------------------------

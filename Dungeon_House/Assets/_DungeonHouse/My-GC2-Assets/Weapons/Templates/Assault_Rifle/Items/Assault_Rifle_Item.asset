@@ -1,0 +1,1633 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e25e7ff5b3ce840cd941cc265f0dfce0, type: 3}
+  m_Name: Assault_Rifle_Item
+  m_EditorClassIdentifier: 
+  m_ID:
+    m_SerializedID:
+      m_String: assault-rifle-item
+  m_Parent: {fileID: 11400000, guid: 877a3fb93dbc6624bae0132d4e61c40b, type: 2}
+  m_Prefab: {fileID: 4180883070197942173, guid: 4f77b2f25489b42409bb4ed2f05613ac, type: 3}
+  m_CanDrop:
+    m_IsEnabled: 1
+    m_Value:
+      serializedVersion: 2
+      m_Bits: 4294967295
+  m_Info:
+    m_Name:
+      m_Property:
+        rid: 2531411309620625461
+    m_Description:
+      m_Property:
+        rid: 2531411309620625462
+    m_Sprite:
+      m_Property:
+        rid: 2531411309620625463
+    m_Color:
+      m_Property:
+        rid: 2531411309620625469
+    m_OnCreate:
+      m_Instructions:
+        m_Instructions:
+        - rid: 2342229531367310104
+    m_ExecuteFromParent: 0
+  m_Shape:
+    m_Width: 3
+    m_Height: 1
+    m_Weight: 350
+    m_MaxStack: 1
+  m_Price:
+    m_Currency: {fileID: 11400000, guid: 288c33ce79af2c644a1c5be78157d592, type: 2}
+    m_Value: 10
+    m_CanBuyFromMerchant: 1
+    m_CanSellToMerchant: 1
+  m_Properties:
+    m_InheritFromParent: 1
+    m_List:
+    - m_Breakpoint: 0
+      m_IsEnabled: 0
+      m_PropertyID:
+        m_String: 
+      m_Visible: 0
+      m_Hide: 0
+      m_Icon: {fileID: 0}
+      m_Color: {r: 0, g: 0, b: 0, a: 0}
+      m_Number: 0
+      m_Text:
+        m_Property:
+          rid: 5290055269333598278
+    m_Overrides:
+      m_Keys:
+      - m_String: damage
+      - m_String: fire-rate
+      - m_String: magazine-size
+      - m_String: projectiles-per-shot
+      - m_String: cartridges-per-shot
+      - m_String: burst
+      - m_String: power
+      - m_String: pierces
+      - m_String: jam-chance
+      - m_String: recoil-x-min
+      - m_String: recoil-x-max
+      - m_String: recoil-y-min
+      - m_String: recoil-y-max
+      - m_String: recoil-duration
+      - m_String: spread-bias
+      - m_String: max-spread-x
+      - m_String: max-spread-y
+      - m_String: accuracy-recover
+      - m_String: penetration
+      - m_String: max-distance
+      - m_String: max-range
+      - m_String: effective-range
+      - m_String: accuracy-kick
+      - m_String: motion-accuracy
+      - m_String: min-accuracy
+      - m_String: attack
+      - m_String: defense
+      - m_String: durability
+      - m_String: luck
+      - m_String: criticalhit
+      - m_String: criticaldamage
+      - m_String: max-durability
+      - m_String: search-time
+      - m_String: rarity
+      - m_String: wear
+      m_Values:
+      - m_Override: 1
+        m_Number: 12
+      - m_Override: 1
+        m_Number: 10
+      - m_Override: 1
+        m_Number: 40
+      - m_Override: 1
+        m_Number: 1
+      - m_Override: 1
+        m_Number: 1
+      - m_Override: 1
+        m_Number: 0
+      - m_Override: 1
+        m_Number: 1
+      - m_Override: 1
+        m_Number: 0
+      - m_Override: 1
+        m_Number: 0.015
+      - m_Override: 1
+        m_Number: -1
+      - m_Override: 1
+        m_Number: 1
+      - m_Override: 1
+        m_Number: -1
+      - m_Override: 1
+        m_Number: 1
+      - m_Override: 1
+        m_Number: 0.15
+      - m_Override: 1
+        m_Number: 0
+      - m_Override: 1
+        m_Number: 10
+      - m_Override: 1
+        m_Number: 10
+      - m_Override: 1
+        m_Number: 1
+      - m_Override: 1
+        m_Number: 0
+      - m_Override: 1
+        m_Number: 20
+      - m_Override: 1
+        m_Number: 15
+      - m_Override: 1
+        m_Number: 5
+      - m_Override: 1
+        m_Number: 0.15
+      - m_Override: 1
+        m_Number: 0.25
+      - m_Override: 1
+        m_Number: 0
+      - m_Override: 0
+        m_Number: 10
+      - m_Override: 0
+        m_Number: 0
+      - m_Override: 1
+        m_Number: 100
+      - m_Override: 0
+        m_Number: 0
+      - m_Override: 1
+        m_Number: 0.5
+      - m_Override: 1
+        m_Number: 1.5
+      - m_Override: 1
+        m_Number: 100
+      - m_Override: 1
+        m_Number: 2
+      - m_Override: 1
+        m_Number: 0
+      - m_Override: 1
+        m_Number: 0.75
+  m_Sockets:
+    m_InheritFromParent: 1
+    m_List: []
+    m_PrefabSocket: {fileID: 0}
+  m_Equip:
+    m_IsEquippable: 1
+    m_Prefab: {fileID: 0}
+    m_ConditionsEquip:
+      m_Conditions:
+        m_Conditions: []
+    m_InstructionsOnEquip:
+      m_Instructions:
+        m_Instructions:
+        - rid: 5290055095405773656
+    m_InstructionsOnUnequip:
+      m_Instructions:
+        m_Instructions:
+        - rid: 5290055110292931055
+    m_ExecuteFromParent: 0
+  m_Usage:
+    m_CanUse: 1
+    m_ConsumeWhenUse: 0
+    m_Cooldown:
+      m_Property:
+        rid: 4340016901804000231
+    m_ConditionsCanUse:
+      m_Conditions:
+        m_Conditions: []
+    m_InstructionsOnUse:
+      m_Instructions:
+        m_Instructions:
+        - rid: 2342229528458297786
+    m_ExecuteFromParent: 0
+  m_Crafting:
+    m_Ingredients: []
+    m_CanCraft: 0
+    m_CanCombine: 0
+    m_ConditionsCraft:
+      m_Conditions:
+        m_Conditions: []
+    m_InstructionsOnCraft:
+      m_Instructions:
+        m_Instructions: []
+    m_CanDismantle: 0
+    m_ConditionsDismantle:
+      m_Conditions:
+        m_Conditions: []
+    m_InstructionsOnDismantle:
+      m_Instructions:
+        m_Instructions: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 2342229528458297786
+      type: {class: InstructionUnloadWeapon, ns: , asm: Assembly-CSharp}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Character:
+          m_Property:
+            rid: 2342229528458297787
+        m_Mode: 1
+        m_Weapon:
+          m_Property:
+            rid: 2342229528458297788
+    - rid: 2342229528458297787
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 2342229528458297788
+      type: {class: GetWeaponShooterInstance, ns: GameCreator.Runtime.Shooter, asm: GameCreator.Runtime.Shooter}
+      data:
+        m_Weapon: {fileID: 11400000, guid: 3c8d6069c5140044d813d7714f7a6efe, type: 2}
+    - rid: 2342229531367310104
+      type: {class: InstructionPreloadGunMagazine, ns: , asm: Assembly-CSharp}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Rounds:
+          m_Property:
+            rid: 2342229531857256457
+    - rid: 2342229531857256457
+      type: {class: GetDecimalRandomRange, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_MinValue:
+          m_Property:
+            rid: 2342229531857256579
+        m_MaxValue:
+          m_Property:
+            rid: 2342229531857256460
+    - rid: 2342229531857256460
+      type: {class: GetDecimalInteger, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 37
+    - rid: 2342229531857256579
+      type: {class: GetDecimalInteger, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 15
+    - rid: 2531411309620625461
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: Assault Rifle
+    - rid: 2531411309620625462
+      type: {class: GetStringTextArea, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Text:
+          m_Text: a template for assault rifles
+    - rid: 2531411309620625463
+      type: {class: GetSpriteInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Sprite: {fileID: 21300000, guid: db366bad81f024a9885ad844991194c0, type: 3}
+    - rid: 2531411309620625469
+      type: {class: GetColorValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: {r: 0.27058825, g: 0.7411765, b: 0.98039216, a: 1}
+    - rid: 4340016901804000231
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 0
+    - rid: 5290055095405773656
+      type: {class: InstructionRunBlockInstructionList, ns: Fullscreen.LogicBlock.Runtime, asm: Fullscreen.LogicBlock.Runtime}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_SelectedList:
+          m_Block: {fileID: 11400000, guid: eb30585286adfb84ba153cd64a5c8a17, type: 2}
+          m_InstructionName: Instruction List 1
+          m_InstructionId: 355c234c-5520-4414-9a77-44ab601b91a9
+        m_InstanceBlock: 1
+        m_Target:
+          m_Property:
+            rid: 5290055095405773657
+        m_References:
+        - m_ReferenceName: weapon-prefab
+          m_GameObject:
+            m_Property:
+              rid: 5290055095405773662
+          m_String:
+            m_Property:
+              rid: 5290055095405773663
+          m_Decimal:
+            m_Property:
+              rid: 5290055095405773664
+          m_Bool:
+            m_Property:
+              rid: 5290055095405773665
+          m_Color:
+            m_Property:
+              rid: 5290055095405773666
+          m_Position:
+            m_Property:
+              rid: 5290055095405773667
+          m_Animation:
+            m_Property:
+              rid: 5290055095405773668
+          m_Audio:
+            m_Property:
+              rid: 5290055095405773669
+          m_Material:
+            m_Property:
+              rid: 5290055095405773670
+          m_Sprite:
+            m_Property:
+              rid: 5290055095405773671
+          m_Texture:
+            m_Property:
+              rid: 5290055095405773672
+          m_Handle:
+            m_Property:
+              rid: 5290055095405773673
+          m_Scene:
+            m_Property:
+              rid: 5290055095405773674
+          m_Scale:
+            m_Property:
+              rid: 5290055095405773675
+          m_Rotation:
+            m_Property:
+              rid: 5290055095405773676
+          m_Direction:
+            m_Property:
+              rid: 5290055095405773677
+          m_Item:
+            m_Property:
+              rid: 5290055095405773678
+          m_RuntimeItem:
+            m_Property:
+              rid: 5290055095405773679
+          m_LootTable:
+            m_Property:
+              rid: 5290055095405773680
+          m_Quest:
+            m_Property:
+              rid: 5290055095405773681
+          m_ShooterWeapon:
+            m_Property:
+              rid: 5290055095405773682
+          m_MeleeWeapon:
+            m_Property:
+              rid: 5290055095405773683
+          m_Shield:
+            m_Property:
+              rid: 5290055095405773684
+          m_Skill:
+            m_Property:
+              rid: 5290055095405773685
+          m_Attribute:
+            m_Property:
+              rid: 5290055095405773686
+          m_Formula:
+            m_Property:
+              rid: 5290055095405773687
+          m_Stat:
+            m_Property:
+              rid: 5290055095405773688
+          m_StatusEffect:
+            m_Property:
+              rid: 5290055095405773689
+        - m_ReferenceName: weapon-handle
+          m_GameObject:
+            m_Property:
+              rid: 5290055095405773690
+          m_String:
+            m_Property:
+              rid: 5290055095405773691
+          m_Decimal:
+            m_Property:
+              rid: 5290055095405773692
+          m_Bool:
+            m_Property:
+              rid: 5290055095405773693
+          m_Color:
+            m_Property:
+              rid: 5290055095405773694
+          m_Position:
+            m_Property:
+              rid: 5290055095405773695
+          m_Animation:
+            m_Property:
+              rid: 5290055095405773696
+          m_Audio:
+            m_Property:
+              rid: 5290055095405773697
+          m_Material:
+            m_Property:
+              rid: 5290055095405773698
+          m_Sprite:
+            m_Property:
+              rid: 5290055095405773699
+          m_Texture:
+            m_Property:
+              rid: 5290055095405773700
+          m_Handle:
+            m_Property:
+              rid: 5290055095405773701
+          m_Scene:
+            m_Property:
+              rid: 5290055095405773702
+          m_Scale:
+            m_Property:
+              rid: 5290055095405773703
+          m_Rotation:
+            m_Property:
+              rid: 5290055095405773704
+          m_Direction:
+            m_Property:
+              rid: 5290055095405773705
+          m_Item:
+            m_Property:
+              rid: 5290055095405773706
+          m_RuntimeItem:
+            m_Property:
+              rid: 5290055095405773707
+          m_LootTable:
+            m_Property:
+              rid: 5290055095405773708
+          m_Quest:
+            m_Property:
+              rid: 5290055095405773709
+          m_ShooterWeapon:
+            m_Property:
+              rid: 5290055095405773710
+          m_MeleeWeapon:
+            m_Property:
+              rid: 5290055095405773711
+          m_Shield:
+            m_Property:
+              rid: 5290055095405773712
+          m_Skill:
+            m_Property:
+              rid: 5290055095405773713
+          m_Attribute:
+            m_Property:
+              rid: 5290055095405773714
+          m_Formula:
+            m_Property:
+              rid: 5290055095405773715
+          m_Stat:
+            m_Property:
+              rid: 5290055095405773716
+          m_StatusEffect:
+            m_Property:
+              rid: 5290055095405773717
+        - m_ReferenceName: shooter-weapon
+          m_GameObject:
+            m_Property:
+              rid: 5290055095405773718
+          m_String:
+            m_Property:
+              rid: 5290055095405773719
+          m_Decimal:
+            m_Property:
+              rid: 5290055095405773720
+          m_Bool:
+            m_Property:
+              rid: 5290055095405773721
+          m_Color:
+            m_Property:
+              rid: 5290055095405773722
+          m_Position:
+            m_Property:
+              rid: 5290055095405773723
+          m_Animation:
+            m_Property:
+              rid: 5290055095405773724
+          m_Audio:
+            m_Property:
+              rid: 5290055095405773725
+          m_Material:
+            m_Property:
+              rid: 5290055095405773726
+          m_Sprite:
+            m_Property:
+              rid: 5290055095405773727
+          m_Texture:
+            m_Property:
+              rid: 5290055095405773728
+          m_Handle:
+            m_Property:
+              rid: 5290055095405773729
+          m_Scene:
+            m_Property:
+              rid: 5290055095405773730
+          m_Scale:
+            m_Property:
+              rid: 5290055095405773731
+          m_Rotation:
+            m_Property:
+              rid: 5290055095405773732
+          m_Direction:
+            m_Property:
+              rid: 5290055095405773733
+          m_Item:
+            m_Property:
+              rid: 5290055095405773734
+          m_RuntimeItem:
+            m_Property:
+              rid: 5290055095405773735
+          m_LootTable:
+            m_Property:
+              rid: 5290055095405773736
+          m_Quest:
+            m_Property:
+              rid: 5290055095405773737
+          m_ShooterWeapon:
+            m_Property:
+              rid: 5290055095405773738
+          m_MeleeWeapon:
+            m_Property:
+              rid: 5290055095405773739
+          m_Shield:
+            m_Property:
+              rid: 5290055095405773740
+          m_Skill:
+            m_Property:
+              rid: 5290055095405773741
+          m_Attribute:
+            m_Property:
+              rid: 5290055095405773742
+          m_Formula:
+            m_Property:
+              rid: 5290055095405773743
+          m_Stat:
+            m_Property:
+              rid: 5290055095405773744
+          m_StatusEffect:
+            m_Property:
+              rid: 5290055095405773745
+        - m_ReferenceName: weapon-mag-prefab
+          m_GameObject:
+            m_Property:
+              rid: 5290055095405773746
+          m_String:
+            m_Property:
+              rid: 5290055095405773747
+          m_Decimal:
+            m_Property:
+              rid: 5290055095405773748
+          m_Bool:
+            m_Property:
+              rid: 5290055095405773749
+          m_Color:
+            m_Property:
+              rid: 5290055095405773750
+          m_Position:
+            m_Property:
+              rid: 5290055095405773751
+          m_Animation:
+            m_Property:
+              rid: 5290055095405773752
+          m_Audio:
+            m_Property:
+              rid: 5290055095405773753
+          m_Material:
+            m_Property:
+              rid: 5290055095405773754
+          m_Sprite:
+            m_Property:
+              rid: 5290055095405773755
+          m_Texture:
+            m_Property:
+              rid: 5290055095405773756
+          m_Handle:
+            m_Property:
+              rid: 5290055095405773757
+          m_Scene:
+            m_Property:
+              rid: 5290055095405773758
+          m_Scale:
+            m_Property:
+              rid: 5290055095405773759
+          m_Rotation:
+            m_Property:
+              rid: 5290055095405773760
+          m_Direction:
+            m_Property:
+              rid: 5290055095405773761
+          m_Item:
+            m_Property:
+              rid: 5290055095405773762
+          m_RuntimeItem:
+            m_Property:
+              rid: 5290055095405773763
+          m_LootTable:
+            m_Property:
+              rid: 5290055095405773764
+          m_Quest:
+            m_Property:
+              rid: 5290055095405773765
+          m_ShooterWeapon:
+            m_Property:
+              rid: 5290055095405773766
+          m_MeleeWeapon:
+            m_Property:
+              rid: 5290055095405773767
+          m_Shield:
+            m_Property:
+              rid: 5290055095405773768
+          m_Skill:
+            m_Property:
+              rid: 5290055095405773769
+          m_Attribute:
+            m_Property:
+              rid: 5290055095405773770
+          m_Formula:
+            m_Property:
+              rid: 5290055095405773771
+          m_Stat:
+            m_Property:
+              rid: 5290055095405773772
+          m_StatusEffect:
+            m_Property:
+              rid: 5290055095405773773
+        m_DrawerOpenedStates:
+          keys:
+          - '55249:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[6]'
+          - '44653:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[6]'
+          - '44620:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[6]'
+          - '44595:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[6]'
+          - '43349:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[6]'
+          - '43349:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[5]'
+          - '43349:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[4]'
+          - '43349:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[3]'
+          - '43349:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[2]'
+          - '43349:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[1]'
+          - '43349:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[0]'
+          - '43492:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[0]'
+          - '44640:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[0]'
+          - '44609:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[0]'
+          values: 0101010101010101010101010101y
+        m_ReferenceInitializationStates:
+          keys:
+          - id:f855a982b7fd4b5fbb9725d93805ad6a
+          - id:bdef1f6713584847a5c52e00fa72d6e4
+          - id:3b2127dc39284e24b6c00db36d290136
+          - id:c804a711a7904ba99ef09203a39d0ea8
+          values: 01010101y
+        m_ReferencesMigrated_120: 1
+    - rid: 5290055095405773657
+      type: {class: GetGameObjectTarget, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773662
+      type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_GameObject: {fileID: 1464271373217014, guid: d90d5c6be36283e47afc04edea4ad46b, type: 3}
+    - rid: 5290055095405773663
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 
+    - rid: 5290055095405773664
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 0
+    - rid: 5290055095405773665
+      type: {class: GetBoolValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 1
+    - rid: 5290055095405773666
+      type: {class: GetColorValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: {r: 1, g: 1, b: 1, a: 1}
+    - rid: 5290055095405773667
+      type: {class: GetPositionVector3, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Position: {x: 0, y: 0, z: 0}
+    - rid: 5290055095405773668
+      type: {class: GetAnimationNone, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773669
+      type: {class: GetAudioClip, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 5290055095405773670
+      type: {class: GetMaterialInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Material: {fileID: 0}
+    - rid: 5290055095405773671
+      type: {class: GetSpriteInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Sprite: {fileID: 0}
+    - rid: 5290055095405773672
+      type: {class: GetTextureInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Texture: {fileID: 0}
+    - rid: 5290055095405773673
+      type: {class: GetHandleInstance, ns: Fullscreen.LogicBlock.Runtime, asm: Fullscreen.LogicBlock.Runtime}
+      data:
+        m_Handle: {fileID: 0}
+    - rid: 5290055095405773674
+      type: {class: GetSceneAsset, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Scene:
+          m_Scene: {fileID: 0}
+          m_SceneName: 
+          m_SceneIndex: -1
+    - rid: 5290055095405773675
+      type: {class: GetScaleVector3, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Scale: {x: 0, y: 0, z: 0}
+    - rid: 5290055095405773676
+      type: {class: GetRotationTowardsDirection, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Direction:
+          m_Property:
+            rid: 5290055095405773774
+    - rid: 5290055095405773677
+      type: {class: GetDirectionVector, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Direction: {x: 0, y: 0, z: 1}
+    - rid: 5290055095405773678
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 0}
+    - rid: 5290055095405773679
+      type: {class: GetRuntimeItemCreateInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item:
+          m_Property:
+            rid: 5290055095405773775
+    - rid: 5290055095405773680
+      type: {class: GetLootTableInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_LootTable: {fileID: 0}
+    - rid: 5290055095405773681
+      type: {class: GetQuestInstance, ns: GameCreator.Runtime.Quests, asm: GameCreator.Runtime.Quests}
+      data:
+        m_Quest: {fileID: 0}
+    - rid: 5290055095405773682
+      type: {class: GetWeaponShooterInstance, ns: GameCreator.Runtime.Shooter, asm: GameCreator.Runtime.Shooter}
+      data:
+        m_Weapon: {fileID: 0}
+    - rid: 5290055095405773683
+      type: {class: GetWeaponMeleeInstance, ns: GameCreator.Runtime.Melee, asm: GameCreator.Runtime.Melee}
+      data:
+        m_Weapon: {fileID: 0}
+    - rid: 5290055095405773684
+      type: {class: GetShieldNone, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773685
+      type: {class: GetSkillInstance, ns: GameCreator.Runtime.Melee, asm: GameCreator.Runtime.Melee}
+      data:
+        m_Skill: {fileID: 0}
+    - rid: 5290055095405773686
+      type: {class: GetAttributeInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Attribute: {fileID: 0}
+    - rid: 5290055095405773687
+      type: {class: GetFormulaInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Formula: {fileID: 0}
+    - rid: 5290055095405773688
+      type: {class: GetStatInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Stat: {fileID: 0}
+    - rid: 5290055095405773689
+      type: {class: GetStatusEffectInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_StatusEffect: {fileID: 0}
+    - rid: 5290055095405773690
+      type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_GameObject: {fileID: 0}
+    - rid: 5290055095405773691
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 
+    - rid: 5290055095405773692
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 0
+    - rid: 5290055095405773693
+      type: {class: GetBoolValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 1
+    - rid: 5290055095405773694
+      type: {class: GetColorValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: {r: 1, g: 1, b: 1, a: 1}
+    - rid: 5290055095405773695
+      type: {class: GetPositionVector3, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Position: {x: 0, y: 0, z: 0}
+    - rid: 5290055095405773696
+      type: {class: GetAnimationNone, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773697
+      type: {class: GetAudioClip, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 5290055095405773698
+      type: {class: GetMaterialInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Material: {fileID: 0}
+    - rid: 5290055095405773699
+      type: {class: GetSpriteInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Sprite: {fileID: 0}
+    - rid: 5290055095405773700
+      type: {class: GetTextureInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Texture: {fileID: 0}
+    - rid: 5290055095405773701
+      type: {class: GetHandleInstance, ns: Fullscreen.LogicBlock.Runtime, asm: Fullscreen.LogicBlock.Runtime}
+      data:
+        m_Handle: {fileID: 11400000, guid: 9d48aa58e6461674fb5a2844a83dd460, type: 2}
+    - rid: 5290055095405773702
+      type: {class: GetSceneAsset, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Scene:
+          m_Scene: {fileID: 0}
+          m_SceneName: 
+          m_SceneIndex: -1
+    - rid: 5290055095405773703
+      type: {class: GetScaleVector3, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Scale: {x: 0, y: 0, z: 0}
+    - rid: 5290055095405773704
+      type: {class: GetRotationTowardsDirection, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Direction:
+          m_Property:
+            rid: 5290055095405773776
+    - rid: 5290055095405773705
+      type: {class: GetDirectionVector, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Direction: {x: 0, y: 0, z: 1}
+    - rid: 5290055095405773706
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 0}
+    - rid: 5290055095405773707
+      type: {class: GetRuntimeItemCreateInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item:
+          m_Property:
+            rid: 5290055095405773777
+    - rid: 5290055095405773708
+      type: {class: GetLootTableInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_LootTable: {fileID: 0}
+    - rid: 5290055095405773709
+      type: {class: GetQuestInstance, ns: GameCreator.Runtime.Quests, asm: GameCreator.Runtime.Quests}
+      data:
+        m_Quest: {fileID: 0}
+    - rid: 5290055095405773710
+      type: {class: GetWeaponShooterInstance, ns: GameCreator.Runtime.Shooter, asm: GameCreator.Runtime.Shooter}
+      data:
+        m_Weapon: {fileID: 0}
+    - rid: 5290055095405773711
+      type: {class: GetWeaponMeleeInstance, ns: GameCreator.Runtime.Melee, asm: GameCreator.Runtime.Melee}
+      data:
+        m_Weapon: {fileID: 0}
+    - rid: 5290055095405773712
+      type: {class: GetShieldNone, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773713
+      type: {class: GetSkillInstance, ns: GameCreator.Runtime.Melee, asm: GameCreator.Runtime.Melee}
+      data:
+        m_Skill: {fileID: 0}
+    - rid: 5290055095405773714
+      type: {class: GetAttributeInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Attribute: {fileID: 0}
+    - rid: 5290055095405773715
+      type: {class: GetFormulaInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Formula: {fileID: 0}
+    - rid: 5290055095405773716
+      type: {class: GetStatInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Stat: {fileID: 0}
+    - rid: 5290055095405773717
+      type: {class: GetStatusEffectInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_StatusEffect: {fileID: 0}
+    - rid: 5290055095405773718
+      type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_GameObject: {fileID: 0}
+    - rid: 5290055095405773719
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 
+    - rid: 5290055095405773720
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 0
+    - rid: 5290055095405773721
+      type: {class: GetBoolValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 1
+    - rid: 5290055095405773722
+      type: {class: GetColorValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: {r: 1, g: 1, b: 1, a: 1}
+    - rid: 5290055095405773723
+      type: {class: GetPositionVector3, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Position: {x: 0, y: 0, z: 0}
+    - rid: 5290055095405773724
+      type: {class: GetAnimationNone, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773725
+      type: {class: GetAudioClip, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 5290055095405773726
+      type: {class: GetMaterialInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Material: {fileID: 0}
+    - rid: 5290055095405773727
+      type: {class: GetSpriteInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Sprite: {fileID: 0}
+    - rid: 5290055095405773728
+      type: {class: GetTextureInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Texture: {fileID: 0}
+    - rid: 5290055095405773729
+      type: {class: GetHandleInstance, ns: Fullscreen.LogicBlock.Runtime, asm: Fullscreen.LogicBlock.Runtime}
+      data:
+        m_Handle: {fileID: 0}
+    - rid: 5290055095405773730
+      type: {class: GetSceneAsset, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Scene:
+          m_Scene: {fileID: 0}
+          m_SceneName: 
+          m_SceneIndex: -1
+    - rid: 5290055095405773731
+      type: {class: GetScaleVector3, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Scale: {x: 0, y: 0, z: 0}
+    - rid: 5290055095405773732
+      type: {class: GetRotationTowardsDirection, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Direction:
+          m_Property:
+            rid: 5290055095405773778
+    - rid: 5290055095405773733
+      type: {class: GetDirectionVector, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Direction: {x: 0, y: 0, z: 1}
+    - rid: 5290055095405773734
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 0}
+    - rid: 5290055095405773735
+      type: {class: GetRuntimeItemCreateInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item:
+          m_Property:
+            rid: 5290055095405773779
+    - rid: 5290055095405773736
+      type: {class: GetLootTableInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_LootTable: {fileID: 0}
+    - rid: 5290055095405773737
+      type: {class: GetQuestInstance, ns: GameCreator.Runtime.Quests, asm: GameCreator.Runtime.Quests}
+      data:
+        m_Quest: {fileID: 0}
+    - rid: 5290055095405773738
+      type: {class: GetWeaponShooterInstance, ns: GameCreator.Runtime.Shooter, asm: GameCreator.Runtime.Shooter}
+      data:
+        m_Weapon: {fileID: 11400000, guid: 3c8d6069c5140044d813d7714f7a6efe, type: 2}
+    - rid: 5290055095405773739
+      type: {class: GetWeaponMeleeInstance, ns: GameCreator.Runtime.Melee, asm: GameCreator.Runtime.Melee}
+      data:
+        m_Weapon: {fileID: 0}
+    - rid: 5290055095405773740
+      type: {class: GetShieldNone, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773741
+      type: {class: GetSkillInstance, ns: GameCreator.Runtime.Melee, asm: GameCreator.Runtime.Melee}
+      data:
+        m_Skill: {fileID: 0}
+    - rid: 5290055095405773742
+      type: {class: GetAttributeInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Attribute: {fileID: 0}
+    - rid: 5290055095405773743
+      type: {class: GetFormulaInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Formula: {fileID: 0}
+    - rid: 5290055095405773744
+      type: {class: GetStatInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Stat: {fileID: 0}
+    - rid: 5290055095405773745
+      type: {class: GetStatusEffectInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_StatusEffect: {fileID: 0}
+    - rid: 5290055095405773746
+      type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_GameObject: {fileID: 6449117804883744680, guid: c2494a58e6dea01448597bb4c6ac92bb, type: 3}
+    - rid: 5290055095405773747
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 
+    - rid: 5290055095405773748
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 0
+    - rid: 5290055095405773749
+      type: {class: GetBoolValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 1
+    - rid: 5290055095405773750
+      type: {class: GetColorValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: {r: 1, g: 1, b: 1, a: 1}
+    - rid: 5290055095405773751
+      type: {class: GetPositionVector3, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Position: {x: 0, y: 0, z: 0}
+    - rid: 5290055095405773752
+      type: {class: GetAnimationNone, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773753
+      type: {class: GetAudioClip, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 5290055095405773754
+      type: {class: GetMaterialInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Material: {fileID: 0}
+    - rid: 5290055095405773755
+      type: {class: GetSpriteInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Sprite: {fileID: 0}
+    - rid: 5290055095405773756
+      type: {class: GetTextureInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Texture: {fileID: 0}
+    - rid: 5290055095405773757
+      type: {class: GetHandleInstance, ns: Fullscreen.LogicBlock.Runtime, asm: Fullscreen.LogicBlock.Runtime}
+      data:
+        m_Handle: {fileID: 0}
+    - rid: 5290055095405773758
+      type: {class: GetSceneAsset, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Scene:
+          m_Scene: {fileID: 0}
+          m_SceneName: 
+          m_SceneIndex: -1
+    - rid: 5290055095405773759
+      type: {class: GetScaleVector3, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Scale: {x: 0, y: 0, z: 0}
+    - rid: 5290055095405773760
+      type: {class: GetRotationTowardsDirection, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Direction:
+          m_Property:
+            rid: 5290055095405773780
+    - rid: 5290055095405773761
+      type: {class: GetDirectionVector, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Direction: {x: 0, y: 0, z: 1}
+    - rid: 5290055095405773762
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 0}
+    - rid: 5290055095405773763
+      type: {class: GetRuntimeItemCreateInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item:
+          m_Property:
+            rid: 5290055095405773781
+    - rid: 5290055095405773764
+      type: {class: GetLootTableInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_LootTable: {fileID: 0}
+    - rid: 5290055095405773765
+      type: {class: GetQuestInstance, ns: GameCreator.Runtime.Quests, asm: GameCreator.Runtime.Quests}
+      data:
+        m_Quest: {fileID: 0}
+    - rid: 5290055095405773766
+      type: {class: GetWeaponShooterInstance, ns: GameCreator.Runtime.Shooter, asm: GameCreator.Runtime.Shooter}
+      data:
+        m_Weapon: {fileID: 0}
+    - rid: 5290055095405773767
+      type: {class: GetWeaponMeleeInstance, ns: GameCreator.Runtime.Melee, asm: GameCreator.Runtime.Melee}
+      data:
+        m_Weapon: {fileID: 0}
+    - rid: 5290055095405773768
+      type: {class: GetShieldNone, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773769
+      type: {class: GetSkillInstance, ns: GameCreator.Runtime.Melee, asm: GameCreator.Runtime.Melee}
+      data:
+        m_Skill: {fileID: 0}
+    - rid: 5290055095405773770
+      type: {class: GetAttributeInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Attribute: {fileID: 0}
+    - rid: 5290055095405773771
+      type: {class: GetFormulaInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Formula: {fileID: 0}
+    - rid: 5290055095405773772
+      type: {class: GetStatInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Stat: {fileID: 0}
+    - rid: 5290055095405773773
+      type: {class: GetStatusEffectInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_StatusEffect: {fileID: 0}
+    - rid: 5290055095405773774
+      type: {class: GetDirectionVector3Zero, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773775
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 0}
+    - rid: 5290055095405773776
+      type: {class: GetDirectionVector3Zero, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773777
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 0}
+    - rid: 5290055095405773778
+      type: {class: GetDirectionVector3Zero, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773779
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 0}
+    - rid: 5290055095405773780
+      type: {class: GetDirectionVector3Zero, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055095405773781
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 0}
+    - rid: 5290055110292931055
+      type: {class: InstructionRunBlockInstructionList, ns: Fullscreen.LogicBlock.Runtime, asm: Fullscreen.LogicBlock.Runtime}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_SelectedList:
+          m_Block: {fileID: 11400000, guid: eb30585286adfb84ba153cd64a5c8a17, type: 2}
+          m_InstructionName: Unequip-2
+          m_InstructionId: 7eed912b-ecda-4b94-b81d-d78f43f845ed
+        m_InstanceBlock: 1
+        m_Target:
+          m_Property:
+            rid: 5290055110292931056
+        m_References:
+        - m_ReferenceName: weapon-prefab
+          m_GameObject:
+            m_Property:
+              rid: 5290055110292931201
+          m_String:
+            m_Property:
+              rid: 5290055110292931202
+          m_Decimal:
+            m_Property:
+              rid: 5290055110292931203
+          m_Bool:
+            m_Property:
+              rid: 5290055110292931204
+          m_Color:
+            m_Property:
+              rid: 5290055110292931205
+          m_Position:
+            m_Property:
+              rid: 5290055110292931206
+          m_Animation:
+            m_Property:
+              rid: 5290055110292931207
+          m_Audio:
+            m_Property:
+              rid: 5290055110292931208
+          m_Material:
+            m_Property:
+              rid: 5290055110292931209
+          m_Sprite:
+            m_Property:
+              rid: 5290055110292931210
+          m_Texture:
+            m_Property:
+              rid: 5290055110292931211
+          m_Handle:
+            m_Property:
+              rid: 5290055110292931212
+          m_Scene:
+            m_Property:
+              rid: 5290055110292931213
+          m_Scale:
+            m_Property:
+              rid: 5290055110292931214
+          m_Rotation:
+            m_Property:
+              rid: 5290055110292931215
+          m_Direction:
+            m_Property:
+              rid: 5290055110292931216
+          m_Item:
+            m_Property:
+              rid: 5290055110292931217
+          m_RuntimeItem:
+            m_Property:
+              rid: 5290055110292931218
+          m_LootTable:
+            m_Property:
+              rid: 5290055110292931219
+          m_Quest:
+            m_Property:
+              rid: 5290055110292931220
+          m_ShooterWeapon:
+            m_Property:
+              rid: 5290055110292931221
+          m_MeleeWeapon:
+            m_Property:
+              rid: 5290055110292931222
+          m_Shield:
+            m_Property:
+              rid: 5290055110292931223
+          m_Skill:
+            m_Property:
+              rid: 5290055110292931224
+          m_Attribute:
+            m_Property:
+              rid: 5290055110292931225
+          m_Formula:
+            m_Property:
+              rid: 5290055110292931226
+          m_Stat:
+            m_Property:
+              rid: 5290055110292931227
+          m_StatusEffect:
+            m_Property:
+              rid: 5290055110292931228
+        - m_ReferenceName: shooter-weapon
+          m_GameObject:
+            m_Property:
+              rid: 5290055110292931229
+          m_String:
+            m_Property:
+              rid: 5290055110292931230
+          m_Decimal:
+            m_Property:
+              rid: 5290055110292931231
+          m_Bool:
+            m_Property:
+              rid: 5290055110292931232
+          m_Color:
+            m_Property:
+              rid: 5290055110292931233
+          m_Position:
+            m_Property:
+              rid: 5290055110292931234
+          m_Animation:
+            m_Property:
+              rid: 5290055110292931235
+          m_Audio:
+            m_Property:
+              rid: 5290055110292931236
+          m_Material:
+            m_Property:
+              rid: 5290055110292931237
+          m_Sprite:
+            m_Property:
+              rid: 5290055110292931238
+          m_Texture:
+            m_Property:
+              rid: 5290055110292931239
+          m_Handle:
+            m_Property:
+              rid: 5290055110292931240
+          m_Scene:
+            m_Property:
+              rid: 5290055110292931241
+          m_Scale:
+            m_Property:
+              rid: 5290055110292931242
+          m_Rotation:
+            m_Property:
+              rid: 5290055110292931243
+          m_Direction:
+            m_Property:
+              rid: 5290055110292931244
+          m_Item:
+            m_Property:
+              rid: 5290055110292931245
+          m_RuntimeItem:
+            m_Property:
+              rid: 5290055110292931246
+          m_LootTable:
+            m_Property:
+              rid: 5290055110292931247
+          m_Quest:
+            m_Property:
+              rid: 5290055110292931248
+          m_ShooterWeapon:
+            m_Property:
+              rid: 5290055110292931249
+          m_MeleeWeapon:
+            m_Property:
+              rid: 5290055110292931250
+          m_Shield:
+            m_Property:
+              rid: 5290055110292931251
+          m_Skill:
+            m_Property:
+              rid: 5290055110292931252
+          m_Attribute:
+            m_Property:
+              rid: 5290055110292931253
+          m_Formula:
+            m_Property:
+              rid: 5290055110292931254
+          m_Stat:
+            m_Property:
+              rid: 5290055110292931255
+          m_StatusEffect:
+            m_Property:
+              rid: 5290055110292931256
+        m_DrawerOpenedStates:
+          keys:
+          - '55249:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[6]'
+          - '55249:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[5]'
+          - '44653:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[5]'
+          - '44620:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[5]'
+          - '44595:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[5]'
+          - '43349:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[5]'
+          - '43349:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[4]'
+          - '43349:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[3]'
+          - '43349:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[2]'
+          - '43349:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[1]'
+          - '43349:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[0]'
+          - '43492:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[0]'
+          - '44640:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[0]'
+          - '44609:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[0]'
+          values: 0101010101010101010101010101y
+        m_ReferenceInitializationStates:
+          keys:
+          - id:9969974a08ca43df82418db009b00b22
+          - id:605f75db84564f9ca6e587e5da25bc19
+          values: 0101y
+        m_ReferencesMigrated_120: 1
+    - rid: 5290055110292931056
+      type: {class: GetGameObjectTarget, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055110292931201
+      type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_GameObject: {fileID: 1464271373217014, guid: d90d5c6be36283e47afc04edea4ad46b, type: 3}
+    - rid: 5290055110292931202
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 
+    - rid: 5290055110292931203
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 0
+    - rid: 5290055110292931204
+      type: {class: GetBoolValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 1
+    - rid: 5290055110292931205
+      type: {class: GetColorValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: {r: 1, g: 1, b: 1, a: 1}
+    - rid: 5290055110292931206
+      type: {class: GetPositionVector3, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Position: {x: 0, y: 0, z: 0}
+    - rid: 5290055110292931207
+      type: {class: GetAnimationNone, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055110292931208
+      type: {class: GetAudioClip, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 5290055110292931209
+      type: {class: GetMaterialInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Material: {fileID: 0}
+    - rid: 5290055110292931210
+      type: {class: GetSpriteInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Sprite: {fileID: 0}
+    - rid: 5290055110292931211
+      type: {class: GetTextureInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Texture: {fileID: 0}
+    - rid: 5290055110292931212
+      type: {class: GetHandleInstance, ns: Fullscreen.LogicBlock.Runtime, asm: Fullscreen.LogicBlock.Runtime}
+      data:
+        m_Handle: {fileID: 0}
+    - rid: 5290055110292931213
+      type: {class: GetSceneAsset, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Scene:
+          m_Scene: {fileID: 0}
+          m_SceneName: 
+          m_SceneIndex: -1
+    - rid: 5290055110292931214
+      type: {class: GetScaleVector3, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Scale: {x: 0, y: 0, z: 0}
+    - rid: 5290055110292931215
+      type: {class: GetRotationTowardsDirection, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Direction:
+          m_Property:
+            rid: 5290055110292931257
+    - rid: 5290055110292931216
+      type: {class: GetDirectionVector, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Direction: {x: 0, y: 0, z: 1}
+    - rid: 5290055110292931217
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 0}
+    - rid: 5290055110292931218
+      type: {class: GetRuntimeItemCreateInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item:
+          m_Property:
+            rid: 5290055110292931258
+    - rid: 5290055110292931219
+      type: {class: GetLootTableInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_LootTable: {fileID: 0}
+    - rid: 5290055110292931220
+      type: {class: GetQuestInstance, ns: GameCreator.Runtime.Quests, asm: GameCreator.Runtime.Quests}
+      data:
+        m_Quest: {fileID: 0}
+    - rid: 5290055110292931221
+      type: {class: GetWeaponShooterInstance, ns: GameCreator.Runtime.Shooter, asm: GameCreator.Runtime.Shooter}
+      data:
+        m_Weapon: {fileID: 0}
+    - rid: 5290055110292931222
+      type: {class: GetWeaponMeleeInstance, ns: GameCreator.Runtime.Melee, asm: GameCreator.Runtime.Melee}
+      data:
+        m_Weapon: {fileID: 0}
+    - rid: 5290055110292931223
+      type: {class: GetShieldNone, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055110292931224
+      type: {class: GetSkillInstance, ns: GameCreator.Runtime.Melee, asm: GameCreator.Runtime.Melee}
+      data:
+        m_Skill: {fileID: 0}
+    - rid: 5290055110292931225
+      type: {class: GetAttributeInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Attribute: {fileID: 0}
+    - rid: 5290055110292931226
+      type: {class: GetFormulaInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Formula: {fileID: 0}
+    - rid: 5290055110292931227
+      type: {class: GetStatInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Stat: {fileID: 0}
+    - rid: 5290055110292931228
+      type: {class: GetStatusEffectInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_StatusEffect: {fileID: 0}
+    - rid: 5290055110292931229
+      type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_GameObject: {fileID: 0}
+    - rid: 5290055110292931230
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 
+    - rid: 5290055110292931231
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 0
+    - rid: 5290055110292931232
+      type: {class: GetBoolValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 1
+    - rid: 5290055110292931233
+      type: {class: GetColorValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: {r: 1, g: 1, b: 1, a: 1}
+    - rid: 5290055110292931234
+      type: {class: GetPositionVector3, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Position: {x: 0, y: 0, z: 0}
+    - rid: 5290055110292931235
+      type: {class: GetAnimationNone, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055110292931236
+      type: {class: GetAudioClip, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 5290055110292931237
+      type: {class: GetMaterialInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Material: {fileID: 0}
+    - rid: 5290055110292931238
+      type: {class: GetSpriteInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Sprite: {fileID: 0}
+    - rid: 5290055110292931239
+      type: {class: GetTextureInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Texture: {fileID: 0}
+    - rid: 5290055110292931240
+      type: {class: GetHandleInstance, ns: Fullscreen.LogicBlock.Runtime, asm: Fullscreen.LogicBlock.Runtime}
+      data:
+        m_Handle: {fileID: 0}
+    - rid: 5290055110292931241
+      type: {class: GetSceneAsset, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Scene:
+          m_Scene: {fileID: 0}
+          m_SceneName: 
+          m_SceneIndex: -1
+    - rid: 5290055110292931242
+      type: {class: GetScaleVector3, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Scale: {x: 0, y: 0, z: 0}
+    - rid: 5290055110292931243
+      type: {class: GetRotationTowardsDirection, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Direction:
+          m_Property:
+            rid: 5290055110292931259
+    - rid: 5290055110292931244
+      type: {class: GetDirectionVector, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Direction: {x: 0, y: 0, z: 1}
+    - rid: 5290055110292931245
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 0}
+    - rid: 5290055110292931246
+      type: {class: GetRuntimeItemCreateInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item:
+          m_Property:
+            rid: 5290055110292931260
+    - rid: 5290055110292931247
+      type: {class: GetLootTableInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_LootTable: {fileID: 0}
+    - rid: 5290055110292931248
+      type: {class: GetQuestInstance, ns: GameCreator.Runtime.Quests, asm: GameCreator.Runtime.Quests}
+      data:
+        m_Quest: {fileID: 0}
+    - rid: 5290055110292931249
+      type: {class: GetWeaponShooterInstance, ns: GameCreator.Runtime.Shooter, asm: GameCreator.Runtime.Shooter}
+      data:
+        m_Weapon: {fileID: 11400000, guid: 3c8d6069c5140044d813d7714f7a6efe, type: 2}
+    - rid: 5290055110292931250
+      type: {class: GetWeaponMeleeInstance, ns: GameCreator.Runtime.Melee, asm: GameCreator.Runtime.Melee}
+      data:
+        m_Weapon: {fileID: 0}
+    - rid: 5290055110292931251
+      type: {class: GetShieldNone, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055110292931252
+      type: {class: GetSkillInstance, ns: GameCreator.Runtime.Melee, asm: GameCreator.Runtime.Melee}
+      data:
+        m_Skill: {fileID: 0}
+    - rid: 5290055110292931253
+      type: {class: GetAttributeInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Attribute: {fileID: 0}
+    - rid: 5290055110292931254
+      type: {class: GetFormulaInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Formula: {fileID: 0}
+    - rid: 5290055110292931255
+      type: {class: GetStatInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_Stat: {fileID: 0}
+    - rid: 5290055110292931256
+      type: {class: GetStatusEffectInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
+      data:
+        m_StatusEffect: {fileID: 0}
+    - rid: 5290055110292931257
+      type: {class: GetDirectionVector3Zero, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055110292931258
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 0}
+    - rid: 5290055110292931259
+      type: {class: GetDirectionVector3Zero, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055110292931260
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 0}
+    - rid: 5290055269333598278
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 

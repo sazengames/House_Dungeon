@@ -139,18 +139,6 @@ MonoBehaviour:
     - m_Breakpoint: 0
       m_IsEnabled: 0
       m_PropertyID:
-        m_String: max-distance
-      m_Visible: 2
-      m_Hide: 0
-      m_Icon: {fileID: 0}
-      m_Color: {r: 0, g: 0, b: 0, a: 0}
-      m_Number: 0
-      m_Text:
-        m_Property:
-          rid: 2342229505474560022
-    - m_Breakpoint: 0
-      m_IsEnabled: 0
-      m_PropertyID:
         m_String: pierces
       m_Visible: 2
       m_Hide: 0
@@ -160,42 +148,6 @@ MonoBehaviour:
       m_Text:
         m_Property:
           rid: 2342229505474560023
-    - m_Breakpoint: 0
-      m_IsEnabled: 0
-      m_PropertyID:
-        m_String: accuracy-recover
-      m_Visible: 2
-      m_Hide: 0
-      m_Icon: {fileID: 0}
-      m_Color: {r: 0, g: 0, b: 0, a: 0}
-      m_Number: 0
-      m_Text:
-        m_Property:
-          rid: 2342229505474560027
-    - m_Breakpoint: 0
-      m_IsEnabled: 0
-      m_PropertyID:
-        m_String: motion-accuracy
-      m_Visible: 2
-      m_Hide: 0
-      m_Icon: {fileID: 0}
-      m_Color: {r: 0, g: 0, b: 0, a: 0}
-      m_Number: 0
-      m_Text:
-        m_Property:
-          rid: 2342229505474560028
-    - m_Breakpoint: 0
-      m_IsEnabled: 0
-      m_PropertyID:
-        m_String: accuracy-kick
-      m_Visible: 2
-      m_Hide: 0
-      m_Icon: {fileID: 0}
-      m_Color: {r: 0, g: 0, b: 0, a: 0}
-      m_Number: 0
-      m_Text:
-        m_Property:
-          rid: 2342229505474560029
     - m_Breakpoint: 0
       m_IsEnabled: 0
       m_PropertyID:
@@ -211,7 +163,7 @@ MonoBehaviour:
     - m_Breakpoint: 0
       m_IsEnabled: 0
       m_PropertyID:
-        m_String: min-accuracy
+        m_String: recoil-x-min
       m_Visible: 2
       m_Hide: 0
       m_Icon: {fileID: 0}
@@ -219,11 +171,11 @@ MonoBehaviour:
       m_Number: 0
       m_Text:
         m_Property:
-          rid: 2342229505474560036
+          rid: 5290055269333598246
     - m_Breakpoint: 0
       m_IsEnabled: 0
       m_PropertyID:
-        m_String: effective-range
+        m_String: recoil-x-max
       m_Visible: 2
       m_Hide: 0
       m_Icon: {fileID: 0}
@@ -231,7 +183,115 @@ MonoBehaviour:
       m_Number: 0
       m_Text:
         m_Property:
-          rid: 2342229578931765352
+          rid: 5290055269333598247
+    - m_Breakpoint: 0
+      m_IsEnabled: 0
+      m_PropertyID:
+        m_String: recoil-y-min
+      m_Visible: 2
+      m_Hide: 0
+      m_Icon: {fileID: 0}
+      m_Color: {r: 0, g: 0, b: 0, a: 0}
+      m_Number: 0
+      m_Text:
+        m_Property:
+          rid: 5290055269333598248
+    - m_Breakpoint: 0
+      m_IsEnabled: 0
+      m_PropertyID:
+        m_String: recoil-y-max
+      m_Visible: 2
+      m_Hide: 0
+      m_Icon: {fileID: 0}
+      m_Color: {r: 0, g: 0, b: 0, a: 0}
+      m_Number: 0
+      m_Text:
+        m_Property:
+          rid: 5290055269333598249
+    - m_Breakpoint: 0
+      m_IsEnabled: 0
+      m_PropertyID:
+        m_String: recoil-duration
+      m_Visible: 2
+      m_Hide: 0
+      m_Icon: {fileID: 0}
+      m_Color: {r: 0, g: 0, b: 0, a: 0}
+      m_Number: 0
+      m_Text:
+        m_Property:
+          rid: 5290055269333598250
+    - m_Breakpoint: 0
+      m_IsEnabled: 0
+      m_PropertyID:
+        m_String: spread-bias
+      m_Visible: 2
+      m_Hide: 0
+      m_Icon: {fileID: 0}
+      m_Color: {r: 0, g: 0, b: 0, a: 0}
+      m_Number: 0
+      m_Text:
+        m_Property:
+          rid: 5290055269333598245
+    - m_Breakpoint: 0
+      m_IsEnabled: 0
+      m_PropertyID:
+        m_String: max-spread-x
+      m_Visible: 2
+      m_Hide: 0
+      m_Icon: {fileID: 0}
+      m_Color: {r: 0, g: 0, b: 0, a: 0}
+      m_Number: 0
+      m_Text:
+        m_Property:
+          rid: 5290055269333599231
+    - m_Breakpoint: 0
+      m_IsEnabled: 0
+      m_PropertyID:
+        m_String: max-spread-y
+      m_Visible: 2
+      m_Hide: 0
+      m_Icon: {fileID: 0}
+      m_Color: {r: 0, g: 0, b: 0, a: 0}
+      m_Number: 0
+      m_Text:
+        m_Property:
+          rid: 5290055270427262976
+    - m_Breakpoint: 0
+      m_IsEnabled: 0
+      m_PropertyID:
+        m_String: accuracy-recover
+      m_Visible: 2
+      m_Hide: 0
+      m_Icon: {fileID: 0}
+      m_Color: {r: 0, g: 0, b: 0, a: 0}
+      m_Number: 0
+      m_Text:
+        m_Property:
+          rid: 2342229505474560027
+    - m_Breakpoint: 0
+      m_IsEnabled: 0
+      m_PropertyID:
+        m_String: penetration
+      m_Visible: 2
+      m_Hide: 0
+      m_Icon: {fileID: 0}
+      m_Color: {r: 0, g: 0, b: 0, a: 0}
+      m_Number: 0
+      m_Text:
+        m_Property:
+          rid: 2342229661384966473
+    - m_Breakpoint: 0
+      m_IsEnabled: 0
+      m_PropertyID:
+        m_String: max-distance
+      m_Visible: 2
+      m_Hide: 0
+      m_Icon: {fileID: 0}
+      m_Color: {r: 0, g: 0, b: 0, a: 0}
+      m_Number: 0
+      m_Text:
+        m_Property:
+          rid: 2342229505474560022
     - m_Breakpoint: 0
       m_IsEnabled: 0
       m_PropertyID:
@@ -247,7 +307,7 @@ MonoBehaviour:
     - m_Breakpoint: 0
       m_IsEnabled: 0
       m_PropertyID:
-        m_String: penetration
+        m_String: effective-range
       m_Visible: 2
       m_Hide: 0
       m_Icon: {fileID: 0}
@@ -255,7 +315,43 @@ MonoBehaviour:
       m_Number: 0
       m_Text:
         m_Property:
-          rid: 2342229661384966473
+          rid: 2342229578931765352
+    - m_Breakpoint: 0
+      m_IsEnabled: 0
+      m_PropertyID:
+        m_String: accuracy-kick
+      m_Visible: 2
+      m_Hide: 0
+      m_Icon: {fileID: 0}
+      m_Color: {r: 0, g: 0, b: 0, a: 0}
+      m_Number: 0
+      m_Text:
+        m_Property:
+          rid: 2342229505474560029
+    - m_Breakpoint: 0
+      m_IsEnabled: 0
+      m_PropertyID:
+        m_String: motion-accuracy
+      m_Visible: 2
+      m_Hide: 0
+      m_Icon: {fileID: 0}
+      m_Color: {r: 0, g: 0, b: 0, a: 0}
+      m_Number: 0
+      m_Text:
+        m_Property:
+          rid: 2342229505474560028
+    - m_Breakpoint: 0
+      m_IsEnabled: 0
+      m_PropertyID:
+        m_String: min-accuracy
+      m_Visible: 2
+      m_Hide: 0
+      m_Icon: {fileID: 0}
+      m_Color: {r: 0, g: 0, b: 0, a: 0}
+      m_Number: 0
+      m_Text:
+        m_Property:
+          rid: 2342229505474560036
     m_Overrides:
       m_Keys:
       - m_String: attack
@@ -265,7 +361,16 @@ MonoBehaviour:
       - m_String: criticalhit
       - m_String: criticaldamage
       - m_String: max-durability
+      - m_String: search-time
+      - m_String: rarity
+      - m_String: wear
       m_Values:
+      - m_Override: 0
+        m_Number: 0
+      - m_Override: 0
+        m_Number: 0
+      - m_Override: 0
+        m_Number: 0
       - m_Override: 0
         m_Number: 0
       - m_Override: 0
@@ -419,3 +524,35 @@ MonoBehaviour:
       type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data:
         m_Value: Penetration
+    - rid: 5290055269333598245
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: Spread Bias
+    - rid: 5290055269333598246
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: Recoil X Min
+    - rid: 5290055269333598247
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: Recoil X Max
+    - rid: 5290055269333598248
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: Recoil Y Min
+    - rid: 5290055269333598249
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: Recoil Y Max
+    - rid: 5290055269333598250
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: Recoil Duration
+    - rid: 5290055269333599231
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: Max Spread X
+    - rid: 5290055270427262976
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: Max Spread Y

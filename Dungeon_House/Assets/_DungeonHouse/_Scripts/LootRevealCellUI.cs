@@ -42,6 +42,10 @@ namespace GameCreator.Runtime.Inventory.UnityUI
         [Tooltip("Seconds the content takes to fade in once revealed")]
         [SerializeField] private float m_FadeInDuration = 0.15f;
 
+        [Tooltip("Grid bags: shown only on the top-left cell of an item (e.g. the \"?\" and the " +
+                 "progress ring), so an item covering several cells shows them once")]
+        [SerializeField] private GameObject[] m_RootOnly = Array.Empty<GameObject>();
+
         // MEMBERS: -------------------------------------------------------------------------------
 
         [NonSerialized] private CanvasGroup m_Root;
@@ -82,6 +86,22 @@ namespace GameCreator.Runtime.Inventory.UnityUI
         {
             this.SetState(State.Revealed);
         }
+
+        // Called every frame by Loot Reveal UI: is this cell the item's top-left cell?
+        public void SetRoot(bool isRoot)
+        {
+            if (this.m_HasRoot && this.m_IsRoot == isRoot) return;
+            this.m_HasRoot = true;
+            this.m_IsRoot = isRoot;
+
+            foreach (GameObject part in this.m_RootOnly)
+            {
+                if (part != null) part.SetActive(isRoot);
+            }
+        }
+
+        [NonSerialized] private bool m_HasRoot;
+        [NonSerialized] private bool m_IsRoot;
 
         // PRIVATE METHODS: -----------------------------------------------------------------------
 

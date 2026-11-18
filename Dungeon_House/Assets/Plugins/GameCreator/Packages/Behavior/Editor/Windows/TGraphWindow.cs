@@ -21,7 +21,8 @@ namespace GameCreator.Editor.Behavior
             USS_PATH + "Graph",
             USS_PATH + "Node",
             USS_PATH + "Port",
-            USS_PATH + "Onboarding"
+            USS_PATH + "Onboarding",
+            USS_PATH + "Modern" // DEMON INCURSION: modern theme, loaded last so it wins
         };
 
         private const string NAME_GRAPH_CONTENT = "GC-Graph-Content";
