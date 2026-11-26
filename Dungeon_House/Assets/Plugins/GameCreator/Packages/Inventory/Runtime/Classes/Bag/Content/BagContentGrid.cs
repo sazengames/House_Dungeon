@@ -28,6 +28,12 @@ namespace GameCreator.Runtime.Inventory
         [NonSerialized] private BagGridRules m_Rules;
         [NonSerialized] private bool m_AllowHidden;
         [NonSerialized] private bool m_Syncing;
+
+        // DEMON INCURSION: lets our code refuse items in a bag (the chest rig only takes
+        // magazines). Not asked while a saved bag is loading.
+        public static Func<Bag, RuntimeItem, bool> DemonCanAccept;
+        private bool Refuses(RuntimeItem runtimeItem) =>
+            !this.m_AllowHidden && DemonCanAccept != null && runtimeItem != null && !DemonCanAccept(this.Bag, runtimeItem);
         
         // PROPERTIES: ----------------------------------------------------------------------------
 
@@ -117,6 +123,7 @@ namespace GameCreator.Runtime.Inventory
         public override bool CanAdd(RuntimeItem runtimeItem, bool allowStack)
         {
             if (runtimeItem == null) return false;
+            if (this.Refuses(runtimeItem)) return false; // DEMON INCURSION
             if (this.m_Cells.ContainsKey(runtimeItem.RuntimeID)) return false;
             if (this.m_Stack.ContainsKey(runtimeItem.RuntimeID)) return false;
 
@@ -299,6 +306,7 @@ namespace GameCreator.Runtime.Inventory
         public override bool Add(RuntimeItem runtimeItem, Vector2Int position, bool allowStack)
         {
             if (runtimeItem == null) return false;
+            if (this.Refuses(runtimeItem)) return false; // DEMON INCURSION
             if (this.Contains(runtimeItem)) return false;
 
             RuntimeItem.Bag_LastItemAttemptedAdd = runtimeItem;
@@ -354,6 +362,7 @@ namespace GameCreator.Runtime.Inventory
 
         public override Vector2Int Add(RuntimeItem runtimeItem, bool allowStack)
         {
+            if (this.Refuses(runtimeItem)) return INVALID; // DEMON INCURSION
             for (int i = 0; i < this.m_Matrix.MatrixWidth; ++i)
             {
                 for (int j = 0; j < this.VisibleHeight; ++j) // DEMON INCURSION: never stack into hidden rows
@@ -488,6 +497,57 @@ namespace GameCreator.Runtime.Inventory
             }
 
             this.m_Matrix = matrix;
+            this.RehomeCutOffItems(); // DEMON INCURSION
+        }
+
+        // DEMON INCURSION: when the bag shrinks, items whose squares were cut off would stay listed
+        // without a place (they can't be found, moved or removed). Give them a free place instead;
+        // what doesn't fit goes to DemonCutOff (dropped next to the wearer) or is dropped by GC2.
+        public static Action<Bag, RuntimeItem> DemonCutOff;
+
+        public void RehomeCutOffItems()
+        {
+            List<Cell> cutOff = new List<Cell>();
+            foreach (Cell cell in this.m_Cells.Values)
+            {
+                if (cell == null || cell.Available) continue;
+                if (this.FindPosition(cell.RootRuntimeItemID) == INVALID) cutOff.Add(cell);
+            }
+
+            if (cutOff.Count == 0) return;
+
+            List<RuntimeItem> items = new List<RuntimeItem>();
+            foreach (Cell cell in cutOff)
+            {
+                foreach (IdString id in new List<IdString>(cell.List))
+                {
+                    RuntimeItem item = cell.Get(id);
+                    if (item != null) items.Add(item);
+                    this.m_Stack.Remove(id);
+                }
+
+                this.m_Cells.Remove(cell.RootRuntimeItemID);
+            }
+
+            foreach (RuntimeItem item in items)
+            {
+                bool allow = this.m_AllowHidden;
+                this.m_AllowHidden = true; // it was already in this bag: don't let DemonCanAccept refuse it
+                bool placed = this.Add(item, true) != INVALID;
+                this.m_AllowHidden = allow;
+                if (placed) continue;
+
+                item.Bag = null;
+                Debug.LogWarning($"[Bag] '{item.Item.name}' had no room after '{this.Bag.name}' got smaller and was taken out.", this.Bag);
+                if (DemonCutOff != null) DemonCutOff(this.Bag, item);
+                else if (item.Item.HasPrefab && item.Item.CanDrop)
+                {
+                    Transform origin = this.Bag.Wearer != null ? this.Bag.Wearer.transform : this.Bag.transform;
+                    Item.Drop(item, origin.position + origin.forward * 0.5f, Quaternion.identity);
+                }
+            }
+
+            this.ExecuteEventChange();
         }
 
         // DEMON INCURSION: PUBLIC API ------------------------------------------------------------
@@ -571,6 +631,7 @@ namespace GameCreator.Runtime.Inventory
         public bool CanAddAt(RuntimeItem runtimeItem, Vector2Int position, bool rotated)
         {
             if (runtimeItem == null || runtimeItem.Item == null) return false;
+            if (this.Refuses(runtimeItem)) return false; // DEMON INCURSION
 
             Cell cell = this.GetContent(position);
             if (cell != null && !cell.Available) return cell.CanStack(runtimeItem);

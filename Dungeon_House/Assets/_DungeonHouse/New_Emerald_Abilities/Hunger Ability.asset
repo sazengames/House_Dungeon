@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fb276a67fb861c43b77326629c0b0aa, type: 3}
+  m_Name: Hunger Ability
+  m_EditorClassIdentifier: Assembly-CSharp::EmeraldGC2.HungerAbility
+  AbilityName: New Ability
+  AbilityDescription: Ability Description
+  AbilityIcon: {fileID: 2800000, guid: 225c0664134d17744b824ae6e345d539, type: 3}
+  InfoSettingsFoldout: 1
+  DerivedSettingsFoldout: 1
+  ModularSettingsFoldout: 0
+  HideSettingsFoldout: 0
+  CooldownSettings:
+    Enabled: 0
+    CooldownLength: 1
+  ConditionSettings:
+    Foldout: 1
+    Enabled: 0
+    ConditionType: 0
+    ValueCompareType: 1
+    HighPriority: 0
+    DistanceFromTarget: 3
+    LowHealthPercentage: 60
+  ChargeSettings:
+    Enabled: 0
+    ChargeEffect: {fileID: 0}
+    ChargeLength: 2
+    ChargeSoundsList: []
+  HungerSettings:
+    SearchRadius: 15
+    EatDistance: 1.6
+    MaxWalkTime: 6
+    EatTime: 2.5
+    InterruptedByHits: 1
+    MaxStacks: 3
+    HealPercent: 40
+    MaxHealthPerStack: 20
+    BuffPerStack:
+      HitChanceBonus: 0
+      MissDistanceMultiplier: 1
+      DamageMultiplier: 1.2
+      DamageTakenMultiplier: 0.9
+      CritChanceBonus: 0
+      ExtraShots: 0
+      TimeBetweenShotsMultiplier: 1
+      KnockbackChanceMultiplier: 1
+      StunChanceMultiplier: 1
+      SlowChanceMultiplier: 1
+    GrowPerStack: 0.1
+    FeedEffect: {fileID: 0}
+    GrowEffect: {fileID: 0}
+    FeedSounds: []
+  EffectSettings:
+    EffectName: Gorged
+    Duration: 0

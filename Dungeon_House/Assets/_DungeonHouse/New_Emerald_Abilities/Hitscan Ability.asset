@@ -52,11 +52,11 @@ MonoBehaviour:
     ImpactSound: {fileID: 11400000, guid: a16c657f1a5de2e4f80c0e6711d732c5, type: 2}
     ImpactEffect: {fileID: 1370874438154576190, guid: 23fd15b4220a55b478d7f060a4f99312, type: 3}
     ImpactEffectLifetime: 3
-    ShotsPerAttack: 1
-    TimeBetweenShots: 0.05
-    PelletsPerShot: 1
-    HitChance: 70
+    ShotsPerAttack: 3
+    TimeBetweenShots: 0.2
+    HitChance: 35.2
     MissDistance: {x: 1, y: 1}
+    PelletsPerShot: 1
     Spread: 3
     SpreadBias: 0.25
     SpreadPerShot: 0.5

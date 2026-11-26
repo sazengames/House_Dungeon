@@ -258,6 +258,9 @@ namespace EmeraldGC2
             GameObject attacker = attackerTransform != null ? attackerTransform.gameObject : null;
             this.LastAttacker = attacker;
 
+            // DEMON INCURSION: the attacking AI's Damage Multiplier and this player's Damage Taken Multiplier
+            amount = EmeraldCombatModifiers.ModifyDamage(amount, attackerTransform, this.gameObject);
+
             // 1. Dodge and block come first, so they never reach the formula.
             if (this.m_DodgeAvoidsDamage && this.IsDodging()) return;
 

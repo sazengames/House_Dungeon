@@ -52,19 +52,7 @@ MonoBehaviour:
     m_CanSellToMerchant: 1
   m_Properties:
     m_InheritFromParent: 1
-    m_List:
-    - m_Breakpoint: 0
-      m_IsEnabled: 0
-      m_PropertyID:
-        m_String: 
-      m_Visible: 0
-      m_Hide: 0
-      m_Icon: {fileID: 0}
-      m_Color: {r: 0, g: 0, b: 0, a: 0}
-      m_Number: 0
-      m_Text:
-        m_Property:
-          rid: 5290055269333598278
+    m_List: []
     m_Overrides:
       m_Keys:
       - m_String: damage
@@ -92,6 +80,7 @@ MonoBehaviour:
       - m_String: accuracy-kick
       - m_String: motion-accuracy
       - m_String: min-accuracy
+      - m_String: mag-type
       - m_String: attack
       - m_String: defense
       - m_String: durability
@@ -153,6 +142,8 @@ MonoBehaviour:
         m_Number: 0.25
       - m_Override: 1
         m_Number: 0
+      - m_Override: 1
+        m_Number: 1
       - m_Override: 0
         m_Number: 10
       - m_Override: 0
@@ -170,7 +161,7 @@ MonoBehaviour:
       - m_Override: 1
         m_Number: 2
       - m_Override: 1
-        m_Number: 0
+        m_Number: 1
       - m_Override: 1
         m_Number: 0.75
   m_Sockets:
@@ -661,7 +652,9 @@ MonoBehaviour:
           - '43492:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[0]'
           - '44640:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[0]'
           - '44609:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[0]'
-          values: 0101010101010101010101010101y
+          - '44483:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[0]'
+          - '44465:256_m_Equip.m_InstructionsOnEquip.m_Instructions.m_Instructions.Array.data[0]'
+          values: 01010101010101010101010101010101y
         m_ReferenceInitializationStates:
           keys:
           - id:f855a982b7fd4b5fbb9725d93805ad6a
@@ -1369,7 +1362,9 @@ MonoBehaviour:
           - '43492:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[0]'
           - '44640:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[0]'
           - '44609:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[0]'
-          values: 0101010101010101010101010101y
+          - '44483:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[0]'
+          - '44465:256_m_Equip.m_InstructionsOnUnequip.m_Instructions.m_Instructions.Array.data[0]'
+          values: 01010101010101010101010101010101y
         m_ReferenceInitializationStates:
           keys:
           - id:9969974a08ca43df82418db009b00b22
@@ -1627,7 +1622,3 @@ MonoBehaviour:
       type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
       data:
         m_Item: {fileID: 0}
-    - rid: 5290055269333598278
-      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
-      data:
-        m_Value: 

@@ -169,7 +169,15 @@ MonoBehaviour:
       x: 0
       y: 110
       width: 90
-      height: 200
+      height: 90
+  - Index: 8
+    Label: Rig
+    Place:
+      serializedVersion: 2
+      x: 0
+      y: 220
+      width: 90
+      height: 90
   - Index: 2
     Label: Body
     Place:
@@ -211,17 +219,17 @@ MonoBehaviour:
       width: 90
       height: 90
   m_SlotClick: 0
-  m_TurnIconSlots: 03000000i
+  m_TurnIconSlots: []
   m_TurnIconAngle: -90
   m_PouchChild: SecureBag
   m_PouchPlace:
     serializedVersion: 2
-    x: 240
+    x: 220
     y: 0
     width: 90
-    height: 290
+    height: 310
   m_PouchSlots: 3
-  m_PouchSpacing: 10
+  m_PouchSpacing: 20
   m_PouchLabel: Secure
   m_SecureSlotsVariables: {fileID: 11400000, guid: 1d2a1e672aa5e8045a78573c372ab04b, type: 2}
   m_SecureSlotsAsset: Global-Gameplay

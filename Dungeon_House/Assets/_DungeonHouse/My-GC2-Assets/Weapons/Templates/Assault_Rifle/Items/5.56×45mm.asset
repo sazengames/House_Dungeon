@@ -54,12 +54,27 @@ MonoBehaviour:
     m_List: []
     m_Overrides:
       m_Keys:
+      - m_String: rounds
+      - m_String: capacity
+      - m_String: round-weight
+      - m_String: mag-type
+      - m_String: caliber
       - m_String: search-time
       - m_String: rarity
       m_Values:
       - m_Override: 0
         m_Number: 0
       - m_Override: 0
+        m_Number: 0
+      - m_Override: 0
+        m_Number: 0
+      - m_Override: 0
+        m_Number: 0
+      - m_Override: 1
+        m_Number: 1
+      - m_Override: 0
+        m_Number: 0
+      - m_Override: 1
         m_Number: 0
   m_Sockets:
     m_InheritFromParent: 1

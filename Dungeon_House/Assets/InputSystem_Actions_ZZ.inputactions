@@ -42,7 +42,7 @@
                     "id": "da2f2bc7-e94e-456c-9d6b-4b96867561ef",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Press,Hold,MultiTap",
                     "initialStateCheck": false,
                     "priority": 0
                 },

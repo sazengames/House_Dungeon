@@ -6,8 +6,22 @@ using UnityEngine;
 
 namespace GameCreator.Runtime.Shooter
 {
+    // DEMON INCURSION: magazine items. Implemented by DemonIncursion.MagazineInventory
+    // (_Scripts/Magazines). When it handles a gun, a reload swaps in the fullest spare
+    // magazine item instead of topping up from the Ammo pool.
+    public interface IDemonMagazineFeed
+    {
+        bool Handles(Character character, ShooterWeapon weapon, Args args);
+        bool CanReload(Character character, ShooterWeapon weapon, int inMagazine, Args args);
+        void OnRefused(Character character, ShooterWeapon weapon, Args args);
+        int Swap(Character character, ShooterWeapon weapon, int inMagazine, Args args);
+        float SpeedMultiplier(Character character, ShooterWeapon weapon, int inMagazine, Args args);
+    }
+
     public class Reloading
     {
+        public static IDemonMagazineFeed DemonMagazineFeed; // DEMON INCURSION
+
         // MEMBERS: -------------------------------------------------------------------------------
         
         [NonSerialized] private CancelReloadSequence m_CancelReload;
@@ -80,12 +94,31 @@ namespace GameCreator.Runtime.Shooter
             Args args = weaponData.WeaponArgs;
             ShooterMunition munition = (ShooterMunition) this.Character.Combat.RequestMunition(weapon);
             bool isFull = munition.InMagazine >= weapon.Magazine.GetMagazineSize(args);
+
+            // DEMON INCURSION: magazine items. No fuller spare magazine = no reload at all.
+            IDemonMagazineFeed feed = DemonMagazineFeed;
+            bool useFeed = feed != null && feed.Handles(this.Character, weapon, args);
+            if (useFeed && !feed.CanReload(this.Character, weapon, munition.InMagazine, args))
+            {
+                feed.OnRefused(this.Character, weapon, args);
+                return;
+            }
+            if (useFeed) isFull = false; // DEMON INCURSION: a magazine swap is never "full" (a fuller magazine exists)
             
             Reload reload = weapon.GetReload(this.Character, isFull);
-            if (reload == null) return;
+            if (reload == null)
+            {
+                // DEMON INCURSION: say why nothing happened
+                if (useFeed) Debug.LogWarning($"[Magazines] Reload skipped: no entry in '{weapon.name}' > Reloads passed its conditions (or Skip When Full). With magazine items, a condition like 'has ammo' fails once the loose rounds run out.");
+                return;
+            }
 
             GameObject prop = this.Character.Combat.GetProp(weapon);
-            if (prop == null) return;
+            if (prop == null)
+            {
+                if (useFeed) Debug.LogWarning("[Magazines] Reload skipped: the weapon has no prop."); // DEMON INCURSION
+                return;
+            }
             
             this.m_CancelReload = new CancelReloadSequence();
 
@@ -94,10 +127,11 @@ namespace GameCreator.Runtime.Shooter
             
             this.CanPartialReload = false;
             this.ReloadSpeed = reload.GetSpeed(args);
+            if (useFeed) this.ReloadSpeed *= Mathf.Max(0.05f, feed.SpeedMultiplier(this.Character, weapon, munition.InMagazine, args)); // DEMON INCURSION: slower from the backpack
 
             await weapon.RunOnEnterReload(this.Character, this.ReloadSpeed, args);
             
-            if (reload.GetDiscardMagazineAmmo(args))
+            if (!useFeed && reload.GetDiscardMagazineAmmo(args)) // DEMON INCURSION: magazines keep their rounds
             {
                 //int remaining = munition.InMagazine;
                 //if (remaining != 0) weapon.Magazine.DiscardMagazine(remaining, args);
@@ -122,6 +156,7 @@ namespace GameCreator.Runtime.Shooter
                     this.m_CancelReload,
                     args
                 );
+
                 
                 if (correct == false || this.m_CancelReload.CancelReason == CancelReason.ForceStop)
                 {
@@ -131,6 +166,14 @@ namespace GameCreator.Runtime.Shooter
 
                 if (!weapon.Magazine.GetHasMagazine(args))
                 {
+                    isComplete = true;
+                    continue;
+                }
+
+                // DEMON INCURSION: magazine items. Swap the whole magazine once, at the end.
+                if (useFeed)
+                {
+                    munition.InMagazine = feed.Swap(this.Character, weapon, munition.InMagazine, args);
                     isComplete = true;
                     continue;
                 }

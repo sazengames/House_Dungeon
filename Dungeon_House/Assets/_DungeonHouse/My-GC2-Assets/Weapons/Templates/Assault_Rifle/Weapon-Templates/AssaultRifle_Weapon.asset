@@ -57,7 +57,7 @@ MonoBehaviour:
         rid: 8814677138683199532
     m_MagazineSize:
       m_Property:
-        rid: 2342229508103864473
+        rid: 5290055597419135926
     m_AutoReload:
       m_Property:
         rid: 2342229328696967431
@@ -354,22 +354,6 @@ MonoBehaviour:
       type: {class: GetBoolValue, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data:
         m_Value: 0
-    - rid: 2342229508103864473
-      type: {class: GetDecimalStatValue, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
-      data:
-        m_Traits:
-          m_Property:
-            rid: 2342229508103864474
-        m_Stat:
-          m_Property:
-            rid: 2342229508103864475
-    - rid: 2342229508103864474
-      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
-      data: 
-    - rid: 2342229508103864475
-      type: {class: GetStatInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
-      data:
-        m_Stat: {fileID: 11400000, guid: c8e1224fa4787264ea45bad2d1dc6c00, type: 2}
     - rid: 2342229508103864476
       type: {class: GetDecimalStatValue, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
       data:
@@ -861,7 +845,7 @@ MonoBehaviour:
       type: {class: ConditionInventoryHasItem, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
       data:
         m_Breakpoint: 0
-        m_IsEnabled: 1
+        m_IsEnabled: 0
         m_Sign: 1
         m_Item:
           m_Property:
@@ -1653,6 +1637,16 @@ MonoBehaviour:
       type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data:
         m_Value: 0.5
+    - rid: 5290055597419135926
+      type: {class: GetDecimalLoadedMagazineCapacity, ns: DemonIncursion, asm: Assembly-CSharp}
+      data:
+        m_Character:
+          m_Property:
+            rid: 5290055597419135927
+        m_IfNoMagazine: 30
+    - rid: 5290055597419135927
+      type: {class: GetGameObjectSelf, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data: 
     - rid: 7510531252367130696
       type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data:

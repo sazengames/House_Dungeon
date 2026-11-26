@@ -701,6 +701,118 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4087988058536777521}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &688331036326582045
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1002449382145795936}
+  - component: {fileID: 213987007835743473}
+  - component: {fileID: 208815254090800197}
+  m_Layer: 10
+  m_Name: RigBag
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1002449382145795936
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 688331036326582045}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7025792392770644341}
+  m_Father: {fileID: 704114487410500691}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &213987007835743473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 688331036326582045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c2bff3f8461c487282857e4071921cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GameCreator.Runtime.Inventory::GameCreator.Runtime.Inventory.Bag
+  m_Bag:
+    rid: 5290055598225228067
+  m_Stock:
+    m_Stock: []
+    m_Wealth: []
+  m_SkinUI: {fileID: 0}
+  m_Wearer:
+    m_Property:
+      rid: 2342229819875131463
+  references:
+    version: 2
+    RefIds:
+    - rid: 2342229819875131463
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055598225228067
+      type: {class: BagGrid, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Equipment:
+          m_Equipment: {fileID: 0}
+          m_EquipmentRuntime:
+            m_Keys: 
+            m_Values: []
+        m_Cooldown:
+          m_Cooldowns:
+            m_Keys: []
+            m_Values: []
+        m_Wealth:
+          m_Currencies:
+            m_Keys: []
+            m_Values: 
+        m_Shape:
+          m_HasMaxWeight: 0
+          m_MaxWeight:
+            m_Property:
+              rid: 5290055598225228068
+          m_Width: 1
+          m_Height: 1
+        m_Content:
+          m_Cells:
+            m_Keys: []
+            m_Values: []
+          m_Stack:
+            m_Keys: []
+            m_Values: []
+          m_Matrix:
+            m_MatrixWidth: 0
+            m_MatrixUnwrapped: []
+    - rid: 5290055598225228068
+      type: {class: GetDecimalInteger, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 150
+--- !u!114 &208815254090800197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 688331036326582045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7b620be167106d4081ec7cb2c1fe6a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DemonIncursion.Raid.RaidBagPersistence
+  m_Key: riggy
+  m_LoseOnDeath: 0
 --- !u!1 &803902280031251048
 GameObject:
   m_ObjectHideFlags: 0
@@ -768,6 +880,8 @@ Transform:
   - {fileID: 4163743328482246873}
   - {fileID: 991706793257326396}
   - {fileID: 1373154546679280669}
+  - {fileID: 8379246646555998047}
+  - {fileID: 7119029989292736594}
   - {fileID: 7303629428758308383}
   - {fileID: 5953501432646469040}
   m_Father: {fileID: 3223970371043097996}
@@ -2187,7 +2301,7 @@ GameObject:
   - component: {fileID: 1373154546679280669}
   - component: {fileID: 2663391191260340930}
   m_Layer: 10
-  m_Name: OnDrop
+  m_Name: OnDropBag
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2917,6 +3031,8 @@ GameObject:
   - component: {fileID: 8036942076455672122}
   - component: {fileID: 1179217271686295375}
   - component: {fileID: 3601371199971221127}
+  - component: {fileID: 6181300836948725043}
+  - component: {fileID: 7714981840837663675}
   m_Layer: 10
   m_Name: Player
   m_TagString: Player
@@ -2940,6 +3056,7 @@ Transform:
   - {fileID: 2153640528853860393}
   - {fileID: 3223970371043097996}
   - {fileID: 7867119179895753733}
+  - {fileID: 1002449382145795936}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2039075909710486445
@@ -3175,8 +3292,20 @@ MonoBehaviour:
         m_Equipment:
           m_Equipment: {fileID: 11400000, guid: 12eb1db26c49b7441aaca1ad52b40957, type: 2}
           m_EquipmentRuntime:
-            m_Keys: 0000000001000000020000000300000004000000050000000600000007000000i
+            m_Keys: 000000000100000002000000030000000400000005000000060000000700000008000000i
             m_Values:
+            - m_Override: 0
+              m_OverrideHandle:
+                m_Type: 0
+                m_Bone:
+                  m_Type: 1
+                  m_Human: 18
+                  m_Path: 
+                m_LocalPosition: {x: 0, y: 0, z: 0}
+                m_LocalRotation: {x: 0, y: 0, z: 0}
+                m_Handle: {fileID: 0}
+              rootRuntimeItemIDEquipped:
+                m_String: 
             - m_Override: 0
               m_OverrideHandle:
                 m_Type: 0
@@ -3885,6 +4014,88 @@ MonoBehaviour:
     - rid: 5290055389712483260
       type: {class: AxonometryNone, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
       data: 
+--- !u!114 &6181300836948725043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2051923148980567501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a2a67529c66cd548af0a6c110ad6de1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DemonIncursion.ChestRig
+  m_Backpack: {fileID: 2385432185277584419}
+  m_RigBag: {fileID: 213987007835743473}
+  m_PocketsProperty: mag-pockets
+  m_BackpackReloadSpeed:
+    m_Property:
+      rid: 5290055594684711630
+  references:
+    version: 2
+    RefIds:
+    - rid: 5290055594684711630
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 0.5
+--- !u!114 &7714981840837663675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2051923148980567501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f01a58f2f6a31fd419004b797c22428c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DemonIncursion.MagazineReloadInput
+  m_Reload: {fileID: 4835243305655378149, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_HoldTime: 0.35
+  m_DoubleTapWindow:
+    m_Property:
+      rid: 5290055596896420098
+  m_FastSpeed:
+    m_Property:
+      rid: 5290055596896420099
+  m_Packing:
+    TimePerRound:
+      m_Property:
+        rid: 5290055596896420100
+    StartTime:
+      m_Property:
+        rid: 5290055596896420101
+    OnlyEquippedGun: 1
+    FillRigWithFullest: 1
+    Gesture: {fileID: 7400000, guid: 9b11a1fb88b79de4db36a413484470f5, type: 3}
+    Mask: {fileID: 31900000, guid: b39aef231c13eea4fa6dc01acb58d54a, type: 2}
+    GestureSpeed: 1
+    TransitionIn: 0.15
+    TransitionOut: 0.2
+    Move: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    Sprint: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    Fire: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    InterruptOnHit: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5290055596896420098
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 0.30000001192092896
+    - rid: 5290055596896420099
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 2
+    - rid: 5290055596896420100
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 0.15000000596046448
+    - rid: 5290055596896420101
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 0.30000001192092896
 --- !u!1 &2112553041882890892
 GameObject:
   m_ObjectHideFlags: 0
@@ -4166,7 +4377,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8657988379579143554
 Transform:
   m_ObjectHideFlags: 0
@@ -4189,7 +4400,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2150008153371536645}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ecd922218e245e2b85d51f9f08338c2, type: 3}
   m_Name: 
@@ -4199,6 +4410,7 @@ MonoBehaviour:
     - rid: 4340017111633757029
     - rid: 4340017111633757027
     - rid: 2342229508103864699
+    - rid: 5290055596046287427
   m_TriggerEvent:
     rid: 2342229508103864683
   references:
@@ -4216,7 +4428,7 @@ MonoBehaviour:
       type: {class: InstructionShooterReload, ns: GameCreator.Runtime.Shooter, asm: GameCreator.Runtime.Shooter}
       data:
         m_Breakpoint: 0
-        m_IsEnabled: 1
+        m_IsEnabled: 0
         m_Character:
           m_Property:
             rid: 2342229508103864700
@@ -4258,6 +4470,31 @@ MonoBehaviour:
     - rid: 4340017111633757030
       type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
       data: 
+    - rid: 5290055596046287427
+      type: {class: InstructionReloadMagazineDoubleTap, ns: DemonIncursion, asm: Assembly-CSharp}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Character:
+          m_Property:
+            rid: 5290055596046287428
+        m_DoubleTapWindow:
+          m_Property:
+            rid: 5290055596046287429
+        m_FastSpeed:
+          m_Property:
+            rid: 5290055596046287430
+    - rid: 5290055596046287428
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055596046287429
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 0.30000001192092896
+    - rid: 5290055596046287430
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 1.6
 --- !u!1 &2153678612110414444
 GameObject:
   m_ObjectHideFlags: 0
@@ -5338,7 +5575,7 @@ GameObject:
   - component: {fileID: 7690872234784750732}
   - component: {fileID: 5289388839998576762}
   m_Layer: 10
-  m_Name: OnHPZero
+  m_Name: SecureBag
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5702,6 +5939,158 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DemonIncursion.Raid.RaidBagPersistence
   m_Key: pouch
   m_LoseOnDeath: 0
+--- !u!1 &3686251862972324668
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7119029989292736594}
+  - component: {fileID: 7776403214332279935}
+  m_Layer: 10
+  m_Name: OnDropRigBag
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7119029989292736594
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3686251862972324668}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 839827088642540031}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7776403214332279935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3686251862972324668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ecd922218e245e2b85d51f9f08338c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GameCreator.Runtime.Core::GameCreator.Runtime.VisualScripting.Trigger
+  m_Instructions:
+    m_Instructions:
+    - rid: 2342229637077402165
+    - rid: 2342229642736042856
+  m_TriggerEvent:
+    rid: 2342229637077402159
+  references:
+    version: 2
+    RefIds:
+    - rid: 2342229637077402159
+      type: {class: EventInventoryOnRemoveFromBag, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Bag:
+          m_Property:
+            rid: 5290055599418769992
+        m_Filter:
+          m_Option: 0
+          m_Item:
+            m_Property:
+              rid: 2342229637077402161
+    - rid: 2342229637077402161
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 0}
+    - rid: 2342229637077402165
+      type: {class: InstructionInventorySetRuntimeItem, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Set:
+          m_Property:
+            rid: 2342229637077402169
+        m_RuntimeItem:
+          m_Property:
+            rid: 2342229637077402284
+    - rid: 2342229637077402169
+      type: {class: SetRuntimeItemLocalName, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Variable:
+          m_TypeID:
+            m_String: runtime-item
+          m_Variable:
+            rid: 2342229637077402170
+          m_Name:
+            m_String: my-last-dropped
+            m_ID: -131975427
+    - rid: 2342229637077402170
+      type: {class: PropertyGetGameObject, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Property:
+          rid: 2342229637077402171
+    - rid: 2342229637077402171
+      type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_GameObject: {fileID: 2051923148980567501}
+    - rid: 2342229637077402284
+      type: {class: GetRuntimeItemLastRemoved, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data: 
+    - rid: 2342229642736042856
+      type: {class: InstructionInventorySetItem, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Set:
+          m_Property:
+            rid: 2342229642736042859
+        m_Item:
+          m_Property:
+            rid: 2342229642736042862
+    - rid: 2342229642736042859
+      type: {class: SetItemLocalName, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Variable:
+          m_TypeID:
+            m_String: item
+          m_Variable:
+            rid: 2342229642736042860
+          m_Name:
+            m_String: my-last-dropped-item
+            m_ID: 1130638336
+    - rid: 2342229642736042860
+      type: {class: PropertyGetGameObject, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Property:
+          rid: 2342229642736042861
+    - rid: 2342229642736042861
+      type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_GameObject: {fileID: 2051923148980567501}
+    - rid: 2342229642736042862
+      type: {class: GetItemLastRemoved, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data: 
+    - rid: 5290055599418769992
+      type: {class: GetGameObjectChildByPath, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Transform:
+          m_Property:
+            rid: 5290055599418769993
+        m_Path:
+          m_Property:
+            rid: 5290055599418769994
+    - rid: 5290055599418769993
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055599418769994
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: RigBag
 --- !u!1 &3766517442725097729
 GameObject:
   m_ObjectHideFlags: 0
@@ -7382,6 +7771,115 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1002055313431047020}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4618609015237874227
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7025792392770644341}
+  - component: {fileID: 8674880109062681162}
+  m_Layer: 10
+  m_Name: OnStart_OnChange
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7025792392770644341
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4618609015237874227}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1002449382145795936}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8674880109062681162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4618609015237874227}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12e974e0945a20a43a9d7885f1419056, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnifiedEvents.UnifiedEvent
+  m_Instructions:
+    m_Instructions: []
+  m_TriggerEvent:
+    rid: 5290055407718105936
+  m_EventName: New Event
+  m_IfMode: 0
+  m_If:
+    m_Conditions: []
+  m_Then:
+    m_Instructions:
+    - rid: 5290055407718105951
+  m_ElseIf: []
+  m_Else:
+    m_Instructions: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5290055407718105936
+      type: {class: EventOnStart, ns: GameCreator.Runtime.VisualScripting, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055407718105951
+      type: {class: InstructionInventoryBagSetHeight, ns: GameCreator.Runtime.Inventory, asm: Assembly-CSharp}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Bag:
+          m_Property:
+            rid: 5290055407718106107
+        m_Rows:
+          m_Property:
+            rid: 5290055407718105955
+        m_IfItemsDontFit: 0
+        m_DropDistance:
+          m_Property:
+            rid: 5290055407718105954
+    - rid: 5290055407718105954
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 1
+    - rid: 5290055407718105955
+      type: {class: GetDecimalGlobalName, ns: GameCreator.Runtime.Variables, asm: GameCreator.Runtime.Core}
+      data:
+        m_Variable:
+          m_TypeID:
+            m_String: number
+          m_Variable: {fileID: 11400000, guid: 1d2a1e672aa5e8045a78573c372ab04b, type: 2}
+          m_Name:
+            m_String: number-of-secure-slots
+            m_ID: 1238515113
+    - rid: 5290055407718106107
+      type: {class: GetGameObjectChildByPath, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Transform:
+          m_Property:
+            rid: 5290055407718106108
+        m_Path:
+          m_Property:
+            rid: 5290055407718106109
+    - rid: 5290055407718106108
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055407718106109
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: SecureBag
 --- !u!1 &4647201642681167189
 GameObject:
   m_ObjectHideFlags: 0
@@ -8009,11 +8507,14 @@ MonoBehaviour:
     - rid: 2342229419115676043
     - rid: 2342229505474560358
     - rid: 2342229505474560397
+    - rid: 5290055598225228643
     - rid: 2342229819875131464
+    - rid: 5290055596046287340
     - rid: 2342229508103865312
     - rid: 2342229511901807483
     - rid: 5290055234010481544
     - rid: 2342229691556429834
+    - rid: 5290055592621637650
     - rid: 2342229598190174526
     - rid: 2342229828743463491
     - rid: 2342229828743463484
@@ -8188,7 +8689,7 @@ MonoBehaviour:
       type: {class: InstructionInventoryAddItem, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
       data:
         m_Breakpoint: 0
-        m_IsEnabled: 1
+        m_IsEnabled: 0
         m_Item:
           m_Property:
             rid: 2342229505474560398
@@ -8399,7 +8900,7 @@ MonoBehaviour:
       type: {class: InstructionInventoryAddNItems, ns: GameCreator.Runtime.Inventory, asm: Assembly-CSharp-firstpass}
       data:
         m_Breakpoint: 0
-        m_IsEnabled: 1
+        m_IsEnabled: 0
         m_Item:
           m_Property:
             rid: 5290055234010481545
@@ -8510,6 +9011,80 @@ MonoBehaviour:
       type: {class: GetStatusEffectInstance, ns: GameCreator.Runtime.Stats, asm: GameCreator.Runtime.Stats}
       data:
         m_StatusEffect: {fileID: 11400000, guid: 7ea13b139298743b9925fbfc781d14ec, type: 2}
+    - rid: 5290055592621637650
+      type: {class: InstructionInventoryAddNItems, ns: GameCreator.Runtime.Inventory, asm: Assembly-CSharp-firstpass}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Item:
+          m_Property:
+            rid: 5290055592621637651
+        m_Amount:
+          m_Property:
+            rid: 5290055592621637652
+        m_Bag:
+          m_Property:
+            rid: 5290055592621637653
+    - rid: 5290055592621637651
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 11400000, guid: 63e361c8ba33c54488ab3c5a5d411a65, type: 2}
+    - rid: 5290055592621637652
+      type: {class: GetDecimalDecimal, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: 3
+    - rid: 5290055592621637653
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055596046287340
+      type: {class: InstructionInventoryAddItem, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Item:
+          m_Property:
+            rid: 5290055596046287341
+        m_Bag:
+          m_Property:
+            rid: 5290055596046287342
+    - rid: 5290055596046287341
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 11400000, guid: 63e361c8ba33c54488ab3c5a5d411a65, type: 2}
+    - rid: 5290055596046287342
+      type: {class: GetGameObjectChildByPath, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Transform:
+          m_Property:
+            rid: 5290055596046287343
+        m_Path:
+          m_Property:
+            rid: 5290055596046287344
+    - rid: 5290055596046287343
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055596046287344
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: RigBag
+    - rid: 5290055598225228643
+      type: {class: InstructionInventoryAddItem, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Item:
+          m_Property:
+            rid: 5290055598225228644
+        m_Bag:
+          m_Property:
+            rid: 5290055598225228645
+    - rid: 5290055598225228644
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 11400000, guid: c9c7d428428096f4baba7cd0457177a4, type: 2}
+    - rid: 5290055598225228645
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
 --- !u!1 &5283491238751275445
 GameObject:
   m_ObjectHideFlags: 0
@@ -9017,6 +9592,158 @@ Transform:
   - {fileID: 644508715233005635}
   m_Father: {fileID: 4428077120258588936}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5893995393204829258
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8379246646555998047}
+  - component: {fileID: 140126589653260668}
+  m_Layer: 10
+  m_Name: OnDropSecureBag
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8379246646555998047
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5893995393204829258}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 839827088642540031}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &140126589653260668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5893995393204829258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ecd922218e245e2b85d51f9f08338c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GameCreator.Runtime.Core::GameCreator.Runtime.VisualScripting.Trigger
+  m_Instructions:
+    m_Instructions:
+    - rid: 2342229637077402165
+    - rid: 2342229642736042856
+  m_TriggerEvent:
+    rid: 2342229637077402159
+  references:
+    version: 2
+    RefIds:
+    - rid: 2342229637077402159
+      type: {class: EventInventoryOnRemoveFromBag, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Bag:
+          m_Property:
+            rid: 5290055599418769989
+        m_Filter:
+          m_Option: 0
+          m_Item:
+            m_Property:
+              rid: 2342229637077402161
+    - rid: 2342229637077402161
+      type: {class: GetItemInstance, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Item: {fileID: 0}
+    - rid: 2342229637077402165
+      type: {class: InstructionInventorySetRuntimeItem, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Set:
+          m_Property:
+            rid: 2342229637077402169
+        m_RuntimeItem:
+          m_Property:
+            rid: 2342229637077402284
+    - rid: 2342229637077402169
+      type: {class: SetRuntimeItemLocalName, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Variable:
+          m_TypeID:
+            m_String: runtime-item
+          m_Variable:
+            rid: 2342229637077402170
+          m_Name:
+            m_String: my-last-dropped
+            m_ID: -131975427
+    - rid: 2342229637077402170
+      type: {class: PropertyGetGameObject, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Property:
+          rid: 2342229637077402171
+    - rid: 2342229637077402171
+      type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_GameObject: {fileID: 2051923148980567501}
+    - rid: 2342229637077402284
+      type: {class: GetRuntimeItemLastRemoved, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data: 
+    - rid: 2342229642736042856
+      type: {class: InstructionInventorySetItem, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Breakpoint: 0
+        m_IsEnabled: 1
+        m_Set:
+          m_Property:
+            rid: 2342229642736042859
+        m_Item:
+          m_Property:
+            rid: 2342229642736042862
+    - rid: 2342229642736042859
+      type: {class: SetItemLocalName, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data:
+        m_Variable:
+          m_TypeID:
+            m_String: item
+          m_Variable:
+            rid: 2342229642736042860
+          m_Name:
+            m_String: my-last-dropped-item
+            m_ID: 1130638336
+    - rid: 2342229642736042860
+      type: {class: PropertyGetGameObject, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Property:
+          rid: 2342229642736042861
+    - rid: 2342229642736042861
+      type: {class: GetGameObjectInstance, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_GameObject: {fileID: 2051923148980567501}
+    - rid: 2342229642736042862
+      type: {class: GetItemLastRemoved, ns: GameCreator.Runtime.Inventory, asm: GameCreator.Runtime.Inventory}
+      data: 
+    - rid: 5290055599418769989
+      type: {class: GetGameObjectChildByPath, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Transform:
+          m_Property:
+            rid: 5290055599418769990
+        m_Path:
+          m_Property:
+            rid: 5290055599418769991
+    - rid: 5290055599418769990
+      type: {class: GetGameObjectPlayer, ns: GameCreator.Runtime.Characters, asm: GameCreator.Runtime.Core}
+      data: 
+    - rid: 5290055599418769991
+      type: {class: GetStringString, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
+      data:
+        m_Value: SecureBag
 --- !u!1 &5967903404046800547
 GameObject:
   m_ObjectHideFlags: 0

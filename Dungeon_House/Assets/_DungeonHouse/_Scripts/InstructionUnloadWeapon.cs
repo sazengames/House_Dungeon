@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using UnityEngine;
 
 [Title("Unload Weapon")]
-[Description("Returns the rounds in a weapon's magazine to the ammo total")]
+[Description("Returns the rounds in a weapon's magazine to the ammo total. Guns with a mag-type property eject their magazine as an item instead")]
 [Category("Shooter/Reload/Unload Weapon")]
 [Image(typeof(IconPistol), ColorTheme.Type.Yellow)]
 [Serializable]
@@ -33,6 +33,17 @@ public class InstructionUnloadWeapon : Instruction
         if (weapon == null) return DefaultResult;
 
         RuntimeItem item = RuntimeItem.Bag_LastItemUsed;
+
+        // guns that use magazine items eject the magazine (with its rounds) as an item
+        RuntimeItem gun = this.m_Mode == Mode.EquippedWeapon && (item == null || !GunMagazineStore.IsEquipped(character, item))
+            ? DemonIncursion.MagazineInventory.EquippedGun(character) ?? item
+            : item;
+        if (DemonIncursion.MagazineInventory.UsesMagazines(gun))
+        {
+            DemonIncursion.MagazineInventory.EjectFromGun(character, gun);
+            return DefaultResult;
+        }
+
         bool isEquipped = item == null || GunMagazineStore.IsEquipped(character, item);
 
         if (isEquipped)

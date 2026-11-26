@@ -194,7 +194,13 @@ namespace GameCreator.Runtime.Shooter
                     ? munition.InMagazine
                     : int.MaxValue;
                 
-                if (autoReload && ammo != 0 && inMagazine == 0)
+                // DEMON INCURSION: magazine items. Auto reload when a fuller spare magazine exists.
+                IDemonMagazineFeed feed = Reloading.DemonMagazineFeed;
+                bool canReload = feed != null && feed.Handles(this.Character, shooterWeapon, weaponData.WeaponArgs)
+                    ? feed.CanReload(this.Character, shooterWeapon, munition.InMagazine, weaponData.WeaponArgs)
+                    : ammo != 0;
+
+                if (autoReload && canReload && inMagazine == 0) // DEMON INCURSION: was ammo != 0
                 {
                     _ = this.Reload(shooterWeapon);
                     return;

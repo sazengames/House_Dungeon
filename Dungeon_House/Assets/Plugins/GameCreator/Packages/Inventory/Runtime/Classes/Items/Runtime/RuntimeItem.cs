@@ -137,11 +137,15 @@ namespace GameCreator.Runtime.Inventory
             }
         }
 
+        // DEMON INCURSION: extra weight per item (MagazineInventory adds rounds x round-weight).
+        public static Func<RuntimeItem, int> DemonExtraWeight;
+
         public int Weight
         {
             get
             {
                 int weight = this.Item.Shape.Weight;
+                if (DemonExtraWeight != null) weight += DemonExtraWeight(this); // DEMON INCURSION: rounds in magazines
                 if (this.Bag == null) return weight;
                 
                 foreach (KeyValuePair<IdString, RuntimeSocket> entry in this.m_Sockets)
